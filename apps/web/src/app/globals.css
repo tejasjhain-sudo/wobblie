@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *));
 @source "../../../../packages/ui/src";
 
 :root {
@@ -53,6 +54,25 @@ body {
   --echo-accent-coral: #FB923C;
   --echo-gradient: linear-gradient(135deg, #7C3AED 0%, #6366F1 52%, #FB923C 100%);
   --echo-glow: 0 12px 32px -10px rgba(99, 102, 241, 0.45);
+}
+
+[data-theme='dark'] .bg-white {
+  background-color: var(--echo-surface);
+}
+[data-theme='dark'] .bg-\[\#F7F7F5\],
+[data-theme='dark'] .bg-\[\#F7F7F4\],
+[data-theme='dark'] .bg-\[\#FAFAF8\] {
+  background-color: var(--echo-bg);
+}
+[data-theme='dark'] .text-\[\#151515\],
+[data-theme='dark'] .text-\[\#191A18\] {
+  color: var(--echo-text);
+}
+[data-theme='dark'] .text-\[\#777A76\] {
+  color: var(--echo-text-muted);
+}
+[data-theme='dark'] .border-\[\#E5E5E1\] {
+  border-color: var(--echo-border);
 }
 
 @keyframes echo-shake {

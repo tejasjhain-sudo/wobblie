@@ -25,6 +25,12 @@ function resolveTheme(pref: ThemePreference): Theme {
   return 'light';
 }
 
+function applyDomTheme(resolved: Theme) {
+  document.documentElement.dataset.theme = resolved;
+  document.documentElement.classList.toggle('dark', resolved === 'dark');
+  document.documentElement.style.colorScheme = resolved;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [preference, setPreference] = useState<ThemePreference>('system');
   const [theme, setTheme] = useState<Theme>('light');
@@ -36,7 +42,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setPreference(initialPref);
     const resolved = resolveTheme(initialPref);
     setTheme(resolved);
-    document.documentElement.dataset.theme = resolved;
+    applyDomTheme(resolved);
 
     const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
     const onChange = () => {
@@ -44,7 +50,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       if (current === 'system') {
         const next = resolveTheme('system');
         setTheme(next);
-        document.documentElement.dataset.theme = next;
+        applyDomTheme(next);
       }
     };
     mq?.addEventListener?.('change', onChange);
@@ -56,7 +62,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('echo_theme', pref);
     const resolved = resolveTheme(pref);
     setTheme(resolved);
-    document.documentElement.dataset.theme = resolved;
+    applyDomTheme(resolved);
   }
 
   function toggleTheme() {
