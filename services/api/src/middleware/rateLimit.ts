@@ -39,7 +39,7 @@ function makeLimiter(opts: {
 
 export const globalApiLimiter = makeLimiter({
   windowMs: 15 * 60 * 1000,
-  max: 400,
+  max: 1200,
   message: 'Too many requests. Please slow down and try again shortly.',
   keyGenerator: accountOrIpKey,
 });
