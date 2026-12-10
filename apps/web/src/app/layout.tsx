@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { PwaManager } from '@/components/PwaManager';
+import { ThemeProvider } from '@/components/ThemeProvider';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -33,10 +34,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
-      <body className="font-sans antialiased bg-[#F7F7F4] text-[#191A18]">
-        {children}
-        <PwaManager />
+    <html lang="en" className={plusJakarta.variable} suppressHydrationWarning>
+      <body className="font-sans antialiased bg-[var(--echo-bg)] text-[var(--echo-text)]">
+        <ThemeProvider>
+          {children}
+          <PwaManager />
+        </ThemeProvider>
       </body>
     </html>
   );
