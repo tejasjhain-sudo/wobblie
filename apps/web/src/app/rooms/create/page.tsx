@@ -81,7 +81,7 @@ export default function CreateRoomPage() {
   const editor = (
     <form onSubmit={handleSubmit} className="space-y-5">
       {error && (
-        <div className="p-3.5 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/25 text-[#DC2626] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-[var(--echo-danger)]/10 border border-[#DC2626]/25 text-[var(--echo-danger)] text-xs font-semibold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -170,7 +170,7 @@ export default function CreateRoomPage() {
             }`}
           >
             <span
-              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+              className={`inline-block h-5 w-5 transform rounded-full bg-[var(--echo-surface)] shadow transition ${
                 allowAnonymous ? 'translate-x-5' : 'translate-x-0'
               }`}
             />

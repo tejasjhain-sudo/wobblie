@@ -141,7 +141,7 @@ function ToggleRow({
         }`}
       >
         <span
-          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 ${
+          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--echo-surface)] shadow transition duration-200 ${
             checked ? 'translate-x-5' : 'translate-x-0'
           }`}
         />
@@ -1085,7 +1085,7 @@ export default function SettingsPage() {
                               totpSetup.otpauthUri
                             )}`}
                             alt="2FA QR Code"
-                            className="w-36 h-36 rounded-xl border border-[var(--echo-border)] bg-white p-1.5"
+                            className="w-36 h-36 rounded-xl border border-[var(--echo-border)] bg-[var(--echo-surface)] p-1.5"
                           />
                           <div className="space-y-2 flex-1 min-w-0">
                             <div className="text-[11px] uppercase tracking-wider font-semibold text-[var(--echo-text-muted)]">

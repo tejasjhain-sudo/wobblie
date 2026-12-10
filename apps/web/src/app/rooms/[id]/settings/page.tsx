@@ -32,7 +32,7 @@ export default function RoomSettingsPage() {
   const [tagline, setTagline] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('Technology');
-  const [accentColor, setAccentColor] = useState('#3457D5');
+  const [accentColor, setAccentColor] = useState('var(--echo-accent)');
   const [rules, setRules] = useState('');
   const [welcomeMessage, setWelcomeMessage] = useState('');
   const [allowAnonymous, setAllowAnonymous] = useState(false);
@@ -50,7 +50,7 @@ export default function RoomSettingsPage() {
         setTagline(r.tagline || '');
         setDescription(r.description || '');
         setCategory(r.category || 'Technology');
-        setAccentColor(r.accentColor || '#3457D5');
+        setAccentColor(r.accentColor || 'var(--echo-accent)');
         setRules(r.rules || '');
         setWelcomeMessage(r.welcomeMessage || '');
         setAllowAnonymous(Boolean(r.allowAnonymous));
@@ -121,20 +121,20 @@ export default function RoomSettingsPage() {
         <div className="flex items-center justify-between">
           <Link
             href={`/rooms/${params.id}`}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#777A76] hover:text-[#191A18]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Room</span>
           </Link>
-          <h1 className="text-lg font-bold text-[#191A18]">Server Customization</h1>
+          <h1 className="text-lg font-bold text-[var(--echo-text)]">Server Customization</h1>
         </div>
 
         {loading ? (
-          <Card className="p-8 text-center text-sm text-[#777A76]">Loading settings...</Card>
+          <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading settings...</Card>
         ) : (
           <Card className="overflow-hidden">
             {/* Live Banner & Logo Preview */}
-            <div className="relative h-32 bg-[#191A18] overflow-hidden">
+            <div className="relative h-32 bg-[var(--echo-text)] overflow-hidden">
               {bannerPreview ? (
                 <img src={bannerPreview} alt="Server banner" className="w-full h-full object-cover" />
               ) : (
@@ -154,14 +154,14 @@ export default function RoomSettingsPage() {
 
             <div className="px-5 pb-6">
               <div className="relative -mt-8 mb-4 inline-block">
-                <div className="w-16 h-16 rounded-2xl bg-[#191A18] text-white ring-4 ring-white overflow-hidden flex items-center justify-center">
+                <div className="w-16 h-16 rounded-2xl bg-[var(--echo-text)] text-white ring-4 ring-white overflow-hidden flex items-center justify-center">
                   {iconPreview ? (
                     <img src={iconPreview} alt="Server icon" className="w-full h-full object-cover" />
                   ) : (
                     <Hash className="w-7 h-7" />
                   )}
                 </div>
-                <label className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#3457D5] text-white flex items-center justify-center cursor-pointer shadow">
+                <label className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[var(--echo-accent)] text-white flex items-center justify-center cursor-pointer shadow">
                   <Camera className="w-3 h-3" />
                   <input
                     type="file"
@@ -172,7 +172,7 @@ export default function RoomSettingsPage() {
                 </label>
               </div>
 
-              {error && <p className="text-xs text-[#DC2626] mb-3">{error}</p>}
+              {error && <p className="text-xs text-[var(--echo-danger)] mb-3">{error}</p>}
               {message && <p className="text-xs text-emerald-700 mb-3">{message}</p>}
 
               <form onSubmit={handleSave} className="space-y-4">
@@ -184,7 +184,7 @@ export default function RoomSettingsPage() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-[#E5E5E1] px-3 py-2 text-sm"
+                      className="w-full rounded-xl border border-[var(--echo-border)] px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
@@ -194,7 +194,7 @@ export default function RoomSettingsPage() {
                       value={tagline}
                       onChange={(e) => setTagline(e.target.value)}
                       placeholder="Short tagline..."
-                      className="w-full rounded-xl border border-[#E5E5E1] px-3 py-2 text-sm"
+                      className="w-full rounded-xl border border-[var(--echo-border)] px-3 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export default function RoomSettingsPage() {
                     rows={2}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full rounded-xl border border-[#E5E5E1] px-3 py-2 text-sm"
+                    className="w-full rounded-xl border border-[var(--echo-border)] px-3 py-2 text-sm"
                   />
                 </div>
 
@@ -215,7 +215,7 @@ export default function RoomSettingsPage() {
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full rounded-xl border border-[#E5E5E1] bg-white px-3 py-2 text-sm"
+                      className="w-full rounded-xl border border-[var(--echo-border)] bg-[var(--echo-surface)] px-3 py-2 text-sm"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -228,7 +228,7 @@ export default function RoomSettingsPage() {
                       type="color"
                       value={accentColor}
                       onChange={(e) => setAccentColor(e.target.value)}
-                      className="h-9 w-20 rounded-lg border border-[#E5E5E1] cursor-pointer"
+                      className="h-9 w-20 rounded-lg border border-[var(--echo-border)] cursor-pointer"
                     />
                   </div>
                 </div>
@@ -240,7 +240,7 @@ export default function RoomSettingsPage() {
                     value={welcomeMessage}
                     onChange={(e) => setWelcomeMessage(e.target.value)}
                     placeholder="Welcome to the server!"
-                    className="w-full rounded-xl border border-[#E5E5E1] px-3 py-2 text-sm"
+                    className="w-full rounded-xl border border-[var(--echo-border)] px-3 py-2 text-sm"
                   />
                 </div>
 
@@ -250,11 +250,11 @@ export default function RoomSettingsPage() {
                     rows={2}
                     value={rules}
                     onChange={(e) => setRules(e.target.value)}
-                    className="w-full rounded-xl border border-[#E5E5E1] px-3 py-2 text-sm"
+                    className="w-full rounded-xl border border-[var(--echo-border)] px-3 py-2 text-sm"
                   />
                 </div>
 
-                <label className="flex items-center gap-2 text-sm text-[#191A18] cursor-pointer">
+                <label className="flex items-center gap-2 text-sm text-[var(--echo-text)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={allowAnonymous}

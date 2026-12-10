@@ -815,21 +815,21 @@ export default function MessagesPage() {
 
   return (
     <AppShell fullWidth>
-      <div className="flex h-full w-full overflow-hidden bg-[#FFFFFF] border-l border-[#E5E5E1]">
+      <div className="flex h-full w-full overflow-hidden bg-[var(--echo-surface)] border-l border-[var(--echo-border)]">
         {/* Left Conversation Sidebar */}
         <aside
           className={`${
             activeConv ? 'hidden md:flex' : 'flex'
-          } w-full md:w-[350px] shrink-0 flex-col border-r border-[#E5E5E1] bg-[#FFFFFF] min-h-0`}
+          } w-full md:w-[350px] shrink-0 flex-col border-r border-[var(--echo-border)] bg-[var(--echo-surface)] min-h-0`}
         >
-          <div className="p-4 border-b border-[#E5E5E1] space-y-3 shrink-0">
+          <div className="p-4 border-b border-[var(--echo-border)] space-y-3 shrink-0">
             <div className="flex items-center justify-between">
-              <h1 className="text-lg font-semibold text-[#191A18]">Messages</h1>
+              <h1 className="text-lg font-semibold text-[var(--echo-text)]">Messages</h1>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setSoundEnabled((v) => !v)}
-                  className="p-1.5 rounded-lg border border-[#E5E5E1] text-[#777A76] hover:text-[#191A18]"
+                  className="p-1.5 rounded-lg border border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                   title={soundEnabled ? 'Mute message sounds' : 'Enable message sounds'}
                 >
                   {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -846,13 +846,13 @@ export default function MessagesPage() {
             </div>
 
             <div className="relative">
-              <Search className="w-4 h-4 text-[#777A76] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[var(--echo-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search conversations"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-[#F7F7F4] border border-[#E5E5E1] rounded-lg text-[#191A18] placeholder-[#777A76] focus:outline-none focus:border-[#3457D5]"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-lg text-[var(--echo-text)] placeholder-[var(--echo-muted)] focus:outline-none focus:border-[var(--echo-accent)]"
               />
             </div>
 
@@ -863,8 +863,8 @@ export default function MessagesPage() {
                   onClick={() => setFilter(tab)}
                   className={`px-3 py-1 rounded-md text-xs font-medium capitalize transition-colors ${
                     filter === tab
-                      ? 'bg-[#191A18] text-[#FFFFFF]'
-                      : 'bg-[#F7F7F4] text-[#777A76] hover:text-[#191A18]'
+                      ? 'bg-[var(--echo-text)] text-[var(--echo-surface)]'
+                      : 'bg-[var(--echo-elevated)] text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
                   }`}
                 >
                   {tab}
@@ -873,9 +873,9 @@ export default function MessagesPage() {
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto divide-y divide-[#E5E5E1]">
+          <div className="flex-1 overflow-y-auto divide-y divide-[var(--echo-border)]">
             {filteredConversations.length === 0 ? (
-              <div className="p-6 text-center text-sm text-[#777A76]">
+              <div className="p-6 text-center text-sm text-[var(--echo-muted)]">
                 No conversations found.
               </div>
             ) : (
@@ -887,7 +887,7 @@ export default function MessagesPage() {
                     key={c.id}
                     onClick={() => openConversation(c)}
                     className={`w-full text-left px-4 py-3 flex items-center gap-3 transition-colors ${
-                      isSelected ? 'bg-[#F7F7F4] border-l-2 border-l-[#3457D5]' : 'hover:bg-[#F7F7F4]/60'
+                      isSelected ? 'bg-[var(--echo-elevated)] border-l-2 border-l-[var(--echo-accent)]' : 'hover:bg-[var(--echo-elevated)]/60'
                     }`}
                   >
                     <Avatar
@@ -898,23 +898,23 @@ export default function MessagesPage() {
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-[#191A18] truncate">
+                        <span className="text-sm font-semibold text-[var(--echo-text)] truncate">
                           {c.participant?.displayName || `@${c.participant?.username}`}
                         </span>
-                        <span className="text-[11px] text-[#777A76] shrink-0">
+                        <span className="text-[11px] text-[var(--echo-muted)] shrink-0">
                           {formatRelativeTime(c.updatedAt)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-2 mt-0.5">
-                        <p className="text-xs text-[#777A76] truncate">
+                        <p className="text-xs text-[var(--echo-muted)] truncate">
                           {isTyping ? (
-                            <span className="text-[#3457D5] font-medium">Typing...</span>
+                            <span className="text-[var(--echo-accent)] font-medium">Typing...</span>
                           ) : (
                             c.lastMessage?.body || `@${c.participant?.username}`
                           )}
                         </p>
                         {c.unreadCount > 0 && (
-                          <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-[#3457D5] text-white rounded-full shrink-0">
+                          <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-[var(--echo-accent)] text-white rounded-full shrink-0">
                             {c.unreadCount}
                           </span>
                         )}
@@ -931,17 +931,17 @@ export default function MessagesPage() {
         <section
           className={`${
             activeConv ? 'flex' : 'hidden md:flex'
-          } flex-1 flex-col min-w-0 min-h-0 bg-[#F7F7F4] relative`}
+          } flex-1 flex-col min-w-0 min-h-0 bg-[var(--echo-elevated)] relative`}
         >
           {!activeConv ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#E5E5E1] flex items-center justify-center mb-4">
-                <MessageSquare className="w-6 h-6 text-[#3457D5]" />
+              <div className="w-12 h-12 rounded-full bg-[var(--echo-surface)] border border-[var(--echo-border)] flex items-center justify-center mb-4">
+                <MessageSquare className="w-6 h-6 text-[var(--echo-accent)]" />
               </div>
-              <h2 className="text-lg font-semibold text-[#191A18]">
+              <h2 className="text-lg font-semibold text-[var(--echo-text)]">
                 Your conversations belong here.
               </h2>
-              <p className="text-sm text-[#777A76] mt-1 max-w-sm">
+              <p className="text-sm text-[var(--echo-muted)] mt-1 max-w-sm">
                 Connect with people and continue the conversations that matter.
               </p>
               <Button className="mt-4" size="sm" onClick={() => setShowNewModal(true)}>
@@ -951,11 +951,11 @@ export default function MessagesPage() {
           ) : (
             <>
               {/* Conversation Header */}
-              <header className="h-16 px-4 md:px-6 bg-[#FFFFFF] border-b border-[#E5E5E1] flex items-center justify-between shrink-0">
+              <header className="h-16 px-4 md:px-6 bg-[var(--echo-surface)] border-b border-[var(--echo-border)] flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     onClick={() => setActiveConv(null)}
-                    className="md:hidden p-1.5 -ml-1.5 text-[#777A76] hover:text-[#191A18]"
+                    className="md:hidden p-1.5 -ml-1.5 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                     aria-label="Back to inbox"
                   >
                     <ArrowLeft className="w-5 h-5" />
@@ -971,12 +971,12 @@ export default function MessagesPage() {
                       size="md"
                     />
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-[#191A18] truncate">
+                      <div className="text-sm font-semibold text-[var(--echo-text)] truncate">
                         {activeConv.participant?.displayName || `@${activeConv.participant?.username}`}
                       </div>
-                      <div className="text-xs text-[#777A76] truncate">
+                      <div className="text-xs text-[var(--echo-muted)] truncate">
                         {activeTypingUser ? (
-                          <span className="text-[#3457D5]">typing...</span>
+                          <span className="text-[var(--echo-accent)]">typing...</span>
                         ) : (
                           `@${activeConv.participant?.username}`
                         )}
@@ -996,7 +996,7 @@ export default function MessagesPage() {
                         mediaType: 'audio',
                       })
                     }
-                    className="p-2 rounded-lg border border-[#E5E5E1] bg-[#FFFFFF] text-[#777A76] hover:text-[#191A18]"
+                    className="p-2 rounded-lg border border-[var(--echo-border)] bg-[var(--echo-surface)] text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                     title="Voice Call"
                   >
                     <Phone className="w-4 h-4" />
@@ -1011,7 +1011,7 @@ export default function MessagesPage() {
                         mediaType: 'video',
                       })
                     }
-                    className="p-2 rounded-lg border border-[#E5E5E1] bg-[#FFFFFF] text-[#777A76] hover:text-[#191A18]"
+                    className="p-2 rounded-lg border border-[var(--echo-border)] bg-[var(--echo-surface)] text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                     title="Video Call"
                   >
                     <Video className="w-4 h-4" />
@@ -1026,8 +1026,8 @@ export default function MessagesPage() {
                     onClick={() => setShowInfoDrawer((v) => !v)}
                     className={`p-2 rounded-lg border transition-colors ${
                       showInfoDrawer
-                        ? 'bg-[#191A18] text-[#FFFFFF] border-[#191A18]'
-                        : 'bg-[#FFFFFF] text-[#777A76] border-[#E5E5E1] hover:text-[#191A18]'
+                        ? 'bg-[var(--echo-text)] text-[var(--echo-surface)] border-[var(--echo-text)]'
+                        : 'bg-[var(--echo-surface)] text-[var(--echo-muted)] border-[var(--echo-border)] hover:text-[var(--echo-text)]'
                     }`}
                     title="Search & Shared Media"
                   >
@@ -1064,7 +1064,7 @@ export default function MessagesPage() {
                               .getElementById(`msg-${m.replyTo.id}`)
                               ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                           }}
-                          className="mb-1 px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E5E5E1] text-[11px] text-[#777A76] max-w-[65%] truncate text-left"
+                          className="mb-1 px-2.5 py-1 rounded-lg bg-[var(--echo-surface)] border border-[var(--echo-border)] text-[11px] text-[var(--echo-muted)] max-w-[65%] truncate text-left"
                         >
                           Replying to @{m.replyTo.senderUsername}: {m.replyTo.body}
                         </button>
@@ -1072,7 +1072,7 @@ export default function MessagesPage() {
 
                       <div className="flex items-end gap-2 max-w-[78%] md:max-w-[68%]">
                         {!m.isOwn && !m.deletedAt && (
-                          <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 bg-[#FFFFFF] border border-[#E5E5E1] rounded-full px-1.5 py-0.5 order-2">
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-full px-1.5 py-0.5 order-2">
                             {QUICK_REACTIONS.slice(0, 3).map((em) => (
                               <button
                                 key={em}
@@ -1084,14 +1084,14 @@ export default function MessagesPage() {
                             ))}
                             <button
                               onClick={() => setReplyTo(m)}
-                              className="p-1 text-[#777A76] hover:text-[#191A18]"
+                              className="p-1 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                               title="Reply"
                             >
                               <Reply className="w-3 h-3" />
                             </button>
                             <button
                               onClick={() => navigator.clipboard?.writeText(m.body)}
-                              className="p-1 text-[#777A76] hover:text-[#191A18]"
+                              className="p-1 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                               title="Copy"
                             >
                               <Copy className="w-3 h-3" />
@@ -1100,10 +1100,10 @@ export default function MessagesPage() {
                         )}
 
                         {m.isOwn && !m.deletedAt && (
-                          <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 bg-[#FFFFFF] border border-[#E5E5E1] rounded-full px-1.5 py-0.5">
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-full px-1.5 py-0.5">
                             <button
                               onClick={() => setReplyTo(m)}
-                              className="p-1 text-[#777A76] hover:text-[#191A18]"
+                              className="p-1 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                               title="Reply"
                             >
                               <Reply className="w-3 h-3" />
@@ -1114,14 +1114,14 @@ export default function MessagesPage() {
                                 setBody(m.body);
                                 textareaRef.current?.focus();
                               }}
-                              className="p-1 text-[#777A76] hover:text-[#191A18]"
+                              className="p-1 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                               title="Edit"
                             >
                               <Pencil className="w-3 h-3" />
                             </button>
                             <button
                               onClick={() => deleteMessage(m.id)}
-                              className="p-1 text-[#777A76] hover:text-red-600"
+                              className="p-1 text-[var(--echo-muted)] hover:text-red-600"
                               title="Delete"
                             >
                               <Trash2 className="w-3 h-3" />
@@ -1132,10 +1132,10 @@ export default function MessagesPage() {
                         <div
                           className={`px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed break-words ${
                             m.deletedAt
-                              ? 'bg-[#FFFFFF] text-[#777A76] italic border border-[#E5E5E1]'
+                              ? 'bg-[var(--echo-surface)] text-[var(--echo-muted)] italic border border-[var(--echo-border)]'
                               : m.isOwn
-                              ? 'bg-[#3457D5] text-[#FFFFFF] rounded-br-sm'
-                              : 'bg-[#FFFFFF] text-[#191A18] border border-[#E5E5E1] rounded-bl-sm'
+                              ? 'bg-[var(--echo-accent)] text-[var(--echo-surface)] rounded-br-sm'
+                              : 'bg-[var(--echo-surface)] text-[var(--echo-text)] border border-[var(--echo-border)] rounded-bl-sm'
                           }`}
                         >
                           {m.deletedAt ? (
@@ -1168,7 +1168,7 @@ export default function MessagesPage() {
                           )}
                           <div
                             className={`flex items-center justify-end gap-1 mt-1 text-[10px] ${
-                              m.isOwn && !m.deletedAt ? 'text-white/75' : 'text-[#777A76]'
+                              m.isOwn && !m.deletedAt ? 'text-white/75' : 'text-[var(--echo-muted)]'
                             }`}
                           >
                             {m.editedAt && <span>edited ·</span>}
@@ -1200,8 +1200,8 @@ export default function MessagesPage() {
                               onClick={() => toggleReaction(m.id, r.emoji)}
                               className={`px-2 py-0.5 rounded-full text-xs border flex items-center gap-1 ${
                                 r.reactedByMe
-                                  ? 'bg-[#3457D5]/10 border-[#3457D5] text-[#3457D5]'
-                                  : 'bg-[#FFFFFF] border-[#E5E5E1] text-[#191A18]'
+                                  ? 'bg-[var(--echo-accent)]/10 border-[var(--echo-accent)] text-[var(--echo-accent)]'
+                                  : 'bg-[var(--echo-surface)] border-[var(--echo-border)] text-[var(--echo-text)]'
                               }`}
                             >
                               <span>{r.emoji}</span>
@@ -1216,10 +1216,10 @@ export default function MessagesPage() {
 
                 {activeTypingUser && (
                   <div className="flex items-start">
-                    <div className="bg-[#FFFFFF] border border-[#E5E5E1] rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#777A76] animate-bounce [animation-delay:-0.3s]" />
-                      <span className="w-2 h-2 rounded-full bg-[#777A76] animate-bounce [animation-delay:-0.15s]" />
-                      <span className="w-2 h-2 rounded-full bg-[#777A76] animate-bounce" />
+                    <div className="bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[var(--echo-muted)] animate-bounce [animation-delay:-0.3s]" />
+                      <span className="w-2 h-2 rounded-full bg-[var(--echo-muted)] animate-bounce [animation-delay:-0.15s]" />
+                      <span className="w-2 h-2 rounded-full bg-[var(--echo-muted)] animate-bounce" />
                     </div>
                   </div>
                 )}
@@ -1230,7 +1230,7 @@ export default function MessagesPage() {
               {showNewMessagesBtn && (
                 <button
                   onClick={() => scrollToBottom('smooth')}
-                  className="absolute bottom-24 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-[#191A18] text-[#FFFFFF] text-xs font-medium flex items-center gap-1.5 shadow-sm hover:bg-[#3457D5] transition-colors"
+                  className="absolute bottom-24 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-[var(--echo-text)] text-[var(--echo-surface)] text-xs font-medium flex items-center gap-1.5 shadow-sm hover:bg-[var(--echo-accent)] transition-colors"
                 >
                   <span>New messages</span>
                   <ArrowDown className="w-3.5 h-3.5" />
@@ -1239,18 +1239,18 @@ export default function MessagesPage() {
 
               {/* Emoji Picker Popover */}
               {showEmojiPicker && (
-                <div className="absolute bottom-20 left-4 z-30 w-72 bg-[#FFFFFF] border border-[#E5E5E1] rounded-xl p-3 shadow-sm">
+                <div className="absolute bottom-20 left-4 z-30 w-72 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-xl p-3 shadow-sm">
                   <div className="flex items-center justify-between mb-2">
                     <input
                       type="text"
                       value={emojiSearch}
                       onChange={(e) => setEmojiSearch(e.target.value)}
                       placeholder="Search emoji..."
-                      className="w-full px-2.5 py-1.5 text-xs bg-[#F7F7F4] border border-[#E5E5E1] rounded-lg focus:outline-none focus:border-[#3457D5]"
+                      className="w-full px-2.5 py-1.5 text-xs bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-lg focus:outline-none focus:border-[var(--echo-accent)]"
                     />
                     <button
                       onClick={() => setShowEmojiPicker(false)}
-                      className="ml-2 text-[#777A76] hover:text-[#191A18]"
+                      className="ml-2 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -1258,7 +1258,7 @@ export default function MessagesPage() {
                   <div className="max-h-56 overflow-y-auto space-y-2">
                     {recentEmojis.length > 0 && (
                       <div>
-                        <div className="text-[10px] font-semibold text-[#777A76] uppercase mb-1">
+                        <div className="text-[10px] font-semibold text-[var(--echo-muted)] uppercase mb-1">
                           Recent
                         </div>
                         <div className="grid grid-cols-8 gap-1">
@@ -1267,7 +1267,7 @@ export default function MessagesPage() {
                               key={`recent-${em}`}
                               type="button"
                               onClick={() => insertEmoji(em)}
-                              className="p-1 text-base hover:bg-[#F7F7F4] rounded"
+                              className="p-1 text-base hover:bg-[var(--echo-elevated)] rounded"
                             >
                               {em}
                             </button>
@@ -1277,7 +1277,7 @@ export default function MessagesPage() {
                     )}
                     {EMOJI_CATEGORIES.map((cat) => (
                       <div key={cat.label}>
-                        <div className="text-[10px] font-semibold text-[#777A76] uppercase mb-1">
+                        <div className="text-[10px] font-semibold text-[var(--echo-muted)] uppercase mb-1">
                           {cat.label}
                         </div>
                         <div className="grid grid-cols-8 gap-1">
@@ -1286,7 +1286,7 @@ export default function MessagesPage() {
                               key={em}
                               type="button"
                               onClick={() => insertEmoji(em)}
-                              className="p-1 text-base hover:bg-[#F7F7F4] rounded"
+                              className="p-1 text-base hover:bg-[var(--echo-elevated)] rounded"
                             >
                               {em}
                             </button>
@@ -1300,31 +1300,31 @@ export default function MessagesPage() {
 
               {/* GIF Picker Popover */}
               {showGifPicker && (
-                <div className="absolute bottom-20 left-4 z-30 w-80 bg-[#FFFFFF] border border-[#E5E5E1] rounded-xl p-3 shadow-sm">
+                <div className="absolute bottom-20 left-4 z-30 w-80 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-xl p-3 shadow-sm">
                   <div className="flex items-center justify-between mb-2">
                     <input
                       type="text"
                       value={gifQuery}
                       onChange={(e) => setGifQuery(e.target.value)}
                       placeholder="Search GIFs..."
-                      className="w-full px-2.5 py-1.5 text-xs bg-[#F7F7F4] border border-[#E5E5E1] rounded-lg focus:outline-none focus:border-[#3457D5]"
+                      className="w-full px-2.5 py-1.5 text-xs bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-lg focus:outline-none focus:border-[var(--echo-accent)]"
                     />
                     <button
                       onClick={() => setShowGifPicker(false)}
-                      className="ml-2 text-[#777A76] hover:text-[#191A18]"
+                      className="ml-2 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="max-h-60 overflow-y-auto">
                     {!gifState.configured ? (
-                      <div className="p-4 text-center text-xs text-[#777A76]">
+                      <div className="p-4 text-center text-xs text-[var(--echo-muted)]">
                         GIF search requires a GIPHY or Tenor API key configured on the server.
                       </div>
                     ) : gifState.loading ? (
-                      <div className="p-4 text-center text-xs text-[#777A76]">Loading GIFs...</div>
+                      <div className="p-4 text-center text-xs text-[var(--echo-muted)]">Loading GIFs...</div>
                     ) : gifState.gifs.length === 0 ? (
-                      <div className="p-4 text-center text-xs text-[#777A76]">No GIFs found.</div>
+                      <div className="p-4 text-center text-xs text-[var(--echo-muted)]">No GIFs found.</div>
                     ) : (
                       <div className="grid grid-cols-2 gap-1.5">
                         {gifState.gifs.map((g) => (
@@ -1335,7 +1335,7 @@ export default function MessagesPage() {
                               setShowGifPicker(false);
                               sendPayload({ attachmentUrl: g.url, attachmentType: 'GIF' });
                             }}
-                            className="rounded-lg overflow-hidden border border-[#E5E5E1] hover:border-[#3457D5]"
+                            className="rounded-lg overflow-hidden border border-[var(--echo-border)] hover:border-[var(--echo-accent)]"
                           >
                             <img src={g.previewUrl} alt={g.title} className="w-full h-24 object-cover" />
                           </button>
@@ -1344,7 +1344,7 @@ export default function MessagesPage() {
                     )}
                   </div>
                   {gifState.provider && (
-                    <div className="mt-1.5 text-[10px] text-[#777A76] text-right">
+                    <div className="mt-1.5 text-[10px] text-[var(--echo-muted)] text-right">
                       Powered by {gifState.provider}
                     </div>
                   )}
@@ -1353,7 +1353,7 @@ export default function MessagesPage() {
 
               {/* Reply / Edit Banner */}
               {(replyTo || editingMsg) && (
-                <div className="px-4 py-2 bg-[#FFFFFF] border-t border-[#E5E5E1] flex items-center justify-between text-xs text-[#777A76]">
+                <div className="px-4 py-2 bg-[var(--echo-surface)] border-t border-[var(--echo-border)] flex items-center justify-between text-xs text-[var(--echo-muted)]">
                   <span className="truncate">
                     {editingMsg
                       ? `Editing message: ${editingMsg.body}`
@@ -1365,7 +1365,7 @@ export default function MessagesPage() {
                       setEditingMsg(null);
                       if (editingMsg) setBody('');
                     }}
-                    className="ml-2 text-[#777A76] hover:text-[#191A18]"
+                    className="ml-2 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1375,7 +1375,7 @@ export default function MessagesPage() {
               {/* Fixed Bottom Composer */}
               <form
                 onSubmit={handleSubmit}
-                className="shrink-0 bg-[#FFFFFF] border-t border-[#E5E5E1] p-3 md:p-4 flex items-end gap-2"
+                className="shrink-0 bg-[var(--echo-surface)] border-t border-[var(--echo-border)] p-3 md:p-4 flex items-end gap-2"
               >
                 <input
                   ref={fileInputRef}
@@ -1390,7 +1390,7 @@ export default function MessagesPage() {
                     setShowEmojiPicker((v) => !v);
                     setShowGifPicker(false);
                   }}
-                  className="p-2 text-[#777A76] hover:text-[#191A18] rounded-lg hover:bg-[#F7F7F4]"
+                  className="p-2 text-[var(--echo-muted)] hover:text-[var(--echo-text)] rounded-lg hover:bg-[var(--echo-elevated)]"
                   title="Emoji"
                 >
                   <Smile className="w-5 h-5" />
@@ -1401,7 +1401,7 @@ export default function MessagesPage() {
                     setShowGifPicker((v) => !v);
                     setShowEmojiPicker(false);
                   }}
-                  className="px-2 py-1.5 text-xs font-semibold text-[#777A76] hover:text-[#191A18] rounded-lg hover:bg-[#F7F7F4] border border-[#E5E5E1]"
+                  className="px-2 py-1.5 text-xs font-semibold text-[var(--echo-muted)] hover:text-[var(--echo-text)] rounded-lg hover:bg-[var(--echo-elevated)] border border-[var(--echo-border)]"
                   title="GIF"
                 >
                   GIF
@@ -1410,13 +1410,13 @@ export default function MessagesPage() {
                   type="button"
                   disabled={uploading || recording}
                   onClick={() => fileInputRef.current?.click()}
-                  className="p-2 text-[#777A76] hover:text-[#191A18] rounded-lg hover:bg-[#F7F7F4] disabled:opacity-50"
+                  className="p-2 text-[var(--echo-muted)] hover:text-[var(--echo-text)] rounded-lg hover:bg-[var(--echo-elevated)] disabled:opacity-50"
                   title="Attach image or video"
                 >
                   <ImageIcon className="w-5 h-5" />
                 </button>
                 {recording ? (
-                  <div className="flex-1 flex items-center justify-between bg-[#F7F7F4] border border-[#E5E5E1] rounded-xl px-4 py-2">
+                  <div className="flex-1 flex items-center justify-between bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-xl px-4 py-2">
                     <div className="flex items-center gap-2 text-xs font-medium text-red-600">
                       <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
                       <span>
@@ -1428,7 +1428,7 @@ export default function MessagesPage() {
                       <button
                         type="button"
                         onClick={cancelRecording}
-                        className="text-xs text-[#777A76] hover:text-[#191A18]"
+                        className="text-xs text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                       >
                         Cancel
                       </button>
@@ -1444,7 +1444,7 @@ export default function MessagesPage() {
                       type="button"
                       disabled={uploading}
                       onClick={startRecording}
-                      className="p-2 text-[#777A76] hover:text-[#191A18] rounded-lg hover:bg-[#F7F7F4] disabled:opacity-50"
+                      className="p-2 text-[var(--echo-muted)] hover:text-[var(--echo-text)] rounded-lg hover:bg-[var(--echo-elevated)] disabled:opacity-50"
                       title="Record voice message"
                     >
                       <Mic className="w-5 h-5" />
@@ -1465,7 +1465,7 @@ export default function MessagesPage() {
                           ? 'Uploading attachment...'
                           : `Message @${activeConv.participant?.username || ''}...`
                       }
-                      className="flex-1 resize-none bg-[#F7F7F4] border border-[#E5E5E1] rounded-xl px-4 py-2.5 text-sm text-[#191A18] placeholder-[#777A76] focus:outline-none focus:border-[#3457D5] max-h-32"
+                      className="flex-1 resize-none bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-xl px-4 py-2.5 text-sm text-[var(--echo-text)] placeholder-[var(--echo-muted)] focus:outline-none focus:border-[var(--echo-accent)] max-h-32"
                     />
                     <Button
                       type="submit"
@@ -1484,25 +1484,25 @@ export default function MessagesPage() {
 
         {/* Conversation Info: Search & Shared Media */}
         {showInfoDrawer && activeConv && (
-          <aside className="hidden lg:flex w-80 shrink-0 flex-col border-l border-[#E5E5E1] bg-[#FFFFFF] min-h-0">
-            <div className="h-16 px-4 border-b border-[#E5E5E1] flex items-center justify-between shrink-0">
-              <span className="text-sm font-semibold text-[#191A18]">Conversation Info</span>
+          <aside className="hidden lg:flex w-80 shrink-0 flex-col border-l border-[var(--echo-border)] bg-[var(--echo-surface)] min-h-0">
+            <div className="h-16 px-4 border-b border-[var(--echo-border)] flex items-center justify-between shrink-0">
+              <span className="text-sm font-semibold text-[var(--echo-text)]">Conversation Info</span>
               <button
                 onClick={() => setShowInfoDrawer(false)}
-                className="text-[#777A76] hover:text-[#191A18]"
+                className="text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-4 border-b border-[#E5E5E1] shrink-0">
+            <div className="p-4 border-b border-[var(--echo-border)] shrink-0">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#777A76] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[var(--echo-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={inChatSearch}
                   onChange={(e) => setInChatSearch(e.target.value)}
                   placeholder="Search in conversation..."
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F7F7F4] border border-[#E5E5E1] rounded-lg focus:outline-none focus:border-[#3457D5]"
+                  className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-lg focus:outline-none focus:border-[var(--echo-accent)]"
                 />
               </div>
               {inChatSearch.trim() && (
@@ -1521,17 +1521,17 @@ export default function MessagesPage() {
                             .getElementById(`msg-${m.id}`)
                             ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }}
-                        className="w-full text-left p-2 rounded-lg hover:bg-[#F7F7F4] text-xs"
+                        className="w-full text-left p-2 rounded-lg hover:bg-[var(--echo-elevated)] text-xs"
                       >
-                        <div className="font-medium text-[#191A18]">@{m.senderUsername}</div>
-                        <div className="text-[#777A76] truncate">{m.body}</div>
+                        <div className="font-medium text-[var(--echo-text)]">@{m.senderUsername}</div>
+                        <div className="text-[var(--echo-muted)] truncate">{m.body}</div>
                       </button>
                     ))}
                 </div>
               )}
             </div>
             <div className="flex-1 overflow-y-auto p-4">
-              <h3 className="text-xs font-semibold text-[#777A76] uppercase mb-3">Shared Media</h3>
+              <h3 className="text-xs font-semibold text-[var(--echo-muted)] uppercase mb-3">Shared Media</h3>
               <div className="grid grid-cols-3 gap-1.5">
                 {messages
                   .filter(
@@ -1546,7 +1546,7 @@ export default function MessagesPage() {
                       href={m.attachmentUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="aspect-square rounded-lg overflow-hidden border border-[#E5E5E1]"
+                      className="aspect-square rounded-lg overflow-hidden border border-[var(--echo-border)]"
                     >
                       <img src={m.attachmentUrl} alt="Shared" className="w-full h-full object-cover" />
                     </a>
@@ -1562,11 +1562,11 @@ export default function MessagesPage() {
         <div className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center p-4">
           <form
             onSubmit={createGroupChat}
-            className="w-full max-w-md bg-[#FFFFFF] border border-[#E5E5E1] rounded-xl overflow-hidden"
+            className="w-full max-w-md bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-xl overflow-hidden"
           >
-            <div className="px-4 py-3 border-b border-[#E5E5E1] flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#191A18]">Create Group Chat</h3>
-              <button type="button" onClick={() => setShowGroupModal(false)} className="text-[#777A76]">
+            <div className="px-4 py-3 border-b border-[var(--echo-border)] flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-[var(--echo-text)]">Create Group Chat</h3>
+              <button type="button" onClick={() => setShowGroupModal(false)} className="text-[var(--echo-muted)]">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -1577,14 +1577,14 @@ export default function MessagesPage() {
                 value={groupName}
                 onChange={(e) => setGroupName(e.target.value)}
                 placeholder="Group name..."
-                className="w-full px-3 py-2 text-sm bg-[#F7F7F4] border border-[#E5E5E1] rounded-lg focus:outline-none focus:border-[#3457D5]"
+                className="w-full px-3 py-2 text-sm bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-lg focus:outline-none focus:border-[var(--echo-accent)]"
               />
-              <div className="text-xs font-medium text-[#777A76]">Select members</div>
-              <div className="max-h-48 overflow-y-auto divide-y divide-[#E5E5E1] border border-[#E5E5E1] rounded-lg">
+              <div className="text-xs font-medium text-[var(--echo-muted)]">Select members</div>
+              <div className="max-h-48 overflow-y-auto divide-y divide-[var(--echo-border)] border border-[var(--echo-border)] rounded-lg">
                 {connections.map((conn) => {
                   const checked = groupMembers.includes(conn.username);
                   return (
-                    <label key={conn.id} className="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-[#F7F7F4]">
+                    <label key={conn.id} className="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-[var(--echo-elevated)]">
                       <input
                         type="checkbox"
                         checked={checked}
@@ -1594,7 +1594,7 @@ export default function MessagesPage() {
                           )
                         }
                       />
-                      <span className="text-sm text-[#191A18]">@{conn.username}</span>
+                      <span className="text-sm text-[var(--echo-text)]">@{conn.username}</span>
                     </label>
                   );
                 })}
@@ -1609,7 +1609,7 @@ export default function MessagesPage() {
 
       {/* Active / Incoming Call Overlay */}
       {callState.status !== 'idle' && (
-        <div className="fixed inset-0 z-50 bg-[#191A18]/90 flex flex-col items-center justify-center p-6 text-white">
+        <div className="fixed inset-0 z-50 bg-[var(--echo-text)]/90 flex flex-col items-center justify-center p-6 text-white">
           <div className="text-lg font-semibold mb-1">@{callState.peerUsername || 'member'}</div>
           <div className="text-xs text-white/70 mb-6 capitalize">
             {callState.status === 'incoming'
@@ -1646,19 +1646,19 @@ export default function MessagesPage() {
       {/* New Message Modal */}
       {showNewModal && (
         <div className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#FFFFFF] border border-[#E5E5E1] rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#E5E5E1] flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#191A18]">New Message</h3>
+          <div className="w-full max-w-md bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--echo-border)] flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-[var(--echo-text)]">New Message</h3>
               <button
                 onClick={() => setShowNewModal(false)}
-                className="text-[#777A76] hover:text-[#191A18]"
+                className="text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="max-h-80 overflow-y-auto divide-y divide-[#E5E5E1]">
+            <div className="max-h-80 overflow-y-auto divide-y divide-[var(--echo-border)]">
               {connections.length === 0 ? (
-                <div className="p-6 text-center text-sm text-[#777A76]">
+                <div className="p-6 text-center text-sm text-[var(--echo-muted)]">
                   Connect with people first to start a conversation.
                 </div>
               ) : (
@@ -1666,7 +1666,7 @@ export default function MessagesPage() {
                   <button
                     key={conn.id}
                     onClick={() => startConversation(conn.username)}
-                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-[#F7F7F4] text-left"
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-[var(--echo-elevated)] text-left"
                   >
                     <Avatar
                       src={conn.avatarUrl}
@@ -1675,10 +1675,10 @@ export default function MessagesPage() {
                       size="sm"
                     />
                     <div>
-                      <div className="text-sm font-medium text-[#191A18]">
+                      <div className="text-sm font-medium text-[var(--echo-text)]">
                         {conn.displayName || `@${conn.username}`}
                       </div>
-                      <div className="text-xs text-[#777A76]">@{conn.username}</div>
+                      <div className="text-xs text-[var(--echo-muted)]">@{conn.username}</div>
                     </div>
                   </button>
                 ))

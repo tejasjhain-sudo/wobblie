@@ -82,11 +82,11 @@ export function PwaManager() {
   }
 
   return (
-    <div className="fixed bottom-20 sm:bottom-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-[#E5E5E1] bg-[#FFFFFF] px-4 py-2.5 shadow-lg">
+    <div className="fixed bottom-20 sm:bottom-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-[var(--echo-border)] bg-[var(--echo-surface)] px-4 py-2.5 shadow-lg">
       <button
         type="button"
         onClick={handleInstall}
-        className="flex items-center gap-2 text-xs font-semibold text-[#3457D5] hover:underline"
+        className="flex items-center gap-2 text-xs font-semibold text-[var(--echo-accent)] hover:underline"
       >
         <Download className="w-4 h-4" />
         <span>Install ECHO App</span>
@@ -95,7 +95,7 @@ export function PwaManager() {
         type="button"
         onClick={() => setDismissed(true)}
         aria-label="Dismiss install prompt"
-        className="p-1 rounded-lg text-[#777A76] hover:bg-[#F7F7F4]"
+        className="p-1 rounded-lg text-[var(--echo-muted)] hover:bg-[var(--echo-elevated)]"
       >
         <X className="w-3.5 h-3.5" />
       </button>

@@ -28,17 +28,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-[#F7F7F4] text-[#191A18]">
-      <header className="sticky top-0 z-30 h-14 bg-[#FFFFFF] border-b border-[#E5E5E1] px-4 sm:px-6 flex items-center justify-between">
+    <div className="min-h-screen bg-[var(--echo-elevated)] text-[var(--echo-text)]">
+      <header className="sticky top-0 z-30 h-14 bg-[var(--echo-surface)] border-b border-[var(--echo-border)] px-4 sm:px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="text-base font-bold tracking-tight text-[#3457D5]">ECHO</span>
-          <span className="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EEF2FF] text-[#3457D5]">
+          <span className="text-base font-bold tracking-tight text-[var(--echo-accent)]">ECHO</span>
+          <span className="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--echo-accent-soft)] text-[var(--echo-accent)]">
             Admin
           </span>
         </div>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#777A76] hover:text-[#191A18]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to ECHO</span>
@@ -57,8 +57,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   className={`shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                     active
-                      ? 'bg-[#3457D5]/10 text-[#3457D5]'
-                      : 'text-[#777A76] hover:text-[#191A18] hover:bg-[#FFFFFF]'
+                      ? 'bg-[var(--echo-accent)]/10 text-[var(--echo-accent)]'
+                      : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-surface)]'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />

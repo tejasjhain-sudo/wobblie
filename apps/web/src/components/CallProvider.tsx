@@ -320,7 +320,7 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
       <audio ref={remoteAudioRef} autoPlay className="hidden" />
 
       {callState.status !== 'idle' && (
-        <div className="fixed inset-0 z-50 bg-[#191A18]/95 flex flex-col items-center justify-center p-6 text-white">
+        <div className="fixed inset-0 z-50 bg-[var(--echo-text)]/95 flex flex-col items-center justify-center p-6 text-white">
           {callState.mediaType === 'video' &&
           (callState.status === 'calling' ||
             callState.status === 'connecting' ||

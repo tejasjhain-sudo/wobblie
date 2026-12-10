@@ -368,7 +368,7 @@ export default function CreatePostPage() {
       </Card>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/25 text-[#DC2626] text-xs font-semibold flex items-center gap-2 animate-echo-scale-in">
+        <div className="p-3.5 rounded-xl bg-[var(--echo-danger)]/10 border border-[#DC2626]/25 text-[var(--echo-danger)] text-xs font-semibold flex items-center gap-2 animate-echo-scale-in">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -535,7 +535,7 @@ export default function CreatePostPage() {
                 <button
                   type="button"
                   onClick={() => setPollOptions(pollOptions.filter((_, i) => i !== idx))}
-                  className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[var(--echo-muted)] hover:text-[#DC2626]"
+                  className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[var(--echo-muted)] hover:text-[var(--echo-danger)]"
                   aria-label="Remove option"
                 >
                   <X className="w-4 h-4" />
@@ -601,7 +601,7 @@ export default function CreatePostPage() {
                           setImages((prev) => prev.map((i) => (i.id === img.id ? { ...i, status: 'uploading' } : i)));
                           uploadImageItem(img.id, img.file);
                         }}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white text-black text-[11px] font-bold"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[var(--echo-surface)] text-black text-[11px] font-bold"
                       >
                         <RotateCcw className="w-3 h-3" /> Retry
                       </button>

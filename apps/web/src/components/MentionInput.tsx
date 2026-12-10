@@ -121,7 +121,7 @@ export function MentionInput({
       )}
 
       {open && suggestions.length > 0 && (
-        <div className="absolute left-0 right-0 mt-1.5 bg-[#FFFFFF] border border-[#E5E5E1] rounded-xl shadow-lg py-1 z-50 max-h-56 overflow-y-auto">
+        <div className="absolute left-0 right-0 mt-1.5 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-xl shadow-lg py-1 z-50 max-h-56 overflow-y-auto">
           {suggestions.map((u, idx) => (
             <button
               key={u.username}
@@ -131,7 +131,7 @@ export function MentionInput({
                 selectUser(u.username);
               }}
               className={`w-full px-3 py-2 flex items-center gap-2.5 text-left text-sm transition-colors ${
-                idx === activeIndex ? 'bg-[#EEF2FF] text-[#3457D5]' : 'hover:bg-[#F7F7F4] text-[#191A18]'
+                idx === activeIndex ? 'bg-[var(--echo-accent-soft)] text-[var(--echo-accent)]' : 'hover:bg-[var(--echo-elevated)] text-[var(--echo-text)]'
               }`}
             >
               <Avatar src={u.avatarUrl} alt={u.username} fallback={u.username} size="sm" />

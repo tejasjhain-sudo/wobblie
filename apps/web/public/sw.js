@@ -1,4 +1,4 @@
-const CACHE_NAME = 'echo-static-v1';
+const CACHE_NAME = 'echo-static-v2';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE_ASSETS = [OFFLINE_URL, '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
 

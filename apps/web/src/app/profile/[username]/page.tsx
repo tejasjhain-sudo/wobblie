@@ -308,20 +308,22 @@ export default function ProfilePage() {
     <AppShell>
       {!profile ? (
         <div className="space-y-4 animate-pulse">
-          <div className="h-32 rounded-xl bg-[#E5E5E1]" />
-          <div className="h-24 rounded-xl bg-[#E5E5E1]" />
+          <div className="h-32 rounded-xl bg-[var(--echo-border)]" />
+          <div className="h-24 rounded-xl bg-[var(--echo-border)]" />
         </div>
       ) : (
         <div className="space-y-4">
           {/* Compact Profile Header */}
           <Card className="overflow-hidden">
             {/* Compact Cover Banner */}
-            <div className="h-24 sm:h-32 w-full bg-gradient-to-r from-[#EEF2FF] via-[#F3F4F6] to-[#E5E7EB] border-b border-[#E5E5E1]" />
+            <div className="relative h-28 sm:h-36 w-full echo-gradient-bg border-b border-[var(--echo-border)] overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+            </div>
 
             <div className="px-4 sm:px-6 pb-5">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 -mt-10 sm:-mt-12 mb-3">
                 <div className="relative inline-block">
-                  <div className="relative rounded-full ring-4 ring-white bg-white inline-block">
+                  <div className="relative rounded-full ring-4 ring-[var(--echo-surface)] bg-[var(--echo-surface)] inline-block">
                     <Avatar
                       alt={profile.username}
                       fallback={profile.username}
@@ -330,13 +332,13 @@ export default function ProfilePage() {
                     />
                     {profile.presence?.isOnline && !editing && (
                       <span
-                        className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white"
+                        className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-[var(--echo-surface)]"
                         title="Online now"
                       />
                     )}
                   </div>
                   {editing && (
-                    <label className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#3457D5] text-white flex items-center justify-center cursor-pointer shadow-sm hover:bg-[#2B48B3]">
+                    <label className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full echo-gradient-bg text-white flex items-center justify-center cursor-pointer shadow-sm hover:opacity-95">
                       <Camera className="w-3.5 h-3.5" />
                       <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} />
                     </label>
@@ -398,8 +400,8 @@ export default function ProfilePage() {
               {/* Identity */}
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
-                  <h1 className="text-xl font-bold tracking-tight text-[#191A18]">@{profile.username}</h1>
-                  <BadgeCheck className="w-4 h-4 text-[#3457D5]" aria-label="Verified profile" />
+                  <h1 className="text-xl font-bold tracking-tight text-[var(--echo-text)]">@{profile.username}</h1>
+                  <BadgeCheck className="w-4 h-4 text-[var(--echo-accent)]" aria-label="Verified profile" />
                 </div>
 
                 {editing ? (
@@ -410,7 +412,7 @@ export default function ProfilePage() {
                       rows={2}
                       maxLength={240}
                       placeholder="Write a short bio..."
-                      className="w-full rounded-lg border border-[#E5E5E1] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3457D5]/20"
+                      className="w-full rounded-lg border border-[var(--echo-border)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--echo-accent)]/20"
                     />
                     <div className="flex items-center gap-2">
                       <Button type="submit" size="sm" disabled={uploading}>
@@ -423,11 +425,11 @@ export default function ProfilePage() {
                   </form>
                 ) : (
                   profile.bio && (
-                    <p className="text-sm text-[#191A18]/90 leading-relaxed max-w-2xl">{profile.bio}</p>
+                    <p className="text-sm text-[var(--echo-text)]/90 leading-relaxed max-w-2xl">{profile.bio}</p>
                   )
                 )}
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#777A76] pt-0.5">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--echo-muted)] pt-0.5">
                   {profile.presence?.isOnline ? (
                     <span className="inline-flex items-center gap-1.5 text-emerald-600 font-medium">
                       <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -458,22 +460,22 @@ export default function ProfilePage() {
                     onClick={() => setActiveTab('Posts')}
                     className="hover:underline text-left"
                   >
-                    <span className="font-semibold text-[#191A18]">
+                    <span className="font-semibold text-[var(--echo-text)]">
                       {profile.stats?.postsCount ?? posts.length}
                     </span>{' '}
-                    <span className="text-[#777A76]">Posts</span>
+                    <span className="text-[var(--echo-muted)]">Posts</span>
                   </button>
                   <Link href={`/profile/${profile.username}/followers`} className="hover:underline">
-                    <span className="font-semibold text-[#191A18]">{profile.stats?.followersCount ?? 0}</span>{' '}
-                    <span className="text-[#777A76]">Followers</span>
+                    <span className="font-semibold text-[var(--echo-text)]">{profile.stats?.followersCount ?? 0}</span>{' '}
+                    <span className="text-[var(--echo-muted)]">Followers</span>
                   </Link>
                   <Link href={`/profile/${profile.username}/following`} className="hover:underline">
-                    <span className="font-semibold text-[#191A18]">{profile.stats?.followingCount ?? 0}</span>{' '}
-                    <span className="text-[#777A76]">Following</span>
+                    <span className="font-semibold text-[var(--echo-text)]">{profile.stats?.followingCount ?? 0}</span>{' '}
+                    <span className="text-[var(--echo-muted)]">Following</span>
                   </Link>
                   <Link href={`/profile/${profile.username}/connections`} className="hover:underline">
-                    <span className="font-semibold text-[#191A18]">{profile.stats?.connectionsCount ?? 0}</span>{' '}
-                    <span className="text-[#777A76]">Connections</span>
+                    <span className="font-semibold text-[var(--echo-text)]">{profile.stats?.connectionsCount ?? 0}</span>{' '}
+                    <span className="text-[var(--echo-muted)]">Connections</span>
                   </Link>
                 </div>
               </div>
@@ -481,7 +483,7 @@ export default function ProfilePage() {
           </Card>
 
           {/* Sticky Profile Navigation */}
-          <div className="sticky top-14 z-20 bg-[#F7F7F4]/95 backdrop-blur-sm border-b border-[#E5E5E1] -mx-1 px-1">
+          <div className="sticky top-14 z-20 bg-[var(--echo-surface)]/95 backdrop-blur-md border border-[var(--echo-border)] rounded-2xl px-2">
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
               {PROFILE_TABS.map((tab) => {
                 const isActive = activeTab === tab;
@@ -490,13 +492,16 @@ export default function ProfilePage() {
                     key={tab}
                     type="button"
                     onClick={() => setActiveTab(tab)}
-                    className={`shrink-0 px-3.5 py-2.5 text-sm font-medium border-b-2 transition-colors ${
+                    className={`relative shrink-0 px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'border-[#3457D5] text-[#191A18]'
-                        : 'border-transparent text-[#777A76] hover:text-[#191A18]'
+                        ? 'text-[var(--echo-text)] font-semibold'
+                        : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
                     }`}
                   >
                     {tab}
+                    {isActive && (
+                      <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full echo-gradient-bg" />
+                    )}
                   </button>
                 );
               })}
@@ -507,10 +512,25 @@ export default function ProfilePage() {
           {activeTab === 'Posts' && (
             <div className="space-y-4">
               {postsLoading && posts.length === 0 ? (
-                <Card className="p-8 text-center text-sm text-[#777A76]">Loading posts...</Card>
+                <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading posts...</Card>
               ) : posts.length === 0 ? (
-                <Card className="p-8 text-center text-sm text-[#777A76]">
-                  No public posts yet.
+                <Card className="p-10 text-center space-y-3">
+                  <div className="w-11 h-11 rounded-2xl bg-[var(--echo-accent-soft)] text-[var(--echo-accent)] flex items-center justify-center mx-auto">
+                    <BadgeCheck className="w-5 h-5" />
+                  </div>
+                  <p className="text-sm font-semibold text-[var(--echo-text)]">No public posts yet</p>
+                  <p className="text-xs text-[var(--echo-muted)] max-w-xs mx-auto">
+                    {isOwner
+                      ? 'Share your first thought, photo, or question with ECHO.'
+                      : `When @${profile.username} shares public posts, they will appear here.`}
+                  </p>
+                  {isOwner && (
+                    <div className="pt-1">
+                      <Link href="/create">
+                        <Button variant="primary" size="sm">Create your first post</Button>
+                      </Link>
+                    </div>
+                  )}
                 </Card>
               ) : (
                 <>
@@ -533,12 +553,12 @@ export default function ProfilePage() {
           {activeTab === 'Reels' && (
             <div className="space-y-4">
               {reelsLoading && reels.length === 0 ? (
-                <Card className="p-8 text-center text-sm text-[#777A76]">Loading reels...</Card>
+                <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading reels...</Card>
               ) : reels.length === 0 ? (
                 <Card className="p-8 text-center space-y-2">
-                  <Film className="w-6 h-6 text-[#777A76] mx-auto" />
-                  <p className="text-sm font-medium text-[#191A18]">No reels yet</p>
-                  <p className="text-xs text-[#777A76]">Video reels shared by @{profile.username} will appear here.</p>
+                  <Film className="w-6 h-6 text-[var(--echo-muted)] mx-auto" />
+                  <p className="text-sm font-medium text-[var(--echo-text)]">No reels yet</p>
+                  <p className="text-xs text-[var(--echo-muted)]">Video reels shared by @{profile.username} will appear here.</p>
                 </Card>
               ) : (
                 <div className="grid grid-cols-3 gap-2">
@@ -546,7 +566,7 @@ export default function ProfilePage() {
                     <Link
                       key={r.id}
                       href={`/posts/${r.id}`}
-                      className="group relative aspect-[9/16] rounded-xl overflow-hidden bg-[#191A18] border border-[#E5E5E1]"
+                      className="group relative aspect-[9/16] rounded-xl overflow-hidden bg-[var(--echo-text)] border border-[var(--echo-border)]"
                     >
                       {r.mediaUrls?.[0] ? (
                         <video
@@ -577,12 +597,12 @@ export default function ProfilePage() {
           {activeTab === 'Photos' && (
             <div className="space-y-4">
               {photosLoading && photos.length === 0 ? (
-                <Card className="p-8 text-center text-sm text-[#777A76]">Loading photos...</Card>
+                <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading photos...</Card>
               ) : photos.length === 0 ? (
                 <Card className="p-8 text-center space-y-2">
-                  <ImageIcon className="w-6 h-6 text-[#777A76] mx-auto" />
-                  <p className="text-sm font-medium text-[#191A18]">No photos yet</p>
-                  <p className="text-xs text-[#777A76]">Image posts shared by @{profile.username} will appear here.</p>
+                  <ImageIcon className="w-6 h-6 text-[var(--echo-muted)] mx-auto" />
+                  <p className="text-sm font-medium text-[var(--echo-text)]">No photos yet</p>
+                  <p className="text-xs text-[var(--echo-muted)]">Image posts shared by @{profile.username} will appear here.</p>
                 </Card>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -590,7 +610,7 @@ export default function ProfilePage() {
                     <Link
                       key={p.id}
                       href={`/posts/${p.id}`}
-                      className="group relative aspect-square rounded-xl overflow-hidden bg-[#E5E5E1] border border-[#E5E5E1]"
+                      className="group relative aspect-square rounded-xl overflow-hidden bg-[var(--echo-border)] border border-[var(--echo-border)]"
                     >
                       {p.mediaUrls?.[0] && (
                         <img
@@ -616,12 +636,12 @@ export default function ProfilePage() {
           {activeTab === 'Text' && (
             <div className="space-y-3">
               {textLoading && textPosts.length === 0 ? (
-                <Card className="p-8 text-center text-sm text-[#777A76]">Loading text posts...</Card>
+                <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading text posts...</Card>
               ) : textPosts.length === 0 ? (
                 <Card className="p-8 text-center space-y-2">
-                  <FileText className="w-6 h-6 text-[#777A76] mx-auto" />
-                  <p className="text-sm font-medium text-[#191A18]">No text posts yet</p>
-                  <p className="text-xs text-[#777A76]">Text-only posts by @{profile.username} will appear here.</p>
+                  <FileText className="w-6 h-6 text-[var(--echo-muted)] mx-auto" />
+                  <p className="text-sm font-medium text-[var(--echo-text)]">No text posts yet</p>
+                  <p className="text-xs text-[var(--echo-muted)]">Text-only posts by @{profile.username} will appear here.</p>
                 </Card>
               ) : (
                 textPosts.map((p) => {
@@ -630,25 +650,25 @@ export default function ProfilePage() {
                   return (
                     <Card key={p.id} className="p-4 space-y-2">
                       {p.title && (
-                        <Link href={`/posts/${p.id}`} className="block text-sm font-semibold text-[#191A18] hover:text-[#3457D5]">
+                        <Link href={`/posts/${p.id}`} className="block text-sm font-semibold text-[var(--echo-text)] hover:text-[var(--echo-accent)]">
                           {p.title}
                         </Link>
                       )}
-                      <p className={`text-sm text-[#191A18]/90 whitespace-pre-wrap leading-relaxed ${!expanded && isLong ? 'line-clamp-4' : ''}`}>
+                      <p className={`text-sm text-[var(--echo-text)]/90 whitespace-pre-wrap leading-relaxed ${!expanded && isLong ? 'line-clamp-4' : ''}`}>
                         {p.body}
                       </p>
                       {isLong && (
                         <button
                           type="button"
                           onClick={() => setExpandedTextIds((prev) => ({ ...prev, [p.id]: !expanded }))}
-                          className="text-xs font-medium text-[#3457D5] hover:underline"
+                          className="text-xs font-medium text-[var(--echo-accent)] hover:underline"
                         >
                           {expanded ? 'Show less' : 'Read more'}
                         </button>
                       )}
-                      <div className="flex items-center justify-between pt-1 text-xs text-[#777A76]">
+                      <div className="flex items-center justify-between pt-1 text-xs text-[var(--echo-muted)]">
                         <span>{new Date(p.createdAt).toLocaleDateString()}</span>
-                        <Link href={`/posts/${p.id}`} className="hover:text-[#191A18]">
+                        <Link href={`/posts/${p.id}`} className="hover:text-[var(--echo-text)]">
                           {p.reactionsCount ?? 0} reactions · {p.commentsCount ?? 0} replies
                         </Link>
                       </div>
@@ -663,28 +683,28 @@ export default function ProfilePage() {
           {activeTab === 'Replies' && (
             <div className="space-y-3">
               {repliesLoading && replies.length === 0 ? (
-                <Card className="p-8 text-center text-sm text-[#777A76]">Loading replies...</Card>
+                <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading replies...</Card>
               ) : replies.length === 0 ? (
-                <Card className="p-8 text-center text-sm text-[#777A76]">
+                <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">
                   No public replies yet.
                 </Card>
               ) : (
                 <>
                   {replies.map((r) => (
                     <Link key={r.id} href={`/posts/${r.post.id}`} className="block">
-                      <Card className="p-4 hover:border-[#3457D5]/40 transition-colors space-y-2">
-                        <div className="text-xs text-[#777A76] flex items-center gap-1.5">
+                      <Card className="p-4 hover:border-[var(--echo-accent)]/40 transition-colors space-y-2">
+                        <div className="text-xs text-[var(--echo-muted)] flex items-center gap-1.5">
                           <MessageSquare className="w-3.5 h-3.5" />
                           <span>
-                            Replied to <span className="font-medium text-[#191A18]">@{r.post.authorUsername}</span>
+                            Replied to <span className="font-medium text-[var(--echo-text)]">@{r.post.authorUsername}</span>
                           </span>
                           <span>·</span>
                           <span>{new Date(r.createdAt).toLocaleDateString()}</span>
                         </div>
-                        <p className="text-xs text-[#777A76] bg-[#F7F7F4] rounded-md px-3 py-2 line-clamp-2 border border-[#E5E5E1]">
+                        <p className="text-xs text-[var(--echo-muted)] bg-[var(--echo-elevated)] rounded-md px-3 py-2 line-clamp-2 border border-[var(--echo-border)]">
                           {r.post.title || r.post.body}
                         </p>
-                        <p className="text-sm text-[#191A18] whitespace-pre-wrap">{r.body}</p>
+                        <p className="text-sm text-[var(--echo-text)] whitespace-pre-wrap">{r.body}</p>
                       </Card>
                     </Link>
                   ))}
@@ -704,12 +724,12 @@ export default function ProfilePage() {
           {activeTab === 'Liked' && (
             <div className="space-y-4">
               {likedLoading && likedPosts.length === 0 ? (
-                <Card className="p-8 text-center text-sm text-[#777A76]">Loading liked posts...</Card>
+                <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading liked posts...</Card>
               ) : likedPosts.length === 0 ? (
                 <Card className="p-8 text-center space-y-2">
-                  <Heart className="w-6 h-6 text-[#777A76] mx-auto" />
-                  <p className="text-sm font-medium text-[#191A18]">No liked posts yet</p>
-                  <p className="text-xs text-[#777A76]">Public posts liked by @{profile.username} will appear here.</p>
+                  <Heart className="w-6 h-6 text-[var(--echo-muted)] mx-auto" />
+                  <p className="text-sm font-medium text-[var(--echo-text)]">No liked posts yet</p>
+                  <p className="text-xs text-[var(--echo-muted)]">Public posts liked by @{profile.username} will appear here.</p>
                 </Card>
               ) : (
                 likedPosts.map((p) => <PostCard key={p.id} post={p} />)
@@ -721,14 +741,14 @@ export default function ProfilePage() {
           {activeTab === 'About' && (
             <Card className="p-5 space-y-5">
               <div className="space-y-1.5">
-                <h2 className="text-sm font-semibold text-[#191A18]">Bio</h2>
-                <p className="text-sm text-[#777A76] whitespace-pre-wrap">
+                <h2 className="text-sm font-semibold text-[var(--echo-text)]">Bio</h2>
+                <p className="text-sm text-[var(--echo-muted)] whitespace-pre-wrap">
                   {profile.bio || 'No bio added yet.'}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <h2 className="text-sm font-semibold text-[#191A18]">Interests</h2>
+                <h2 className="text-sm font-semibold text-[var(--echo-text)]">Interests</h2>
                 {profile.interests?.length > 0 ? (
                   <div className="flex flex-wrap gap-1.5">
                     {profile.interests.map((interest: any) => (
@@ -738,13 +758,13 @@ export default function ProfilePage() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-[#777A76]">No interests listed.</p>
+                  <p className="text-sm text-[var(--echo-muted)]">No interests listed.</p>
                 )}
               </div>
 
               {profile.communities?.length > 0 && (
                 <div className="space-y-2">
-                  <h2 className="text-sm font-semibold text-[#191A18]">Communities</h2>
+                  <h2 className="text-sm font-semibold text-[var(--echo-text)]">Communities</h2>
                   <div className="flex flex-wrap gap-2">
                     {profile.communities.map((c: any) => (
                       <Link key={c.id} href={`/communities/${c.slug}`}>
@@ -757,8 +777,8 @@ export default function ProfilePage() {
 
               {profile.createdAt && (
                 <div className="space-y-1">
-                  <h2 className="text-sm font-semibold text-[#191A18]">Joined</h2>
-                  <p className="text-sm text-[#777A76]">
+                  <h2 className="text-sm font-semibold text-[var(--echo-text)]">Joined</h2>
+                  <p className="text-sm text-[var(--echo-muted)]">
                     {new Date(profile.createdAt).toLocaleDateString('en-US', {
                       month: 'long',
                       day: 'numeric',

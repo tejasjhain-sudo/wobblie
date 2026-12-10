@@ -46,11 +46,11 @@ function EchoLogo({ compact = false }: { compact?: boolean }) {
     <Link href="/" className="group flex items-center gap-2.5 shrink-0 focus:outline-none">
       <div className="w-9 h-9 rounded-xl echo-gradient-bg flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2" y="9" width="2.4" height="6" rx="1.2" fill="#FFFFFF" className="echo-wave-idle-1" />
-          <rect x="6.5" y="5" width="2.4" height="14" rx="1.2" fill="#FFFFFF" className="echo-wave-idle-2" />
-          <rect x="11" y="3" width="2.4" height="18" rx="1.2" fill="#FFFFFF" />
-          <rect x="15.5" y="7" width="2.4" height="10" rx="1.2" fill="#FFFFFF" className="echo-wave-idle-3" />
-          <rect x="20" y="10" width="2.4" height="4" rx="1.2" fill="#FFFFFF" className="echo-wave-idle-1" />
+          <rect x="2" y="9" width="2.4" height="6" rx="1.2" fill="var(--echo-surface)" className="echo-wave-idle-1" />
+          <rect x="6.5" y="5" width="2.4" height="14" rx="1.2" fill="var(--echo-surface)" className="echo-wave-idle-2" />
+          <rect x="11" y="3" width="2.4" height="18" rx="1.2" fill="var(--echo-surface)" />
+          <rect x="15.5" y="7" width="2.4" height="10" rx="1.2" fill="var(--echo-surface)" className="echo-wave-idle-3" />
+          <rect x="20" y="10" width="2.4" height="4" rx="1.2" fill="var(--echo-surface)" className="echo-wave-idle-1" />
         </svg>
       </div>
       <span
@@ -92,11 +92,15 @@ function MiniSparkline({ seed = 0 }: { seed?: number }) {
 export function AppShell({
   children,
   rightSidebar,
+  rightSidebarExtra,
+  excludeSuggestedUsername,
   fullWidth = false,
   wide = false,
 }: {
   children: React.ReactNode;
   rightSidebar?: React.ReactNode;
+  rightSidebarExtra?: React.ReactNode;
+  excludeSuggestedUsername?: string;
   fullWidth?: boolean;
   wide?: boolean;
 }) {
@@ -170,25 +174,36 @@ export function AppShell({
     }
 
     loadMe();
-    apiFetch<{ posts: any[] }>('/api/posts?filter=relevant&limit=8')
+    apiFetch<{ posts: any[] }>('/api/posts?filter=relevant&limit=12')
       .then((d) => {
-        const list = d.posts || [];
-        setTrendingPosts(list);
+        const cleanList = (d.posts || []).filter(
+          (p) =>
+            !p.title?.startsWith('QA ') &&
+            !p.body?.startsWith('QA ') &&
+            !p.author?.username?.startsWith('qa_')
+        );
+        setTrendingPosts(cleanList);
         const seen = new Set<string>();
         const users: any[] = [];
-        for (const p of list) {
+        for (const p of cleanList) {
           if (!p.isAnonymous && p.author?.username && !seen.has(p.author.username)) {
             seen.add(p.author.username);
             users.push(p.author);
           }
-          if (users.length >= 4) break;
+          if (users.length >= 6) break;
         }
         setSuggestedUsers(users);
       })
       .catch(() => {});
 
     apiFetch<{ rooms?: any[] }>('/api/rooms')
-      .then((r) => setLiveRooms((r.rooms || []).slice(0, 2)))
+      .then((r) =>
+        setLiveRooms(
+          (r.rooms || [])
+            .filter((rm: any) => !String(rm.title || rm.name || '').toLowerCase().includes('isolation test'))
+            .slice(0, 2)
+        )
+      )
       .catch(() => {});
 
     function handleNotifSync(e: Event) {
@@ -258,7 +273,7 @@ export function AppShell({
 
   return (
     <CallProvider>
-      <div className="min-h-screen bg-[var(--echo-bg)] text-[var(--echo-text)] flex flex-col md:flex-row">
+      <div className="min-h-screen w-full overflow-x-clip bg-[var(--echo-bg)] text-[var(--echo-text)] flex flex-col md:flex-row">
         {/* Mobile Top Header */}
         <header className="md:hidden sticky top-0 z-30 h-14 bg-[var(--echo-surface)]/95 backdrop-blur-md border-b border-[var(--echo-border)] px-4 flex items-center justify-between gap-3">
           <EchoLogo />
@@ -295,7 +310,7 @@ export function AppShell({
         </header>
 
         {/* Desktop Signal & Resonance Left Sidebar Rail */}
-        <aside className="hidden md:flex flex-col w-[76px] lg:w-[244px] shrink-0 sticky top-0 h-screen bg-[var(--echo-surface)] border-r border-[var(--echo-border)] px-3 py-5 justify-between z-30">
+        <aside className="hidden md:flex flex-col w-[76px] lg:w-[244px] shrink-0 sticky top-0 h-screen overflow-y-auto overflow-x-hidden bg-[var(--echo-surface)] border-r border-[var(--echo-border)] px-3 py-5 justify-between z-30">
           <div className="space-y-5">
             <div className="px-2">
               <EchoLogo compact />
@@ -371,7 +386,7 @@ export function AppShell({
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] min-h-[44px] transition-colors"
+              className="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] min-h-[44px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--echo-accent)]/40"
               aria-label="Toggle color theme"
             >
               {theme === 'dark' ? (
@@ -417,7 +432,7 @@ export function AppShell({
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full text-left flex items-center gap-3 px-4 py-2.5 text-sm text-[#DC2626] hover:bg-[var(--echo-elevated)]"
+                    className="w-full text-left flex items-center gap-3 px-4 py-2.5 text-sm text-[var(--echo-danger)] hover:bg-[var(--echo-elevated)]"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Log out</span>
@@ -482,6 +497,8 @@ export function AppShell({
                           className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[var(--echo-surface)] border border-[var(--echo-border)] text-sm text-[var(--echo-text)] placeholder:text-[var(--echo-muted)] focus:outline-none focus:border-[var(--echo-accent)] transition-colors"
                         />
                       </form>
+
+                      {rightSidebarExtra}
 
                       {/* Compact Profile Card (No Email Shown Publicly) */}
                       {me ? (
@@ -548,13 +565,20 @@ export function AppShell({
                                 href={`/rooms/${room.id}`}
                                 className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[var(--echo-elevated)] hover:border-[var(--echo-accent)] border border-transparent transition-all"
                               >
-                                <div className="min-w-0">
-                                  <p className="text-xs font-semibold text-[var(--echo-text)] truncate">
-                                    {room.title || room.name || 'Audio Room'}
-                                  </p>
-                                  <p className="text-[11px] text-[var(--echo-muted)]">
-                                    {room.participantCount ?? room._count?.participants ?? 1} listening
-                                  </p>
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <div className="flex items-center gap-0.5 h-4 shrink-0" aria-hidden="true">
+                                    <span className="w-0.5 h-3 rounded-full bg-[var(--echo-accent)] echo-wave-idle-1" />
+                                    <span className="w-0.5 h-4 rounded-full bg-[#EC4899] echo-wave-idle-2" />
+                                    <span className="w-0.5 h-2.5 rounded-full bg-[#F97316] echo-wave-idle-3" />
+                                  </div>
+                                  <div className="min-w-0">
+                                    <p className="text-xs font-semibold text-[var(--echo-text)] truncate">
+                                      {room.title || room.name || 'Audio Room'}
+                                    </p>
+                                    <p className="text-[11px] text-[var(--echo-muted)] tabular-nums">
+                                      {room.participantCount ?? room._count?.participants ?? 1} listening
+                                    </p>
+                                  </div>
                                 </div>
                                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold echo-gradient-bg text-white shrink-0">
                                   LIVE
@@ -578,8 +602,8 @@ export function AppShell({
                           </div>
                           <div className="space-y-3">
                             {suggestedUsers
-                              .filter((u) => u.username !== me?.username)
-                              .slice(0, 4)
+                              .filter((u) => u.username !== me?.username && u.username !== excludeSuggestedUsername)
+                              .slice(0, 3)
                               .map((u) => {
                                 const isFollowing = Boolean(followedMap[u.username]);
                                 const busy = Boolean(followingBusy[u.username]);
@@ -600,10 +624,10 @@ export function AppShell({
                                       type="button"
                                       disabled={busy}
                                       onClick={() => handleQuickFollow(u.username)}
-                                      className={`text-xs font-semibold px-2.5 py-1 rounded-full transition-all disabled:opacity-50 ${
+                                      className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all disabled:opacity-50 min-h-[32px] ${
                                         isFollowing
-                                          ? 'bg-[var(--echo-elevated)] text-[var(--echo-muted)]'
-                                          : 'text-[var(--echo-accent)] hover:bg-[var(--echo-accent-soft)]'
+                                          ? 'bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-[var(--echo-text)]'
+                                          : 'echo-gradient-bg text-white shadow-sm hover:opacity-95'
                                       }`}
                                     >
                                       {isFollowing ? 'Following' : 'Follow'}
@@ -640,7 +664,7 @@ export function AppShell({
                                 >
                                   <div className="min-w-0 space-y-0.5">
                                     <p className="text-xs font-semibold text-[var(--echo-text)] group-hover:text-[var(--echo-accent)] line-clamp-1">
-                                      {p.title || p.body || 'Media post'}
+                                      {p.title?.trim() || p.body?.trim() || 'Shared media'}
                                     </p>
                                     <p className="text-[11px] text-[var(--echo-muted)]">
                                       {p.isAnonymous ? 'Anonymous' : `@${p.author?.username || 'member'}`} · {count}{' '}

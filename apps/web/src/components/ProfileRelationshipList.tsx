@@ -38,31 +38,31 @@ export function ProfileRelationshipList({
         <div className="flex items-center gap-3">
           <Link
             href={`/profile/${username}`}
-            className="p-2 rounded-lg border border-[#E5E5E1] bg-[#FFFFFF] text-[#777A76] hover:text-[#191A18]"
+            className="p-2 rounded-lg border border-[var(--echo-border)] bg-[var(--echo-surface)] text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-lg font-bold text-[#191A18]">{title}</h1>
-            <p className="text-xs text-[#777A76]">@{username}</p>
+            <h1 className="text-lg font-bold text-[var(--echo-text)]">{title}</h1>
+            <p className="text-xs text-[var(--echo-muted)]">@{username}</p>
           </div>
         </div>
 
         <div className="relative">
-          <Search className="w-4 h-4 text-[#777A76] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--echo-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={`Search ${title.toLowerCase()}...`}
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#E5E5E1] bg-[#FFFFFF] text-sm focus:outline-none focus:border-[#3457D5]"
+            className="w-full pl-10 pr-4 py-2 rounded-xl border border-[var(--echo-border)] bg-[var(--echo-surface)] text-sm focus:outline-none focus:border-[var(--echo-accent)]"
           />
         </div>
 
         {loading ? (
-          <Card className="p-6 text-sm text-[#777A76]">Loading...</Card>
+          <Card className="p-6 text-sm text-[var(--echo-muted)]">Loading...</Card>
         ) : filtered.length === 0 ? (
-          <Card className="p-6 text-center text-sm text-[#777A76]">No users found.</Card>
+          <Card className="p-6 text-center text-sm text-[var(--echo-muted)]">No users found.</Card>
         ) : (
           <div className="space-y-2">
             {filtered.map((u) => (
@@ -70,10 +70,10 @@ export function ProfileRelationshipList({
                 <Link href={`/profile/${u.username}`} className="flex items-center gap-3 min-w-0">
                   <Avatar src={u.avatarUrl} alt={u.username} fallback={u.username} size="md" />
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[#191A18] truncate">
+                    <div className="text-sm font-semibold text-[var(--echo-text)] truncate">
                       @{u.username}
                     </div>
-                    {u.bio && <p className="text-xs text-[#777A76] truncate">{u.bio}</p>}
+                    {u.bio && <p className="text-xs text-[var(--echo-muted)] truncate">{u.bio}</p>}
                   </div>
                 </Link>
                 <Link href={`/profile/${u.username}`}>

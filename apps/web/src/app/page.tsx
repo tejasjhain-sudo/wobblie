@@ -174,7 +174,7 @@ export default function HomePage() {
       <div className="space-y-4">
         <DropsRow />
         {/* Sticky Underline Feed Tabs */}
-        <div className="sticky top-14 z-20 bg-[#F7F7F4]/95 backdrop-blur-sm flex items-center gap-6 border-b border-[#E5E5E1] pt-1">
+        <div className="sticky top-14 z-20 bg-[var(--echo-bg)]/95 backdrop-blur-sm flex items-center gap-6 border-b border-[var(--echo-border)] pt-1">
           {(
             [
               { id: 'relevant', label: 'For You' },
@@ -186,8 +186,8 @@ export default function HomePage() {
               onClick={() => setFilter(tab.id)}
               className={`pb-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
                 filter === tab.id
-                  ? 'border-[#3457D5] text-[#191A18] font-semibold'
-                  : 'border-transparent text-[#777A76] hover:text-[#191A18]'
+                  ? 'border-[var(--echo-accent)] text-[var(--echo-text)] font-semibold'
+                  : 'border-transparent text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
               }`}
             >
               {tab.label}
@@ -205,7 +205,7 @@ export default function HomePage() {
                 onFocus={() => setComposerExpanded(true)}
                 onChange={setQuickBody}
                 placeholder="What's on your mind?"
-                className="w-full bg-[#F7F7F4] border border-[#E5E5E1] rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#3457D5]"
+                className="w-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[var(--echo-accent)]"
               />
               {!composerExpanded && images.length === 0 && (
                 <button
@@ -214,7 +214,7 @@ export default function HomePage() {
                     setComposerExpanded(true);
                     fileInputRef.current?.click();
                   }}
-                  className="p-2 rounded-full text-[#777A76] hover:text-[#3457D5] hover:bg-[#F7F7F4] transition-colors"
+                  className="p-2 rounded-full text-[var(--echo-muted)] hover:text-[var(--echo-accent)] hover:bg-[var(--echo-elevated)] transition-colors"
                   title="Add photo"
                 >
                   <ImageIcon className="w-4 h-4" />
@@ -228,7 +228,7 @@ export default function HomePage() {
                 value={quickTitle}
                 onChange={(e) => setQuickTitle(e.target.value)}
                 placeholder="Question title..."
-                className="w-full bg-[#F7F7F4] border border-[#E5E5E1] rounded-[10px] px-3.5 py-2 text-sm focus:outline-none focus:border-[#3457D5]"
+                className="w-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-[10px] px-3.5 py-2 text-sm focus:outline-none focus:border-[var(--echo-accent)]"
               />
             )}
 
@@ -237,7 +237,7 @@ export default function HomePage() {
                 {images.map((img, idx) => (
                   <div
                     key={img.id}
-                    className="relative group rounded-xl overflow-hidden border border-[#E5E5E1] bg-[#F7F7F4] aspect-square"
+                    className="relative group rounded-xl overflow-hidden border border-[var(--echo-border)] bg-[var(--echo-elevated)] aspect-square"
                   >
                     <img
                       src={img.previewUrl}
@@ -260,7 +260,7 @@ export default function HomePage() {
                             );
                             uploadImageItem(img.id, img.file);
                           }}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white text-[#191A18] text-[11px] font-medium"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[var(--echo-surface)] text-[var(--echo-text)] text-[11px] font-medium"
                         >
                           <RotateCcw className="w-3 h-3" />
                           Retry
@@ -314,22 +314,22 @@ export default function HomePage() {
             />
 
             {(composerExpanded || images.length > 0 || quickBody.length > 0 || quickType !== 'TEXT') && (
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5E5E1]/60">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--echo-border)]/60">
               <div className="flex flex-wrap items-center gap-1">
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={images.length >= 5}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs text-[#777A76] hover:text-[#191A18] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs text-[var(--echo-muted)] hover:text-[var(--echo-text)] disabled:opacity-50"
                 >
-                  <ImageIcon className="w-3.5 h-3.5 text-[#3457D5]" />
+                  <ImageIcon className="w-3.5 h-3.5 text-[var(--echo-accent)]" />
                   <span>Photo{images.length > 0 ? ` (${images.length}/5)` : ''}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setQuickType('TEXT')}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs ${
-                    quickType === 'TEXT' ? 'text-[#191A18] font-medium' : 'text-[#777A76]'
+                    quickType === 'TEXT' ? 'text-[var(--echo-text)] font-medium' : 'text-[var(--echo-muted)]'
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
@@ -339,7 +339,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => setQuickType('QUESTION')}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs ${
-                    quickType === 'QUESTION' ? 'text-[#3457D5] font-medium' : 'text-[#777A76]'
+                    quickType === 'QUESTION' ? 'text-[var(--echo-accent)] font-medium' : 'text-[var(--echo-muted)]'
                   }`}
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
@@ -347,7 +347,7 @@ export default function HomePage() {
                 </button>
                 <Link
                   href="/create"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs text-[#777A76] hover:text-[#191A18]"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                 >
                   <BarChart2 className="w-3.5 h-3.5" />
                   <span>Poll</span>
@@ -357,8 +357,8 @@ export default function HomePage() {
                   onClick={() => setIsAnonymous(!isAnonymous)}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs transition-colors ${
                     isAnonymous
-                      ? 'bg-[#191A18] text-white'
-                      : 'text-[#777A76] hover:text-[#191A18]'
+                      ? 'bg-[var(--echo-text)] text-white'
+                      : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
                   }`}
                 >
                   <EyeOff className="w-3.5 h-3.5" />
@@ -400,8 +400,8 @@ export default function HomePage() {
                 {idx === 1 && posts.length > 2 && (
                   <Card className="lg:hidden p-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-semibold text-[#191A18]">Trending Discussions</h3>
-                      <Link href="/discover" className="text-xs font-medium text-[#3457D5] hover:underline">
+                      <h3 className="text-sm font-semibold text-[var(--echo-text)]">Trending Discussions</h3>
+                      <Link href="/discover" className="text-xs font-medium text-[var(--echo-accent)] hover:underline">
                         See all →
                       </Link>
                     </div>
@@ -410,12 +410,12 @@ export default function HomePage() {
                         <Link
                           key={`mobile-trend-${tp.id}`}
                           href={`/posts/${tp.id}`}
-                          className="block p-2.5 rounded-xl bg-[#F7F7F4] border border-[#E5E5E1]/70 hover:border-[#3457D5]/40 transition-colors"
+                          className="block p-2.5 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)]/70 hover:border-[var(--echo-accent)]/40 transition-colors"
                         >
-                          <p className="text-xs font-medium text-[#191A18] line-clamp-1">
+                          <p className="text-xs font-medium text-[var(--echo-text)] line-clamp-1">
                             {tp.title || tp.body || 'Media post'}
                           </p>
-                          <p className="text-[11px] text-[#777A76] mt-0.5">
+                          <p className="text-[11px] text-[var(--echo-muted)] mt-0.5">
                             {tp.commentsCount ?? 0} replies
                           </p>
                         </Link>

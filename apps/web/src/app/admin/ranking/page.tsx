@@ -45,13 +45,13 @@ export default function AdminRankingPage() {
     <AdminShell>
       <div className="space-y-6 max-w-2xl">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#191A18]">Feed Ranking Control</h1>
-          <p className="text-sm text-[#777A76]">
+          <h1 className="text-xl font-bold tracking-tight text-[var(--echo-text)]">Feed Ranking Control</h1>
+          <p className="text-sm text-[var(--echo-muted)]">
             Configure deterministic weights for the For You feed. Weights must sum to 1.00.
           </p>
         </div>
 
-        {error && <Card className="p-4 text-sm text-[#DC2626]">{error}</Card>}
+        {error && <Card className="p-4 text-sm text-[var(--echo-danger)]">{error}</Card>}
         {message && <Card className="p-4 text-sm text-emerald-700 bg-emerald-50">{message}</Card>}
 
         {weights && (
@@ -59,7 +59,7 @@ export default function AdminRankingPage() {
             <form onSubmit={handleSave} className="space-y-4">
               {Object.entries(weights).map(([key, val]) => (
                 <div key={key} className="flex items-center justify-between gap-4">
-                  <label className="text-sm font-medium text-[#191A18]">{key}</label>
+                  <label className="text-sm font-medium text-[var(--echo-text)]">{key}</label>
                   <input
                     type="number"
                     step="0.05"
@@ -72,13 +72,13 @@ export default function AdminRankingPage() {
                         [key]: parseFloat(e.target.value) || 0,
                       }))
                     }
-                    className="w-24 rounded-lg border border-[#E5E5E1] px-2.5 py-1.5 text-sm text-right"
+                    className="w-24 rounded-lg border border-[var(--echo-border)] px-2.5 py-1.5 text-sm text-right"
                   />
                 </div>
               ))}
-              <div className="flex items-center justify-between pt-2 border-t border-[#E5E5E1] text-sm">
-                <span className="text-[#777A76]">Total Weight</span>
-                <span className={`font-semibold ${Math.abs(sum - 1) > 0.02 ? 'text-[#DC2626]' : 'text-emerald-600'}`}>
+              <div className="flex items-center justify-between pt-2 border-t border-[var(--echo-border)] text-sm">
+                <span className="text-[var(--echo-muted)]">Total Weight</span>
+                <span className={`font-semibold ${Math.abs(sum - 1) > 0.02 ? 'text-[var(--echo-danger)]' : 'text-emerald-600'}`}>
                   {sum.toFixed(2)}
                 </span>
               </div>

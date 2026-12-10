@@ -48,7 +48,7 @@ export default function CommunitiesPage() {
         <div className="flex items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold">Explore Communities</h1>
-            <p className="text-sm text-[#777A76]">
+            <p className="text-sm text-[var(--echo-muted)]">
               Find communities that match your interests.
             </p>
           </div>
@@ -64,8 +64,8 @@ export default function CommunitiesPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-[#3457D5] text-white border-[#3457D5]'
-                  : 'bg-[#FFFFFF] text-[#777A76] border-[#E5E5E1] hover:text-[#191A18]'
+                  ? 'bg-[var(--echo-accent)] text-white border-[var(--echo-accent)]'
+                  : 'bg-[var(--echo-surface)] text-[var(--echo-muted)] border-[var(--echo-border)] hover:text-[var(--echo-text)]'
               }`}
             >
               {cat === 'All' ? 'All' : cat.replace('-', ' ')}
@@ -81,9 +81,9 @@ export default function CommunitiesPage() {
                   <Link href={`/communities/${c.slug}`} className="text-base font-semibold hover:underline">
                     {c.name}
                   </Link>
-                  <span className="text-xs text-[#777A76] shrink-0">{c.memberCount} members</span>
+                  <span className="text-xs text-[var(--echo-muted)] shrink-0">{c.memberCount} members</span>
                 </div>
-                <p className="text-xs text-[#777A76] leading-relaxed line-clamp-2">{c.description}</p>
+                <p className="text-xs text-[var(--echo-muted)] leading-relaxed line-clamp-2">{c.description}</p>
               </div>
               <Button
                 variant={c.isMember ? 'secondary' : 'primary'}

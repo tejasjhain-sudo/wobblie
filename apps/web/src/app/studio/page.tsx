@@ -25,8 +25,8 @@ export default function CreatorStudioPage() {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-[#191A18]">Creator Studio</h1>
-            <p className="text-xs text-[#777A76]">
+            <h1 className="text-xl font-bold text-[var(--echo-text)]">Creator Studio</h1>
+            <p className="text-xs text-[var(--echo-muted)]">
               Real-time performance and content management for your ECHO profile.
             </p>
           </div>
@@ -46,13 +46,13 @@ export default function CreatorStudioPage() {
           </div>
         </div>
 
-        <div className="flex gap-2 border-b border-[#E5E5E1] pb-2.5">
+        <div className="flex gap-2 border-b border-[var(--echo-border)] pb-2.5">
           {TABS.map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={`px-3 py-1.5 rounded-[8px] text-xs font-medium transition-colors ${
-                tab === t ? 'bg-[#191A18] text-white' : 'text-[#777A76] hover:text-[#191A18]'
+                tab === t ? 'bg-[var(--echo-text)] text-white' : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
               }`}
             >
               {t}
@@ -61,54 +61,54 @@ export default function CreatorStudioPage() {
         </div>
 
         {error ? (
-          <Card className="p-8 text-center text-sm text-[#DC2626]">{error}</Card>
+          <Card className="p-8 text-center text-sm text-[var(--echo-danger)]">{error}</Card>
         ) : !data ? (
-          <Card className="p-8 text-center text-sm text-[#777A76]">Loading Creator Studio...</Card>
+          <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading Creator Studio...</Card>
         ) : (
           <>
             {tab === 'Overview' && (
               <div className="space-y-5">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <Card className="p-4">
-                    <p className="text-xs text-[#777A76]">Published Posts</p>
+                    <p className="text-xs text-[var(--echo-muted)]">Published Posts</p>
                     <p className="text-xl font-bold mt-1">{data.stats.postsCount}</p>
                   </Card>
                   <Card className="p-4">
-                    <p className="text-xs text-[#777A76]">Reels</p>
+                    <p className="text-xs text-[var(--echo-muted)]">Reels</p>
                     <p className="text-xl font-bold mt-1">{data.stats.reelsCount}</p>
                   </Card>
                   <Card className="p-4">
-                    <p className="text-xs text-[#777A76]">Total Reactions</p>
+                    <p className="text-xs text-[var(--echo-muted)]">Total Reactions</p>
                     <p className="text-xl font-bold mt-1">{data.stats.totalReactions}</p>
                   </Card>
                   <Card className="p-4">
-                    <p className="text-xs text-[#777A76]">Replies Received</p>
+                    <p className="text-xs text-[var(--echo-muted)]">Replies Received</p>
                     <p className="text-xl font-bold mt-1">{data.stats.totalComments}</p>
                   </Card>
                 </div>
 
                 <Card className="p-5 space-y-3">
                   <div className="flex items-center gap-2">
-                    <BarChart3 className="w-4 h-4 text-[#3457D5]" />
+                    <BarChart3 className="w-4 h-4 text-[var(--echo-accent)]" />
                     <h2 className="text-sm font-semibold">Recent Content</h2>
                   </div>
                   {data.posts.length === 0 && data.reels.length === 0 ? (
-                    <p className="text-xs text-[#777A76]">
+                    <p className="text-xs text-[var(--echo-muted)]">
                       No content published yet. Create a post or upload a Reel to see insights.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#E5E5E1]">
+                    <div className="divide-y divide-[var(--echo-border)]">
                       {data.posts.slice(0, 5).map((p: any) => (
                         <Link
                           key={p.id}
                           href={`/posts/${p.id}`}
-                          className="py-2.5 flex items-center justify-between gap-4 hover:bg-[#F7F7F4] px-2 -mx-2 rounded-[8px]"
+                          className="py-2.5 flex items-center justify-between gap-4 hover:bg-[var(--echo-elevated)] px-2 -mx-2 rounded-[8px]"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <FileText className="w-4 h-4 text-[#777A76] shrink-0" />
+                            <FileText className="w-4 h-4 text-[var(--echo-muted)] shrink-0" />
                             <span className="text-sm truncate">{p.title || p.body}</span>
                           </div>
-                          <span className="text-xs text-[#777A76] shrink-0">
+                          <span className="text-xs text-[var(--echo-muted)] shrink-0">
                             {p.reactionsCount} reactions · {p.commentsCount} replies
                           </span>
                         </Link>
@@ -120,9 +120,9 @@ export default function CreatorStudioPage() {
             )}
 
             {tab === 'Content' && (
-              <Card className="divide-y divide-[#E5E5E1]">
+              <Card className="divide-y divide-[var(--echo-border)]">
                 {data.posts.length === 0 ? (
-                  <p className="p-8 text-center text-sm text-[#777A76]">No posts yet.</p>
+                  <p className="p-8 text-center text-sm text-[var(--echo-muted)]">No posts yet.</p>
                 ) : (
                   data.posts.map((p: any) => (
                     <div key={p.id} className="p-4 flex items-center justify-between gap-4">
@@ -130,11 +130,11 @@ export default function CreatorStudioPage() {
                         <Link href={`/posts/${p.id}`} className="text-sm font-medium hover:underline truncate block">
                           {p.title || p.body}
                         </Link>
-                        <p className="text-xs text-[#777A76]">
+                        <p className="text-xs text-[var(--echo-muted)]">
                           {p.type} · {new Date(p.createdAt).toLocaleDateString()}
                         </p>
                       </div>
-                      <span className="text-xs text-[#777A76] shrink-0">
+                      <span className="text-xs text-[var(--echo-muted)] shrink-0">
                         {p.reactionsCount} reactions
                       </span>
                     </div>
@@ -146,11 +146,11 @@ export default function CreatorStudioPage() {
             {tab === 'Audience' && (
               <Card className="p-6 space-y-2">
                 <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#3457D5]" />
+                  <Users className="w-4 h-4 text-[var(--echo-accent)]" />
                   <h2 className="text-sm font-semibold">Connections</h2>
                 </div>
                 <p className="text-2xl font-bold">{data.stats.connectionsCount}</p>
-                <p className="text-xs text-[#777A76]">
+                <p className="text-xs text-[var(--echo-muted)]">
                   Accepted mutual connections on ECHO.
                 </p>
               </Card>

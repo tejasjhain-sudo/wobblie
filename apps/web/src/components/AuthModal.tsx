@@ -110,7 +110,7 @@ export function AuthModal() {
       onClick={() => setOpen(false)}
     >
       <div
-        className="relative w-full max-w-[400px] bg-[#FFFFFF] border border-[#E5E5E1] rounded-2xl shadow-2xl overflow-hidden animate-echo-scale-in"
+        className="relative w-full max-w-[400px] bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-2xl shadow-2xl overflow-hidden animate-echo-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
@@ -118,7 +118,7 @@ export function AuthModal() {
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close authentication dialog"
-          className="absolute top-3.5 right-3.5 p-1.5 rounded-full text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4] transition-colors"
+          className="absolute top-3.5 right-3.5 p-1.5 rounded-full text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -128,33 +128,33 @@ export function AuthModal() {
           <div className="text-center space-y-2">
             <div className="inline-flex items-center justify-center gap-2">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2" y="9" width="2.2" height="6" rx="1.1" fill="#3457D5" />
-                <rect x="6.5" y="5" width="2.2" height="14" rx="1.1" fill="#3457D5" />
-                <rect x="11" y="3" width="2.2" height="18" rx="1.1" fill="#191A18" />
-                <rect x="15.5" y="7" width="2.2" height="10" rx="1.1" fill="#3457D5" />
-                <rect x="20" y="10" width="2.2" height="4" rx="1.1" fill="#3457D5" />
+                <rect x="2" y="9" width="2.2" height="6" rx="1.1" fill="var(--echo-accent)" />
+                <rect x="6.5" y="5" width="2.2" height="14" rx="1.1" fill="var(--echo-accent)" />
+                <rect x="11" y="3" width="2.2" height="18" rx="1.1" fill="var(--echo-text)" />
+                <rect x="15.5" y="7" width="2.2" height="10" rx="1.1" fill="var(--echo-accent)" />
+                <rect x="20" y="10" width="2.2" height="4" rx="1.1" fill="var(--echo-accent)" />
               </svg>
               <span
                 id="echo-auth-modal-title"
-                className="text-2xl font-bold tracking-tight text-[#191A18]"
+                className="text-2xl font-bold tracking-tight text-[var(--echo-text)]"
               >
                 ECHO
               </span>
             </div>
-            <p className="text-sm text-[#777A76] leading-snug max-w-[300px] mx-auto">
+            <p className="text-sm text-[var(--echo-muted)] leading-snug max-w-[300px] mx-auto">
               {reason}
             </p>
           </div>
 
           {/* Mode Tabs */}
-          <div className="grid grid-cols-2 p-1 rounded-[10px] bg-[#F7F7F4] border border-[#E5E5E1]">
+          <div className="grid grid-cols-2 p-1 rounded-[10px] bg-[var(--echo-elevated)] border border-[var(--echo-border)]">
             <button
               type="button"
               onClick={() => switchMode('login')}
               className={`py-1.5 text-sm font-semibold rounded-[8px] transition-colors ${
                 mode === 'login'
-                  ? 'bg-[#FFFFFF] text-[#191A18] shadow-sm'
-                  : 'text-[#777A76] hover:text-[#191A18]'
+                  ? 'bg-[var(--echo-surface)] text-[var(--echo-text)] shadow-sm'
+                  : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
               }`}
             >
               Log in
@@ -164,8 +164,8 @@ export function AuthModal() {
               onClick={() => switchMode('signup')}
               className={`py-1.5 text-sm font-semibold rounded-[8px] transition-colors ${
                 mode === 'signup'
-                  ? 'bg-[#FFFFFF] text-[#191A18] shadow-sm'
-                  : 'text-[#777A76] hover:text-[#191A18]'
+                  ? 'bg-[var(--echo-surface)] text-[var(--echo-text)] shadow-sm'
+                  : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
               }`}
             >
               Sign up
@@ -173,7 +173,7 @@ export function AuthModal() {
           </div>
 
           {error && (
-            <div className="p-3 rounded-[10px] bg-[#DC2626]/10 text-[#DC2626] text-xs font-medium text-center">
+            <div className="p-3 rounded-[10px] bg-[var(--echo-danger)]/10 text-[var(--echo-danger)] text-xs font-medium text-center">
               {error}
             </div>
           )}
@@ -188,7 +188,7 @@ export function AuthModal() {
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Username"
                   aria-label="Username"
-                  className="w-full px-3.5 py-2.5 rounded-[10px] border border-[#E5E5E1] bg-[#F7F7F4]/60 text-sm text-[#191A18] placeholder:text-[#777A76] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#3457D5]"
+                  className="w-full px-3.5 py-2.5 rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-elevated)]/60 text-sm text-[var(--echo-text)] placeholder:text-[var(--echo-muted)] focus:outline-none focus:bg-[var(--echo-surface)] focus:border-[var(--echo-accent)]"
                 />
               </div>
             )}
@@ -201,7 +201,7 @@ export function AuthModal() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email address"
                 aria-label="Email address"
-                className="w-full px-3.5 py-2.5 rounded-[10px] border border-[#E5E5E1] bg-[#F7F7F4]/60 text-sm text-[#191A18] placeholder:text-[#777A76] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#3457D5]"
+                className="w-full px-3.5 py-2.5 rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-elevated)]/60 text-sm text-[var(--echo-text)] placeholder:text-[var(--echo-muted)] focus:outline-none focus:bg-[var(--echo-surface)] focus:border-[var(--echo-accent)]"
               />
             </div>
 
@@ -214,13 +214,13 @@ export function AuthModal() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={mode === 'signup' ? 'Password (8+ characters)' : 'Password'}
                 aria-label="Password"
-                className="w-full pl-3.5 pr-10 py-2.5 rounded-[10px] border border-[#E5E5E1] bg-[#F7F7F4]/60 text-sm text-[#191A18] placeholder:text-[#777A76] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#3457D5]"
+                className="w-full pl-3.5 pr-10 py-2.5 rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-elevated)]/60 text-sm text-[var(--echo-text)] placeholder:text-[var(--echo-muted)] focus:outline-none focus:bg-[var(--echo-surface)] focus:border-[var(--echo-accent)]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#777A76] hover:text-[#191A18]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -238,31 +238,31 @@ export function AuthModal() {
           </form>
 
           <div className="flex items-center gap-3 pt-1">
-            <div className="h-px flex-1 bg-[#E5E5E1]" />
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#777A76]">
+            <div className="h-px flex-1 bg-[var(--echo-border)]" />
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--echo-muted)]">
               or
             </span>
-            <div className="h-px flex-1 bg-[#E5E5E1]" />
+            <div className="h-px flex-1 bg-[var(--echo-border)]" />
           </div>
 
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="w-full text-center text-xs font-medium text-[#777A76] hover:text-[#191A18] transition-colors"
+            className="w-full text-center text-xs font-medium text-[var(--echo-muted)] hover:text-[var(--echo-text)] transition-colors"
           >
             Continue browsing as guest
           </button>
         </div>
 
         {/* Bottom Switch Footer (Instagram-style) */}
-        <div className="bg-[#F7F7F4] border-t border-[#E5E5E1] px-6 py-4 text-center text-sm text-[#777A76]">
+        <div className="bg-[var(--echo-elevated)] border-t border-[var(--echo-border)] px-6 py-4 text-center text-sm text-[var(--echo-muted)]">
           {mode === 'login' ? (
             <>
               Don&apos;t have an account?{' '}
               <button
                 type="button"
                 onClick={() => switchMode('signup')}
-                className="text-[#3457D5] font-semibold hover:underline"
+                className="text-[var(--echo-accent)] font-semibold hover:underline"
               >
                 Sign up
               </button>
@@ -273,7 +273,7 @@ export function AuthModal() {
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className="text-[#3457D5] font-semibold hover:underline"
+                className="text-[var(--echo-accent)] font-semibold hover:underline"
               >
                 Log in
               </button>

@@ -26,21 +26,21 @@ export function StartupSplash() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#F7F7F4] transition-opacity duration-240 ease-out ${
+      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[var(--echo-elevated)] transition-opacity duration-240 ease-out ${
         phase === 'fade' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       <div className="flex flex-col items-center gap-3 animate-echo-scale-in">
-        <div className="w-14 h-14 rounded-2xl bg-[#FFFFFF] border border-[#E5E5E1] shadow-sm flex items-center justify-center">
+        <div className="w-14 h-14 rounded-2xl bg-[var(--echo-surface)] border border-[var(--echo-border)] shadow-sm flex items-center justify-center">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="9" width="2.2" height="6" rx="1.1" fill="#3457D5" className="animate-pulse" />
-            <rect x="6.5" y="5" width="2.2" height="14" rx="1.1" fill="#3457D5" />
-            <rect x="11" y="3" width="2.2" height="18" rx="1.1" fill="#191A18" />
-            <rect x="15.5" y="7" width="2.2" height="10" rx="1.1" fill="#3457D5" />
-            <rect x="20" y="10" width="2.2" height="4" rx="1.1" fill="#3457D5" className="animate-pulse" />
+            <rect x="2" y="9" width="2.2" height="6" rx="1.1" fill="var(--echo-accent)" className="animate-pulse" />
+            <rect x="6.5" y="5" width="2.2" height="14" rx="1.1" fill="var(--echo-accent)" />
+            <rect x="11" y="3" width="2.2" height="18" rx="1.1" fill="var(--echo-text)" />
+            <rect x="15.5" y="7" width="2.2" height="10" rx="1.1" fill="var(--echo-accent)" />
+            <rect x="20" y="10" width="2.2" height="4" rx="1.1" fill="var(--echo-accent)" className="animate-pulse" />
           </svg>
         </div>
-        <span className="text-sm font-bold tracking-[0.22em] text-[#191A18]">ECHO</span>
+        <span className="text-sm font-bold tracking-[0.22em] text-[var(--echo-text)]">ECHO</span>
       </div>
     </div>
   );

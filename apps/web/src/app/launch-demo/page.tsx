@@ -71,7 +71,7 @@ export default function LaunchDemoPage() {
     <AppShell>
       <div className="space-y-4">
         {/* Demo View Switcher */}
-        <div className="flex items-center gap-2 border-b border-[#E5E5E1] pb-2">
+        <div className="flex items-center gap-2 border-b border-[var(--echo-border)] pb-2">
           <Button
             size="sm"
             variant={view === 'feed' ? 'primary' : 'secondary'}
@@ -103,16 +103,16 @@ export default function LaunchDemoPage() {
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-[#3457D5]" />
-                  <h2 className="text-sm font-semibold text-[#191A18]">ECHO Drops</h2>
+                  <Zap className="w-4 h-4 text-[var(--echo-accent)]" />
+                  <h2 className="text-sm font-semibold text-[var(--echo-text)]">ECHO Drops</h2>
                 </div>
-                <span className="text-xs font-medium text-[#3457D5]">24h Moments</span>
+                <span className="text-xs font-medium text-[var(--echo-accent)]">24h Moments</span>
               </div>
               <div className="flex items-stretch gap-2.5 overflow-x-auto pb-1 no-scrollbar">
                 {DEMO_DROPS.map((d) => (
                   <div
                     key={d.id}
-                    className="shrink-0 w-44 h-28 rounded-xl bg-[#191A18] text-white p-3 flex flex-col justify-between border border-[#E5E5E1]"
+                    className="shrink-0 w-44 h-28 rounded-xl bg-[var(--echo-text)] text-white p-3 flex flex-col justify-between border border-[var(--echo-border)]"
                   >
                     <div className="flex items-center gap-1.5">
                       <Avatar alt={d.username} fallback={d.username} size="sm" />
@@ -134,15 +134,15 @@ export default function LaunchDemoPage() {
 
             {/* Sample Discussion Preview */}
             <Card className="p-4 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#191A18]">
-                <MessageSquare className="w-3.5 h-3.5 text-[#3457D5]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--echo-text)]">
+                <MessageSquare className="w-3.5 h-3.5 text-[var(--echo-accent)]" />
                 <span>Discussion Replies</span>
               </div>
-              <div className="pl-3 border-l-2 border-[#E5E5E1] space-y-2">
-                <p className="text-xs text-[#191A18]">
+              <div className="pl-3 border-l-2 border-[var(--echo-border)] space-y-2">
+                <p className="text-xs text-[var(--echo-text)]">
                   <span className="font-semibold">@claire_bennett:</span> Completely agree — intentional spaces make it much easier to share honest work.
                 </p>
-                <p className="text-xs text-[#191A18]">
+                <p className="text-xs text-[var(--echo-text)]">
                   <span className="font-semibold">@maya_lin:</span> That is exactly why we built around conversations first.
                 </p>
               </div>
@@ -152,7 +152,7 @@ export default function LaunchDemoPage() {
 
         {view === 'discover' && (
           <Card className="p-5 space-y-4">
-            <h2 className="text-base font-semibold text-[#191A18]">Discover Topics</h2>
+            <h2 className="text-base font-semibold text-[var(--echo-text)]">Discover Topics</h2>
             <div className="flex flex-wrap gap-2">
               {['Design', 'Technology', 'Books', 'Photography', 'Writing', 'Wellness'].map((t) => (
                 <Badge key={t} variant="accent">#{t}</Badge>
@@ -164,18 +164,18 @@ export default function LaunchDemoPage() {
         {view === 'match' && (
           <Card className="p-5 space-y-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#3457D5]" />
-              <h2 className="text-base font-semibold text-[#191A18]">Echo Match</h2>
+              <Sparkles className="w-4 h-4 text-[var(--echo-accent)]" />
+              <h2 className="text-base font-semibold text-[var(--echo-text)]">Echo Match</h2>
             </div>
-            <p className="text-sm text-[#777A76]">
+            <p className="text-sm text-[var(--echo-muted)]">
               People who share your interests in Design, Writing, and Photography.
             </p>
-            <div className="flex items-center justify-between pt-2 border-t border-[#E5E5E1]">
+            <div className="flex items-center justify-between pt-2 border-t border-[var(--echo-border)]">
               <div className="flex items-center gap-2.5">
                 <Avatar alt="claire_bennett" fallback="claire_bennett" size="md" />
                 <div>
-                  <p className="text-sm font-semibold text-[#191A18]">@claire_bennett</p>
-                  <p className="text-xs text-[#777A76]">Design · Photography · 3 shared topics</p>
+                  <p className="text-sm font-semibold text-[var(--echo-text)]">@claire_bennett</p>
+                  <p className="text-xs text-[var(--echo-muted)]">Design · Photography · 3 shared topics</p>
                 </div>
               </div>
               <Button size="sm">Connect</Button>

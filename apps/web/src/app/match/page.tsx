@@ -174,7 +174,7 @@ export default function EchoMatchPage() {
                   </div>
                 )}
                 {dragX < -35 && (
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DC2626]/15 text-[#DC2626] text-xs font-bold">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--echo-danger)]/15 text-[var(--echo-danger)] text-xs font-bold">
                     <X className="w-3.5 h-3.5" /> PASS
                   </div>
                 )}
@@ -231,7 +231,7 @@ export default function EchoMatchPage() {
                     type="button"
                     onClick={() => handleDismiss(current.username)}
                     aria-label="Pass"
-                    className="w-14 h-14 rounded-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[#DC2626] hover:border-[#DC2626]/40 flex items-center justify-center transition-all active:scale-90"
+                    className="w-14 h-14 rounded-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[var(--echo-danger)] hover:border-[#DC2626]/40 flex items-center justify-center transition-all active:scale-90"
                   >
                     <X className="w-6 h-6" />
                   </button>

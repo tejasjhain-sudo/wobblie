@@ -86,21 +86,21 @@ export default function CreateReelPage() {
     <AppShell>
       <Card className="p-6 space-y-5">
         <div>
-          <h1 className="text-lg font-semibold text-[#191A18]">Upload Reel</h1>
-          <p className="text-xs text-[#777A76]">MP4 or WebM, up to 50 MB.</p>
+          <h1 className="text-lg font-semibold text-[var(--echo-text)]">Upload Reel</h1>
+          <p className="text-xs text-[var(--echo-muted)]">MP4 or WebM, up to 50 MB.</p>
         </div>
 
         {error && (
-          <div className="p-3 rounded-[10px] bg-[#DC2626]/10 text-[#DC2626] text-sm">{error}</div>
+          <div className="p-3 rounded-[10px] bg-[var(--echo-danger)]/10 text-[var(--echo-danger)] text-sm">{error}</div>
         )}
 
         <form onSubmit={handlePublish} className="space-y-4">
           {previewUrl ? (
             <video src={previewUrl} controls className="w-full max-h-80 rounded-[10px] bg-black" />
           ) : (
-            <label className="flex flex-col items-center justify-center gap-2 p-8 rounded-[12px] border border-dashed border-[#E5E5E1] bg-[#F7F7F4] cursor-pointer hover:border-[#3457D5]">
-              <Film className="w-6 h-6 text-[#777A76]" />
-              <span className="text-sm font-medium text-[#191A18]">
+            <label className="flex flex-col items-center justify-center gap-2 p-8 rounded-[12px] border border-dashed border-[var(--echo-border)] bg-[var(--echo-elevated)] cursor-pointer hover:border-[var(--echo-accent)]">
+              <Film className="w-6 h-6 text-[var(--echo-muted)]" />
+              <span className="text-sm font-medium text-[var(--echo-text)]">
                 {uploading ? 'Uploading to S3...' : 'Select video file'}
               </span>
               <input
@@ -120,7 +120,7 @@ export default function CreateReelPage() {
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               placeholder="Describe your Reel..."
-              className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] text-sm"
+              className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] text-sm"
             />
           </div>
 
@@ -131,7 +131,7 @@ export default function CreateReelPage() {
               value={hashtagsInput}
               onChange={(e) => setHashtagsInput(e.target.value)}
               placeholder="design, coding, echo"
-              className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] text-sm"
+              className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] text-sm"
             />
           </div>
 

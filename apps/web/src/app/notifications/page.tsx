@@ -63,30 +63,30 @@ export default function NotificationsPage() {
   function getOverlayBadge(type: string, title = '') {
     const lower = title.toLowerCase();
     if (lower.includes('mentioned you') || type === 'MENTION') {
-      return { icon: <AtSign className="w-3 h-3 text-white" />, bg: 'bg-[#3457D5]' };
+      return { icon: <AtSign className="w-3 h-3 text-white" />, bg: 'bg-[var(--echo-accent)]' };
     }
     if (type === 'REACTION') {
-      return { icon: <Heart className="w-3 h-3 text-white fill-current" />, bg: 'bg-[#DC2626]' };
+      return { icon: <Heart className="w-3 h-3 text-white fill-current" />, bg: 'bg-[var(--echo-danger)]' };
     }
     if (type === 'REPLY') {
-      return { icon: <Reply className="w-3 h-3 text-white" />, bg: 'bg-[#3457D5]' };
+      return { icon: <Reply className="w-3 h-3 text-white" />, bg: 'bg-[var(--echo-accent)]' };
     }
     if (type === 'COMMENT') {
-      return { icon: <MessageCircle className="w-3 h-3 text-white" />, bg: 'bg-[#3457D5]' };
+      return { icon: <MessageCircle className="w-3 h-3 text-white" />, bg: 'bg-[var(--echo-accent)]' };
     }
     if (type === 'CONNECTION_REQUEST') {
-      return { icon: <Users className="w-3 h-3 text-white" />, bg: 'bg-[#3457D5]' };
+      return { icon: <Users className="w-3 h-3 text-white" />, bg: 'bg-[var(--echo-accent)]' };
     }
     if (type === 'CONNECTION_ACCEPTED') {
       return { icon: <UserCheck className="w-3 h-3 text-white" />, bg: 'bg-emerald-600' };
     }
     if (type === 'FOLLOW' || type?.includes('FOLLOW')) {
-      return { icon: <UserPlus className="w-3 h-3 text-white" />, bg: 'bg-[#3457D5]' };
+      return { icon: <UserPlus className="w-3 h-3 text-white" />, bg: 'bg-[var(--echo-accent)]' };
     }
     if (type === 'MODERATION_UPDATE') {
-      return { icon: <AlertTriangle className="w-3 h-3 text-white" />, bg: 'bg-[#DC2626]' };
+      return { icon: <AlertTriangle className="w-3 h-3 text-white" />, bg: 'bg-[var(--echo-danger)]' };
     }
-    return { icon: <Bell className="w-3 h-3 text-white" />, bg: 'bg-[#777A76]' };
+    return { icon: <Bell className="w-3 h-3 text-white" />, bg: 'bg-[var(--echo-muted)]' };
   }
 
   const filtered = notifications.filter((n) => {
@@ -103,9 +103,9 @@ export default function NotificationsPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-semibold text-[#191A18]">Activity</h1>
+            <h1 className="text-xl font-semibold text-[var(--echo-text)]">Activity</h1>
             {unreadCount > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-[#3457D5]/10 text-[#3457D5] text-xs font-semibold">
+              <span className="px-2 py-0.5 rounded-full bg-[var(--echo-accent)]/10 text-[var(--echo-accent)] text-xs font-semibold">
                 {unreadCount} unread
               </span>
             )}
@@ -117,13 +117,13 @@ export default function NotificationsPage() {
           )}
         </div>
 
-        <div className="flex gap-2 border-b border-[#E5E5E1] pb-2.5 overflow-x-auto no-scrollbar">
+        <div className="flex gap-2 border-b border-[var(--echo-border)] pb-2.5 overflow-x-auto no-scrollbar">
           {TABS.map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                tab === t ? 'bg-[#191A18] text-white' : 'text-[#777A76] hover:text-[#191A18]'
+                tab === t ? 'bg-[var(--echo-text)] text-white' : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
               }`}
             >
               {t}
@@ -132,17 +132,17 @@ export default function NotificationsPage() {
         </div>
 
         {loading ? (
-          <Card className="p-8 text-center text-sm text-[#777A76]">Loading activity...</Card>
+          <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading activity...</Card>
         ) : filtered.length === 0 ? (
           <Card className="p-10 text-center space-y-2">
-            <Bell className="w-6 h-6 text-[#777A76] mx-auto" />
-            <p className="text-sm font-medium text-[#191A18]">You&apos;re all caught up</p>
-            <p className="text-xs text-[#777A76]">
+            <Bell className="w-6 h-6 text-[var(--echo-muted)] mx-auto" />
+            <p className="text-sm font-medium text-[var(--echo-text)]">You&apos;re all caught up</p>
+            <p className="text-xs text-[var(--echo-muted)]">
               Replies, mentions, likes, and connection updates will appear here.
             </p>
           </Card>
         ) : (
-          <Card className="divide-y divide-[#E5E5E1]">
+          <Card className="divide-y divide-[var(--echo-border)]">
             {filtered.map((n) => {
               const badge = getOverlayBadge(n.type, n.title);
               const actorName = n.title?.split(' ')?.[0]?.replace(/^@/, '') || 'ECHO';
@@ -153,8 +153,8 @@ export default function NotificationsPage() {
                     if (!n.isRead) await markOneRead(n.id);
                     if (n.linkUrl) router.push(n.linkUrl);
                   }}
-                  className={`p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#F7F7F4]/60 transition-colors ${
-                    !n.isRead ? 'bg-[#3457D5]/[0.04]' : ''
+                  className={`p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[var(--echo-elevated)]/60 transition-colors ${
+                    !n.isRead ? 'bg-[var(--echo-accent)]/[0.04]' : ''
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -167,18 +167,18 @@ export default function NotificationsPage() {
                       </span>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm text-[#191A18] leading-snug">
+                      <p className="text-sm text-[var(--echo-text)] leading-snug">
                         <span className="font-medium">{n.title}</span>{' '}
-                        <span className="text-xs text-[#777A76]">{timeAgo(n.createdAt)}</span>
+                        <span className="text-xs text-[var(--echo-muted)]">{timeAgo(n.createdAt)}</span>
                       </p>
                       {n.body && (
-                        <p className="text-xs text-[#777A76] line-clamp-1 mt-0.5">{n.body}</p>
+                        <p className="text-xs text-[var(--echo-muted)] line-clamp-1 mt-0.5">{n.body}</p>
                       )}
                     </div>
                   </div>
 
                   {!n.isRead && (
-                    <span className="w-2 h-2 rounded-full bg-[#3457D5] shrink-0" aria-label="Unread" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--echo-accent)] shrink-0" aria-label="Unread" />
                   )}
                 </div>
               );

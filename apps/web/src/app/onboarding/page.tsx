@@ -134,19 +134,19 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F4] flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-[var(--echo-elevated)] flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-lg space-y-4">
         {/* Progress Indicator */}
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-2">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2" y="9" width="2.2" height="6" rx="1.1" fill="#3457D5" />
-              <rect x="6.5" y="5" width="2.2" height="14" rx="1.1" fill="#3457D5" />
-              <rect x="11" y="3" width="2.2" height="18" rx="1.1" fill="#191A18" />
-              <rect x="15.5" y="7" width="2.2" height="10" rx="1.1" fill="#3457D5" />
-              <rect x="20" y="10" width="2.2" height="4" rx="1.1" fill="#3457D5" />
+              <rect x="2" y="9" width="2.2" height="6" rx="1.1" fill="var(--echo-accent)" />
+              <rect x="6.5" y="5" width="2.2" height="14" rx="1.1" fill="var(--echo-accent)" />
+              <rect x="11" y="3" width="2.2" height="18" rx="1.1" fill="var(--echo-text)" />
+              <rect x="15.5" y="7" width="2.2" height="10" rx="1.1" fill="var(--echo-accent)" />
+              <rect x="20" y="10" width="2.2" height="4" rx="1.1" fill="var(--echo-accent)" />
             </svg>
-            <span className="text-sm font-bold tracking-tight text-[#191A18]">ECHO</span>
+            <span className="text-sm font-bold tracking-tight text-[var(--echo-text)]">ECHO</span>
           </div>
           <div className="flex items-center gap-1.5">
             {[1, 2, 3, 4, 5].map((s) => (
@@ -154,10 +154,10 @@ export default function OnboardingPage() {
                 key={s}
                 className={`h-1.5 rounded-full transition-all ${
                   s === step
-                    ? 'w-6 bg-[#3457D5]'
+                    ? 'w-6 bg-[var(--echo-accent)]'
                     : s < step
-                    ? 'w-3 bg-[#3457D5]/40'
-                    : 'w-3 bg-[#E5E5E1]'
+                    ? 'w-3 bg-[var(--echo-accent)]/40'
+                    : 'w-3 bg-[var(--echo-border)]'
                 }`}
               />
             ))}
@@ -166,17 +166,17 @@ export default function OnboardingPage() {
 
         <Card className="p-6 sm:p-8 space-y-6">
           {error && (
-            <div className="p-3 rounded-[10px] bg-[#DC2626]/10 text-[#DC2626] text-sm">{error}</div>
+            <div className="p-3 rounded-[10px] bg-[var(--echo-danger)]/10 text-[var(--echo-danger)] text-sm">{error}</div>
           )}
 
           {/* SCREEN 1 — WELCOME */}
           {step === 1 && (
             <div className="space-y-6 py-4 text-center">
               <div className="space-y-2">
-                <h1 className="text-2xl font-bold tracking-tight text-[#191A18]">
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--echo-text)]">
                   Let&apos;s make this feel like your space.
                 </h1>
-                <p className="text-sm text-[#777A76] max-w-sm mx-auto leading-relaxed">
+                <p className="text-sm text-[var(--echo-muted)] max-w-sm mx-auto leading-relaxed">
                   ECHO helps you discover honest conversations, communities, and people you
                   genuinely relate to{username ? `, @${username}` : ''}.
                 </p>
@@ -191,8 +191,8 @@ export default function OnboardingPage() {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#191A18]">What are you into?</h1>
-                <p className="text-sm text-[#777A76] mt-1">
+                <h1 className="text-xl font-bold text-[var(--echo-text)]">What are you into?</h1>
+                <p className="text-sm text-[var(--echo-muted)] mt-1">
                   We&apos;ll use this to find conversations worth joining. Pick at least 3.
                 </p>
               </div>
@@ -207,8 +207,8 @@ export default function OnboardingPage() {
                       onClick={() => toggleInterest(interest.id)}
                       className={`p-3 rounded-[12px] border text-left transition-colors flex items-center justify-between ${
                         active
-                          ? 'bg-[#3457D5]/10 border-[#3457D5] text-[#3457D5]'
-                          : 'bg-[#FFFFFF] border-[#E5E5E1] text-[#191A18] hover:bg-[#F7F7F4]'
+                          ? 'bg-[var(--echo-accent)]/10 border-[var(--echo-accent)] text-[var(--echo-accent)]'
+                          : 'bg-[var(--echo-surface)] border-[var(--echo-border)] text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]'
                       }`}
                     >
                       <span className="text-sm font-medium">{interest.name}</span>
@@ -222,13 +222,13 @@ export default function OnboardingPage() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="text-sm text-[#777A76] hover:text-[#191A18] flex items-center gap-1"
+                  className="text-sm text-[var(--echo-muted)] hover:text-[var(--echo-text)] flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
                 </button>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs text-[#777A76]">{selectedIds.length} / 3 selected</span>
+                  <span className="text-xs text-[var(--echo-muted)]">{selectedIds.length} / 3 selected</span>
                   <Button disabled={selectedIds.length < 3} onClick={() => setStep(3)}>
                     Continue
                   </Button>
@@ -241,8 +241,8 @@ export default function OnboardingPage() {
           {step === 3 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#191A18]">Make yourself at home.</h1>
-                <p className="text-sm text-[#777A76] mt-1">
+                <h1 className="text-xl font-bold text-[var(--echo-text)]">Make yourself at home.</h1>
+                <p className="text-sm text-[var(--echo-muted)] mt-1">
                   Add a photo and a short bio for @{username || 'your_profile'}, or skip for now.
                 </p>
               </div>
@@ -255,7 +255,7 @@ export default function OnboardingPage() {
                   size="lg"
                 />
                 <div className="flex items-center gap-2">
-                  <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E5E1] text-xs font-medium cursor-pointer hover:bg-[#F7F7F4]">
+                  <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[10px] bg-[var(--echo-surface)] border border-[var(--echo-border)] text-xs font-medium cursor-pointer hover:bg-[var(--echo-elevated)]">
                     <Camera className="w-3.5 h-3.5" />
                     <span>{uploading ? 'Uploading...' : avatarPreview ? 'Change photo' : 'Upload photo'}</span>
                     <input
@@ -273,7 +273,7 @@ export default function OnboardingPage() {
                         setAvatarKey('');
                         setAvatarPreview(null);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] text-xs text-[#DC2626] hover:bg-[#DC2626]/10"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] text-xs text-[var(--echo-danger)] hover:bg-[var(--echo-danger)]/10"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Remove</span>
@@ -283,14 +283,14 @@ export default function OnboardingPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#777A76] mb-1">
+                <label className="block text-xs font-medium text-[var(--echo-muted)] mb-1">
                   Short bio (optional)
                 </label>
                 <textarea
                   rows={3}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] bg-[#FFFFFF] text-sm focus:outline-none focus:border-[#3457D5]"
+                  className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-surface)] text-sm focus:outline-none focus:border-[var(--echo-accent)]"
                   placeholder="What brings you to ECHO?"
                 />
               </div>
@@ -299,7 +299,7 @@ export default function OnboardingPage() {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="text-sm text-[#777A76] hover:text-[#191A18] flex items-center gap-1"
+                  className="text-sm text-[var(--echo-muted)] hover:text-[var(--echo-text)] flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
@@ -320,10 +320,10 @@ export default function OnboardingPage() {
           {step === 4 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#191A18]">
+                <h1 className="text-xl font-bold text-[var(--echo-text)]">
                   There&apos;s already a conversation waiting.
                 </h1>
-                <p className="text-sm text-[#777A76] mt-1">
+                <p className="text-sm text-[var(--echo-muted)] mt-1">
                   Join a few communities to populate your feed.
                 </p>
               </div>
@@ -334,15 +334,15 @@ export default function OnboardingPage() {
                   return (
                     <div
                       key={c.id}
-                      className="p-3.5 rounded-[12px] border border-[#E5E5E1] flex items-center justify-between gap-3"
+                      className="p-3.5 rounded-[12px] border border-[var(--echo-border)] flex items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-9 h-9 rounded-[10px] bg-[#F7F7F4] border border-[#E5E5E1] flex items-center justify-center shrink-0">
-                          <Users className="w-4 h-4 text-[#3457D5]" />
+                        <span className="w-9 h-9 rounded-[10px] bg-[var(--echo-elevated)] border border-[var(--echo-border)] flex items-center justify-center shrink-0">
+                          <Users className="w-4 h-4 text-[var(--echo-accent)]" />
                         </span>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[#191A18] truncate">{c.name}</p>
-                          <p className="text-xs text-[#777A76] truncate">{c.memberCount} members</p>
+                          <p className="text-sm font-semibold text-[var(--echo-text)] truncate">{c.name}</p>
+                          <p className="text-xs text-[var(--echo-muted)] truncate">{c.memberCount} members</p>
                         </div>
                       </div>
                       <Button
@@ -361,7 +361,7 @@ export default function OnboardingPage() {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="text-sm text-[#777A76] hover:text-[#191A18] flex items-center gap-1"
+                  className="text-sm text-[var(--echo-muted)] hover:text-[var(--echo-text)] flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
@@ -379,12 +379,12 @@ export default function OnboardingPage() {
           {/* SCREEN 5 — COMPLETE */}
           {step === 5 && (
             <div className="space-y-6 py-4 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#3457D5]/10 text-[#3457D5] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-full bg-[var(--echo-accent)]/10 text-[var(--echo-accent)] flex items-center justify-center mx-auto">
                 <Check className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <h1 className="text-2xl font-bold text-[#191A18]">You&apos;re all set.</h1>
-                <p className="text-sm text-[#777A76] max-w-sm mx-auto">
+                <h1 className="text-2xl font-bold text-[var(--echo-text)]">You&apos;re all set.</h1>
+                <p className="text-sm text-[var(--echo-muted)] max-w-sm mx-auto">
                   Your EchoMatch feed is ready. Jump into conversations or start your own.
                 </p>
               </div>

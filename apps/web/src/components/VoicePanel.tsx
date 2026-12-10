@@ -255,7 +255,7 @@ export function VoicePanel({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#777A76]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--echo-muted)]">
           Voice Channels
         </p>
         {isStaff && (
@@ -263,7 +263,7 @@ export function VoicePanel({
             type="button"
             onClick={() => setShowCreate((s) => !s)}
             title="Create Voice Channel"
-            className="p-1 rounded-md text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4]"
+            className="p-1 rounded-md text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
@@ -271,18 +271,18 @@ export function VoicePanel({
       </div>
 
       {showCreate && isStaff && (
-        <form onSubmit={createChannel} className="p-3 rounded-xl border border-[#E5E5E1] bg-[#FAFAF8] space-y-2">
+        <form onSubmit={createChannel} className="p-3 rounded-xl border border-[var(--echo-border)] bg-[var(--echo-surface-elevated)] space-y-2">
           <input
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Channel name (e.g. Gaming VC)"
-            className="w-full h-8 px-2.5 rounded-lg border border-[#E5E5E1] bg-[#FFFFFF] text-xs outline-none focus:border-[#3457D5]"
+            className="w-full h-8 px-2.5 rounded-lg border border-[var(--echo-border)] bg-[var(--echo-surface)] text-xs outline-none focus:border-[var(--echo-accent)]"
           />
           <div className="flex items-center gap-2 text-xs">
             <select
               value={newType}
               onChange={(e) => setNewType(e.target.value as 'VOICE' | 'STAGE')}
-              className="h-8 px-2 rounded-lg border border-[#E5E5E1] bg-[#FFFFFF] text-xs"
+              className="h-8 px-2 rounded-lg border border-[var(--echo-border)] bg-[var(--echo-surface)] text-xs"
             >
               <option value="VOICE">Voice Channel</option>
               <option value="STAGE">Stage Channel</option>
@@ -293,10 +293,10 @@ export function VoicePanel({
               value={newLimit}
               onChange={(e) => setNewLimit(Number(e.target.value))}
               placeholder="Limit (0=∞)"
-              className="w-20 h-8 px-2 rounded-lg border border-[#E5E5E1] bg-[#FFFFFF] text-xs"
+              className="w-20 h-8 px-2 rounded-lg border border-[var(--echo-border)] bg-[var(--echo-surface)] text-xs"
             />
           </div>
-          <label className="flex items-center gap-2 text-xs text-[#777A76]">
+          <label className="flex items-center gap-2 text-xs text-[var(--echo-muted)]">
             <input
               type="checkbox"
               checked={newPrivate}
@@ -326,8 +326,8 @@ export function VoicePanel({
                 onClick={() => (isJoined ? leaveChannel() : joinChannel(ch))}
                 className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition ${
                   isJoined
-                    ? 'border-[#3457D5]/40 bg-[#3457D5]/5 text-[#3457D5]'
-                    : 'border-[#E5E5E1] text-[#191A18] hover:bg-[#F7F7F4]'
+                    ? 'border-[var(--echo-accent)]/40 bg-[var(--echo-accent)]/5 text-[var(--echo-accent)]'
+                    : 'border-[var(--echo-border)] text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]'
                 }`}
               >
                 <span className="flex items-center gap-2 min-w-0 font-medium">
@@ -337,9 +337,9 @@ export function VoicePanel({
                     <Volume2 className="w-3.5 h-3.5 shrink-0" />
                   )}
                   <span className="truncate">{ch.name}</span>
-                  {ch.isPrivate && <Lock className="w-3 h-3 text-[#777A76] shrink-0" />}
+                  {ch.isPrivate && <Lock className="w-3 h-3 text-[var(--echo-muted)] shrink-0" />}
                 </span>
-                <span className="text-[11px] text-[#777A76] shrink-0">
+                <span className="text-[11px] text-[var(--echo-muted)] shrink-0">
                   {ch.participants.length}
                   {ch.participantLimit > 0 ? `/${ch.participantLimit}` : ''}
                 </span>
@@ -350,7 +350,7 @@ export function VoicePanel({
                   {ch.participants.map((p) => (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between text-[11px] text-[#191A18] py-0.5"
+                      className="flex items-center justify-between text-[11px] text-[var(--echo-text)] py-0.5"
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
                         <Avatar
@@ -382,10 +382,10 @@ export function VoicePanel({
       </div>
 
       {activeChannel && (
-        <div className="rounded-xl border border-[#3457D5]/30 bg-[#FAFAF8] p-3 space-y-3">
+        <div className="rounded-xl border border-[var(--echo-accent)]/30 bg-[var(--echo-surface-elevated)] p-3 space-y-3">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-bold text-[#191A18] truncate">{activeChannel.name}</p>
+              <p className="text-xs font-bold text-[var(--echo-text)] truncate">{activeChannel.name}</p>
               <p className="text-[11px] text-emerald-600 flex items-center gap-1">
                 <Wifi className="w-3 h-3" />
                 Connected · {activeChannel.participants.length} online
@@ -421,7 +421,7 @@ export function VoicePanel({
               className={`p-1.5 rounded-lg border ${
                 isDeafened
                   ? 'border-red-200 bg-red-50 text-red-600'
-                  : 'border-[#E5E5E1] bg-[#FFFFFF] text-[#191A18]'
+                  : 'border-[var(--echo-border)] bg-[var(--echo-surface)] text-[var(--echo-text)]'
               }`}
               title={isDeafened ? 'Undeafen' : 'Deafen'}
             >
@@ -433,8 +433,8 @@ export function VoicePanel({
                 onClick={() => setVideoOn((v) => !v)}
                 className={`p-1.5 rounded-lg border ${
                   videoOn
-                    ? 'border-[#3457D5] bg-[#3457D5]/10 text-[#3457D5]'
-                    : 'border-[#E5E5E1] bg-[#FFFFFF] text-[#191A18]'
+                    ? 'border-[var(--echo-accent)] bg-[var(--echo-accent)]/10 text-[var(--echo-accent)]'
+                    : 'border-[var(--echo-border)] bg-[var(--echo-surface)] text-[var(--echo-text)]'
                 }`}
                 title="Toggle Camera"
               >
@@ -447,8 +447,8 @@ export function VoicePanel({
                 onClick={() => setScreenOn((s) => !s)}
                 className={`p-1.5 rounded-lg border ${
                   screenOn
-                    ? 'border-[#3457D5] bg-[#3457D5]/10 text-[#3457D5]'
-                    : 'border-[#E5E5E1] bg-[#FFFFFF] text-[#191A18]'
+                    ? 'border-[var(--echo-accent)] bg-[var(--echo-accent)]/10 text-[var(--echo-accent)]'
+                    : 'border-[var(--echo-border)] bg-[var(--echo-surface)] text-[var(--echo-text)]'
                 }`}
                 title="Share Screen"
               >
@@ -457,7 +457,7 @@ export function VoicePanel({
             )}
           </div>
 
-          <label className="flex items-center justify-between text-[11px] text-[#777A76]">
+          <label className="flex items-center justify-between text-[11px] text-[var(--echo-muted)]">
             <span>Push-to-Talk (Space)</span>
             <input
               type="checkbox"
@@ -470,7 +470,7 @@ export function VoicePanel({
             <select
               value={selectedMicId}
               onChange={(e) => setSelectedMicId(e.target.value)}
-              className="w-full h-7 px-2 rounded-lg border border-[#E5E5E1] bg-[#FFFFFF] text-[11px]"
+              className="w-full h-7 px-2 rounded-lg border border-[var(--echo-border)] bg-[var(--echo-surface)] text-[11px]"
             >
               <option value="">Default Microphone</option>
               {devices.map((d) => (
@@ -483,7 +483,7 @@ export function VoicePanel({
 
           {/* Stage Controls */}
           {activeChannel.type === 'STAGE' && (
-            <div className="pt-2 border-t border-[#E5E5E1] space-y-2">
+            <div className="pt-2 border-t border-[var(--echo-border)] space-y-2">
               {myParticipant?.role === 'LISTENER' && (
                 <Button
                   type="button"
@@ -497,7 +497,7 @@ export function VoicePanel({
               )}
               {isStaff && activeChannel.stageRequests.length > 0 && (
                 <div className="space-y-1">
-                  <p className="text-[11px] font-semibold text-[#191A18]">Speaker Requests</p>
+                  <p className="text-[11px] font-semibold text-[var(--echo-text)]">Speaker Requests</p>
                   {activeChannel.stageRequests.map((req) => (
                     <div key={req.id} className="flex items-center justify-between text-[11px]">
                       <span>@{req.user.username}</span>
@@ -528,8 +528,8 @@ export function VoicePanel({
 
           {/* Staff Moderation */}
           {isStaff && activeChannel.participants.some((p) => p.userId !== currentUserId) && (
-            <div className="pt-2 border-t border-[#E5E5E1] space-y-1">
-              <p className="text-[11px] font-semibold text-[#191A18] flex items-center gap-1">
+            <div className="pt-2 border-t border-[var(--echo-border)] space-y-1">
+              <p className="text-[11px] font-semibold text-[var(--echo-text)] flex items-center gap-1">
                 <ShieldAlert className="w-3 h-3" />
                 Moderate Participants
               </p>
@@ -542,7 +542,7 @@ export function VoicePanel({
                       <button
                         type="button"
                         onClick={() => moderate(p.userId, p.serverMuted ? 'SERVER_UNMUTE' : 'SERVER_MUTE')}
-                        className="px-1.5 py-0.5 rounded border border-[#E5E5E1] hover:bg-[#FFFFFF]"
+                        className="px-1.5 py-0.5 rounded border border-[var(--echo-border)] hover:bg-[var(--echo-surface)]"
                       >
                         {p.serverMuted ? 'Unmute' : 'Mute'}
                       </button>

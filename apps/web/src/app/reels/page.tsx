@@ -102,7 +102,7 @@ export default function ReelsPage() {
     <AppShell>
       <div className="relative h-[calc(100dvh-7.5rem)] md:h-[calc(100dvh-5rem)] flex flex-col">
         <div className="flex items-center justify-between pb-3 shrink-0">
-          <h1 className="text-lg font-semibold text-[#191A18]">Reels</h1>
+          <h1 className="text-lg font-semibold text-[var(--echo-text)]">Reels</h1>
           <Link href="/reels/create">
             <Button size="sm">
               <Plus className="w-4 h-4" />
@@ -112,14 +112,14 @@ export default function ReelsPage() {
         </div>
 
         {loading ? (
-          <div className="flex-1 flex items-center justify-center text-sm text-[#777A76]">
+          <div className="flex-1 flex items-center justify-center text-sm text-[var(--echo-muted)]">
             Loading Reels...
           </div>
         ) : reels.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-center space-y-3 bg-[#FFFFFF] border border-[#E5E5E1] rounded-[12px] p-8">
-            <Film className="w-8 h-8 text-[#777A76]" />
-            <p className="text-sm font-medium text-[#191A18]">No Reels yet</p>
-            <p className="text-xs text-[#777A76]">
+          <div className="flex-1 flex flex-col items-center justify-center text-center space-y-3 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-[12px] p-8">
+            <Film className="w-8 h-8 text-[var(--echo-muted)]" />
+            <p className="text-sm font-medium text-[var(--echo-text)]">No Reels yet</p>
+            <p className="text-xs text-[var(--echo-muted)]">
               Upload a short video (MP4 or WebM, up to 50 MB) to start the feed.
             </p>
             <Link href="/reels/create">
@@ -129,7 +129,7 @@ export default function ReelsPage() {
         ) : (
           <div
             ref={containerRef}
-            className="flex-1 overflow-y-auto snap-y snap-mandatory overscroll-y-contain rounded-[12px] bg-[#191A18]"
+            className="flex-1 overflow-y-auto snap-y snap-mandatory overscroll-y-contain rounded-[12px] bg-[var(--echo-text)]"
           >
             {reels.map((r, idx) => (
               <div
@@ -173,7 +173,7 @@ export default function ReelsPage() {
                     <span className="p-2.5 rounded-full bg-black/50">
                       <Heart
                         className={`w-5 h-5 ${
-                          r.hasLiked ? 'text-[#3457D5] fill-current' : 'text-white'
+                          r.hasLiked ? 'text-[var(--echo-accent)] fill-current' : 'text-white'
                         }`}
                       />
                     </span>

@@ -23,9 +23,9 @@ export default function AdminCommunitiesPage() {
             <Card key={c.id} className="p-4 flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium">{c.name}</p>
-                <p className="text-xs text-[#777A76]">{c.memberCount} members</p>
+                <p className="text-xs text-[var(--echo-muted)]">{c.memberCount} members</p>
               </div>
-              <span className="text-xs text-[#777A76]">/{c.slug}</span>
+              <span className="text-xs text-[var(--echo-muted)]">/{c.slug}</span>
             </Card>
           ))}
         </div>

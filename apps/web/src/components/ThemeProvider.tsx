@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';
 export type ThemePreference = 'light' | 'dark' | 'system';
@@ -12,7 +12,7 @@ const ThemeContext = createContext<{
   toggleTheme: () => void;
 }>({
   theme: 'light',
-  preference: 'system',
+  preference: 'light',
   setThemePreference: () => {},
   toggleTheme: () => {},
 });
@@ -26,19 +26,26 @@ function resolveTheme(pref: ThemePreference): Theme {
 }
 
 function applyDomTheme(resolved: Theme) {
-  document.documentElement.dataset.theme = resolved;
-  document.documentElement.classList.toggle('dark', resolved === 'dark');
-  document.documentElement.style.colorScheme = resolved;
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.setAttribute('data-theme', resolved);
+  root.classList.toggle('dark', resolved === 'dark');
+  root.style.colorScheme = resolved;
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [preference, setPreference] = useState<ThemePreference>('system');
+  const [preference, setPreference] = useState<ThemePreference>('light');
   const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
-    const saved = localStorage.getItem('echo_theme') as ThemePreference | null;
+    let saved: ThemePreference | null = null;
+    try {
+      saved = localStorage.getItem('echo_theme') as ThemePreference | null;
+    } catch {
+      saved = null;
+    }
     const initialPref: ThemePreference =
-      saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+      saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'light';
     setPreference(initialPref);
     const resolved = resolveTheme(initialPref);
     setTheme(resolved);
@@ -46,7 +53,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
     const onChange = () => {
-      const current = (localStorage.getItem('echo_theme') as ThemePreference | null) || 'system';
+      let current: ThemePreference = 'light';
+      try {
+        current = (localStorage.getItem('echo_theme') as ThemePreference | null) || 'light';
+      } catch {
+        current = 'light';
+      }
       if (current === 'system') {
         const next = resolveTheme('system');
         setTheme(next);
@@ -57,18 +69,31 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return () => mq?.removeEventListener?.('change', onChange);
   }, []);
 
-  function setThemePreference(pref: ThemePreference) {
+  const setThemePreference = useCallback((pref: ThemePreference) => {
     setPreference(pref);
-    localStorage.setItem('echo_theme', pref);
+    try {
+      localStorage.setItem('echo_theme', pref);
+    } catch {
+      // ignore storage errors
+    }
     const resolved = resolveTheme(pref);
     setTheme(resolved);
     applyDomTheme(resolved);
-  }
+  }, []);
 
-  function toggleTheme() {
-    const next: Theme = theme === 'light' ? 'dark' : 'light';
-    setThemePreference(next);
-  }
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next: Theme = prev === 'light' ? 'dark' : 'light';
+      setPreference(next);
+      try {
+        localStorage.setItem('echo_theme', next);
+      } catch {
+        // ignore storage errors
+      }
+      applyDomTheme(next);
+      return next;
+    });
+  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, preference, setThemePreference, toggleTheme }}>

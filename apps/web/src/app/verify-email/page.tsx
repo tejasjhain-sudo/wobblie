@@ -125,24 +125,24 @@ function VerifyEmailContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F4] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[var(--echo-elevated)] flex items-center justify-center p-4">
       <Card className="w-full max-w-md p-6 sm:p-8 space-y-6">
         <div>
-          <Link href="/" className="text-xl font-bold tracking-tight text-[#191A18]">
+          <Link href="/" className="text-xl font-bold tracking-tight text-[var(--echo-text)]">
             ECHO
           </Link>
-          <h1 className="text-xl font-semibold text-[#191A18] mt-4">Check your email</h1>
-          <p className="text-sm text-[#777A76] mt-1">
+          <h1 className="text-xl font-semibold text-[var(--echo-text)] mt-4">Check your email</h1>
+          <p className="text-sm text-[var(--echo-muted)] mt-1">
             We&apos;ve sent a 6-digit verification code to{' '}
-            <span className="font-medium text-[#191A18]">{maskEmail(email)}</span>.
+            <span className="font-medium text-[var(--echo-text)]">{maskEmail(email)}</span>.
           </p>
         </div>
 
         {error && (
-          <div className="p-3 rounded-[10px] bg-[#DC2626]/10 text-[#DC2626] text-sm">{error}</div>
+          <div className="p-3 rounded-[10px] bg-[var(--echo-danger)]/10 text-[var(--echo-danger)] text-sm">{error}</div>
         )}
         {success && (
-          <div className="p-3 rounded-[10px] bg-[#3457D5]/10 text-[#3457D5] text-sm">{success}</div>
+          <div className="p-3 rounded-[10px] bg-[var(--echo-accent)]/10 text-[var(--echo-accent)] text-sm">{success}</div>
         )}
 
         <form onSubmit={handleVerify} className="space-y-5">
@@ -160,7 +160,7 @@ function VerifyEmailContent() {
                 onChange={(e) => handleDigitChange(idx, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(idx, e)}
                 aria-label={`Digit ${idx + 1}`}
-                className="w-12 h-12 text-center text-lg font-bold rounded-[10px] border border-[#E5E5E1] bg-[#FFFFFF] focus:outline-none focus:border-[#3457D5]"
+                className="w-12 h-12 text-center text-lg font-bold rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-surface)] focus:outline-none focus:border-[var(--echo-accent)]"
               />
             ))}
           </div>
@@ -170,12 +170,12 @@ function VerifyEmailContent() {
           </Button>
         </form>
 
-        <div className="flex items-center justify-between text-xs text-[#777A76]">
+        <div className="flex items-center justify-between text-xs text-[var(--echo-muted)]">
           <button
             type="button"
             disabled={cooldown > 0}
             onClick={handleResend}
-            className="text-[#3457D5] font-medium hover:underline disabled:opacity-50 disabled:no-underline"
+            className="text-[var(--echo-accent)] font-medium hover:underline disabled:opacity-50 disabled:no-underline"
           >
             {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
           </button>
@@ -183,21 +183,21 @@ function VerifyEmailContent() {
           <button
             type="button"
             onClick={() => setChangingEmail(!changingEmail)}
-            className="hover:text-[#191A18] underline"
+            className="hover:text-[var(--echo-text)] underline"
           >
             Change email
           </button>
         </div>
 
         {changingEmail && (
-          <form onSubmit={handleChangeEmail} className="flex gap-2 pt-2 border-t border-[#E5E5E1]">
+          <form onSubmit={handleChangeEmail} className="flex gap-2 pt-2 border-t border-[var(--echo-border)]">
             <input
               type="email"
               required
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
               placeholder="New email address"
-              className="flex-1 px-3 py-1.5 rounded-[8px] border border-[#E5E5E1] text-sm"
+              className="flex-1 px-3 py-1.5 rounded-[8px] border border-[var(--echo-border)] text-sm"
             />
             <Button type="submit" size="sm">
               Update
@@ -205,8 +205,8 @@ function VerifyEmailContent() {
           </form>
         )}
 
-        <div className="text-center pt-2 border-t border-[#E5E5E1]">
-          <Link href="/auth/signup" className="text-xs text-[#777A76] hover:text-[#191A18]">
+        <div className="text-center pt-2 border-t border-[var(--echo-border)]">
+          <Link href="/auth/signup" className="text-xs text-[var(--echo-muted)] hover:text-[var(--echo-text)]">
             ← Back to signup
           </Link>
         </div>
@@ -217,7 +217,7 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F7F4]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--echo-elevated)]" />}>
       <VerifyEmailContent />
     </Suspense>
   );

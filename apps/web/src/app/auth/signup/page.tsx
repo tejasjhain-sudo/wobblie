@@ -36,18 +36,18 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F4] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[var(--echo-elevated)] flex items-center justify-center p-4">
       <Card className="w-full max-w-md p-6 sm:p-8 space-y-6">
         <div>
-          <Link href="/" className="text-xl font-semibold tracking-tight text-[#191A18]">
+          <Link href="/" className="text-xl font-semibold tracking-tight text-[var(--echo-text)]">
             ECHO
           </Link>
           <h1 className="text-lg font-semibold mt-3">Create your ECHO account</h1>
-          <p className="text-sm text-[#777A76] mt-1">Join thoughtful conversations and communities.</p>
+          <p className="text-sm text-[var(--echo-muted)] mt-1">Join thoughtful conversations and communities.</p>
         </div>
 
         {error && (
-          <div className="p-3 rounded-[10px] bg-[#DC2626]/10 text-[#DC2626] text-sm">{error}</div>
+          <div className="p-3 rounded-[10px] bg-[var(--echo-danger)]/10 text-[var(--echo-danger)] text-sm">{error}</div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -58,7 +58,7 @@ export default function SignupPage() {
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] bg-[#FFFFFF] text-sm focus:outline-none focus:border-[#3457D5]"
+              className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-surface)] text-sm focus:outline-none focus:border-[var(--echo-accent)]"
               placeholder="your_username"
             />
           </div>
@@ -70,7 +70,7 @@ export default function SignupPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] bg-[#FFFFFF] text-sm focus:outline-none focus:border-[#3457D5]"
+              className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-surface)] text-sm focus:outline-none focus:border-[var(--echo-accent)]"
               placeholder="you@example.com"
             />
           </div>
@@ -83,7 +83,7 @@ export default function SignupPage() {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] bg-[#FFFFFF] text-sm focus:outline-none focus:border-[#3457D5]"
+              className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-surface)] text-sm focus:outline-none focus:border-[var(--echo-accent)]"
               placeholder="At least 8 characters"
             />
           </div>
@@ -93,9 +93,9 @@ export default function SignupPage() {
           </Button>
         </form>
 
-        <p className="text-sm text-[#777A76] text-center">
+        <p className="text-sm text-[var(--echo-muted)] text-center">
           Already have an account?{' '}
-          <Link href="/auth/login" className="text-[#3457D5] font-medium hover:underline">
+          <Link href="/auth/login" className="text-[var(--echo-accent)] font-medium hover:underline">
             Sign in
           </Link>
         </p>

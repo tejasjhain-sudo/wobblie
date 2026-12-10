@@ -108,19 +108,19 @@ export default function HelpCenterPage() {
       <div className="max-w-4xl mx-auto space-y-6">
         <Card className="p-6 space-y-4">
           <div className="flex items-center gap-2.5">
-            <LifeBuoy className="w-6 h-6 text-[#3457D5]" />
+            <LifeBuoy className="w-6 h-6 text-[var(--echo-accent)]" />
             <div>
-              <h1 className="text-xl font-bold text-[#191A18]">ECHO Help Center</h1>
-              <p className="text-xs text-[#777A76]">Search help articles or submit a support ticket.</p>
+              <h1 className="text-xl font-bold text-[var(--echo-text)]">ECHO Help Center</h1>
+              <p className="text-xs text-[var(--echo-muted)]">Search help articles or submit a support ticket.</p>
             </div>
           </div>
           <div className="relative">
-            <Search className="w-4 h-4 text-[#777A76] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--echo-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search help articles, privacy, rooms, account recovery..."
-              className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#F7F7F4] border border-[#E5E5E1] text-sm outline-none focus:border-[#3457D5]"
+              className="w-full h-10 pl-10 pr-4 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-sm outline-none focus:border-[var(--echo-accent)]"
             />
           </div>
         </Card>
@@ -130,15 +130,15 @@ export default function HelpCenterPage() {
             const Icon = cat.icon;
             return (
               <Card key={cat.id} className="p-5 space-y-3">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#191A18]">
-                  <Icon className="w-4 h-4 text-[#3457D5]" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[var(--echo-text)]">
+                  <Icon className="w-4 h-4 text-[var(--echo-accent)]" />
                   <span>{cat.title}</span>
                 </div>
                 <div className="space-y-3">
                   {cat.articles.map((art, i) => (
                     <div key={i} className="space-y-1">
-                      <p className="text-xs font-semibold text-[#191A18]">{art.q}</p>
-                      <p className="text-xs text-[#777A76] leading-relaxed">{art.a}</p>
+                      <p className="text-xs font-semibold text-[var(--echo-text)]">{art.q}</p>
+                      <p className="text-xs text-[var(--echo-muted)] leading-relaxed">{art.a}</p>
                     </div>
                   ))}
                 </div>
@@ -149,12 +149,12 @@ export default function HelpCenterPage() {
 
         <Card className="p-6 space-y-4">
           <div className="flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-[#3457D5]" />
-            <h2 className="text-base font-bold text-[#191A18]">Contact Support</h2>
+            <HelpCircle className="w-5 h-5 text-[var(--echo-accent)]" />
+            <h2 className="text-base font-bold text-[var(--echo-text)]">Contact Support</h2>
           </div>
           {statusMsg && (
-            <div className="p-3 rounded-xl bg-[#EEF2FF] border border-[#3457D5]/20 text-xs text-[#191A18] flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#3457D5] shrink-0" />
+            <div className="p-3 rounded-xl bg-[var(--echo-accent-soft)] border border-[var(--echo-accent)]/20 text-xs text-[var(--echo-text)] flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[var(--echo-accent)] shrink-0" />
               <span>{statusMsg}</span>
             </div>
           )}
@@ -164,12 +164,12 @@ export default function HelpCenterPage() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Subject (e.g. Cannot verify email)"
-                className="h-9 px-3 rounded-xl bg-[#F7F7F4] border border-[#E5E5E1] text-xs outline-none focus:border-[#3457D5]"
+                className="h-9 px-3 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-xs outline-none focus:border-[var(--echo-accent)]"
               />
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="h-9 px-3 rounded-xl bg-[#F7F7F4] border border-[#E5E5E1] text-xs outline-none focus:border-[#3457D5]"
+                className="h-9 px-3 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-xs outline-none focus:border-[var(--echo-accent)]"
               >
                 <option>Account &amp; Profile</option>
                 <option>Messages &amp; Rooms</option>
@@ -182,7 +182,7 @@ export default function HelpCenterPage() {
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Describe your issue..."
               rows={3}
-              className="w-full p-3 rounded-xl bg-[#F7F7F4] border border-[#E5E5E1] text-xs outline-none focus:border-[#3457D5]"
+              className="w-full p-3 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-xs outline-none focus:border-[var(--echo-accent)]"
             />
             <Button type="submit" variant="primary" size="sm" disabled={submitting} className="gap-1.5">
               <Send className="w-3.5 h-3.5" />
@@ -191,16 +191,16 @@ export default function HelpCenterPage() {
           </form>
 
           {tickets.length > 0 && (
-            <div className="pt-4 border-t border-[#E5E5E1] space-y-2">
-              <p className="text-xs font-semibold text-[#191A18]">Your Support Tickets</p>
+            <div className="pt-4 border-t border-[var(--echo-border)] space-y-2">
+              <p className="text-xs font-semibold text-[var(--echo-text)]">Your Support Tickets</p>
               {tickets.map((t) => (
                 <div
                   key={t.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-[#F7F7F4] border border-[#E5E5E1] text-xs"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-xs"
                 >
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#191A18] truncate">{t.subject}</p>
-                    <p className="text-[11px] text-[#777A76]">{t.category}</p>
+                    <p className="font-semibold text-[var(--echo-text)] truncate">{t.subject}</p>
+                    <p className="text-[11px] text-[var(--echo-muted)]">{t.category}</p>
                   </div>
                   <Badge variant="accent">{t.status}</Badge>
                 </div>

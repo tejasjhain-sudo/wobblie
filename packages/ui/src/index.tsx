@@ -1,7 +1,7 @@
 import React from 'react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  variant?: 'primary' | 'gradient' | 'secondary' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
 }
 
@@ -9,16 +9,20 @@ export function Button({
   variant = 'primary',
   size = 'md',
   className = '',
+  style,
   children,
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150 rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#3457D5]/30 disabled:opacity-50 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 rounded-xl active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--echo-accent,#6D28D9)]/40 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-    primary: 'bg-[#3457D5] text-white hover:bg-[#2B49B8]',
-    secondary: 'bg-[#FFFFFF] text-[#191A18] border border-[#E5E5E1] hover:bg-[#F7F7F4]',
-    ghost: 'bg-transparent text-[#777A76] hover:text-[#191A18] hover:bg-[#E5E5E1]/40',
+    primary: 'text-white shadow-sm hover:opacity-95',
+    gradient: 'text-white shadow-sm hover:opacity-95',
+    secondary:
+      'bg-[var(--echo-surface)] text-[var(--echo-text)] border border-[var(--echo-border)] hover:bg-[var(--echo-elevated)]',
+    ghost:
+      'bg-transparent text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]',
     danger: 'bg-[#DC2626] text-white hover:bg-[#B91C1C]',
   };
 
@@ -28,8 +32,17 @@ export function Button({
     lg: 'text-sm px-5 py-2.5',
   };
 
+  const gradientStyle =
+    variant === 'primary' || variant === 'gradient'
+      ? { background: 'var(--echo-gradient, linear-gradient(135deg, #6D28D9 0%, #4F46E5 52%, #F97316 100%))', ...style }
+      : style;
+
   return (
-    <button className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...props}>
+    <button
+      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
+      style={gradientStyle}
+      {...props}
+    >
       {children}
     </button>
   );
@@ -42,7 +55,7 @@ export function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`bg-[#FFFFFF] border border-[#E5E5E1] rounded-[12px] ${className}`}
+      className={`bg-[var(--echo-surface)] text-[var(--echo-text)] border border-[var(--echo-border)] rounded-2xl ${className}`}
       {...props}
     >
       {children}
@@ -60,9 +73,9 @@ export function Badge({
   children: React.ReactNode;
 }) {
   const variants = {
-    neutral: 'bg-[#F7F7F4] text-[#777A76] border border-[#E5E5E1]',
-    accent: 'bg-[#3457D5]/10 text-[#3457D5] border border-[#3457D5]/20',
-    anonymous: 'bg-[#191A18]/5 text-[#191A18] border border-[#E5E5E1]',
+    neutral: 'bg-[var(--echo-elevated)] text-[var(--echo-muted)] border border-[var(--echo-border)]',
+    accent: 'bg-[var(--echo-accent-soft,rgba(109,40,217,0.1))] text-[var(--echo-accent,#6D28D9)] border border-[var(--echo-accent,#6D28D9)]/20',
+    anonymous: 'bg-[var(--echo-elevated)] text-[var(--echo-text)] border border-[var(--echo-border)]',
   };
 
   return (
@@ -96,14 +109,14 @@ export function Avatar({
       <img
         src={src}
         alt={alt}
-        className={`${sizes[size]} rounded-full object-cover border border-[#E5E5E1] shrink-0`}
+        className={`${sizes[size]} rounded-full object-cover border border-[var(--echo-border)] shrink-0`}
       />
     );
   }
 
   return (
     <div
-      className={`${sizes[size]} rounded-full bg-[#F7F7F4] border border-[#E5E5E1] text-[#191A18] font-medium flex items-center justify-center shrink-0 uppercase`}
+      className={`${sizes[size]} rounded-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-[var(--echo-text)] font-medium flex items-center justify-center shrink-0 uppercase`}
       aria-label={alt}
     >
       {fallback.slice(0, 2)}

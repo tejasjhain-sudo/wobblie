@@ -114,15 +114,15 @@ export default function CreateCommunityPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-[#191A18]">Create your community</h1>
-            <p className="text-xs text-[#777A76]">Step {step} of 5</p>
+            <h1 className="text-xl font-bold text-[var(--echo-text)]">Create your community</h1>
+            <p className="text-xs text-[var(--echo-muted)]">Step {step} of 5</p>
           </div>
           <div className="flex items-center gap-1.5">
             {[1, 2, 3, 4, 5].map((s) => (
               <span
                 key={s}
                 className={`h-1.5 rounded-full transition-all ${
-                  s === step ? 'w-6 bg-[#3457D5]' : s < step ? 'w-3 bg-[#3457D5]/40' : 'w-3 bg-[#E5E5E1]'
+                  s === step ? 'w-6 bg-[var(--echo-accent)]' : s < step ? 'w-3 bg-[var(--echo-accent)]/40' : 'w-3 bg-[var(--echo-border)]'
                 }`}
               />
             ))}
@@ -131,7 +131,7 @@ export default function CreateCommunityPage() {
 
         <Card className="p-6 space-y-5">
           {error && (
-            <div className="p-3 rounded-[10px] bg-[#DC2626]/10 text-[#DC2626] text-sm">{error}</div>
+            <div className="p-3 rounded-[10px] bg-[var(--echo-danger)]/10 text-[var(--echo-danger)] text-sm">{error}</div>
           )}
 
           {/* STEP 1: Identity */}
@@ -139,7 +139,7 @@ export default function CreateCommunityPage() {
             <div className="space-y-4">
               <div>
                 <h2 className="text-base font-semibold">Choose your community identity</h2>
-                <p className="text-xs text-[#777A76]">Give your community a clear name, URL, and purpose.</p>
+                <p className="text-xs text-[var(--echo-muted)]">Give your community a clear name, URL, and purpose.</p>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
@@ -149,7 +149,7 @@ export default function CreateCommunityPage() {
                     value={name}
                     onChange={(e) => handleNameChange(e.target.value)}
                     placeholder="e.g. Indie Builders"
-                    className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] text-sm"
+                    className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] text-sm"
                   />
                 </div>
                 <div>
@@ -159,7 +159,7 @@ export default function CreateCommunityPage() {
                     value={slug}
                     onChange={(e) => setSlug(e.target.value.toLowerCase())}
                     placeholder="indie-builders"
-                    className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] text-sm font-mono"
+                    className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] text-sm font-mono"
                   />
                 </div>
               </div>
@@ -168,7 +168,7 @@ export default function CreateCommunityPage() {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] bg-[#FFFFFF] text-sm"
+                  className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] bg-[var(--echo-surface)] text-sm"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -184,7 +184,7 @@ export default function CreateCommunityPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="What brings members together here?"
-                  className="w-full px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] text-sm"
+                  className="w-full px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] text-sm"
                 />
               </div>
               <div className="flex justify-end">
@@ -203,7 +203,7 @@ export default function CreateCommunityPage() {
             <div className="space-y-4">
               <div>
                 <h2 className="text-base font-semibold">Choose community privacy</h2>
-                <p className="text-xs text-[#777A76]">Control who can discover and join your space.</p>
+                <p className="text-xs text-[var(--echo-muted)]">Control who can discover and join your space.</p>
               </div>
               <div className="space-y-2.5">
                 {[
@@ -234,13 +234,13 @@ export default function CreateCommunityPage() {
                       key={opt.id}
                       onClick={() => setPrivacy(opt.id)}
                       className={`w-full p-4 rounded-[12px] border text-left flex items-start gap-3 transition-colors ${
-                        active ? 'border-[#3457D5] bg-[#3457D5]/5' : 'border-[#E5E5E1] hover:bg-[#F7F7F4]'
+                        active ? 'border-[var(--echo-accent)] bg-[var(--echo-accent)]/5' : 'border-[var(--echo-border)] hover:bg-[var(--echo-elevated)]'
                       }`}
                     >
-                      <Icon className={`w-5 h-5 mt-0.5 ${active ? 'text-[#3457D5]' : 'text-[#777A76]'}`} />
+                      <Icon className={`w-5 h-5 mt-0.5 ${active ? 'text-[var(--echo-accent)]' : 'text-[var(--echo-muted)]'}`} />
                       <div>
-                        <p className="text-sm font-semibold text-[#191A18]">{opt.title}</p>
-                        <p className="text-xs text-[#777A76]">{opt.desc}</p>
+                        <p className="text-sm font-semibold text-[var(--echo-text)]">{opt.title}</p>
+                        <p className="text-xs text-[var(--echo-muted)]">{opt.desc}</p>
                       </div>
                     </button>
                   );
@@ -250,7 +250,7 @@ export default function CreateCommunityPage() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="text-sm text-[#777A76] hover:text-[#191A18] flex items-center gap-1"
+                  className="text-sm text-[var(--echo-muted)] hover:text-[var(--echo-text)] flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
@@ -265,7 +265,7 @@ export default function CreateCommunityPage() {
             <div className="space-y-4">
               <div>
                 <h2 className="text-base font-semibold">Create community structure</h2>
-                <p className="text-xs text-[#777A76]">Pick a starter template or customize your channels.</p>
+                <p className="text-xs text-[var(--echo-muted)]">Pick a starter template or customize your channels.</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 {Object.entries(TEMPLATES).map(([key, tpl]) => (
@@ -273,7 +273,7 @@ export default function CreateCommunityPage() {
                     type="button"
                     key={key}
                     onClick={() => applyTemplate(key)}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5E5E1] bg-[#FFFFFF] hover:bg-[#F7F7F4]"
+                    className="px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--echo-border)] bg-[var(--echo-surface)] hover:bg-[var(--echo-elevated)]"
                   >
                     {tpl.label}
                   </button>
@@ -283,13 +283,13 @@ export default function CreateCommunityPage() {
                 {channels.map((ch) => (
                   <div
                     key={ch}
-                    className="flex items-center justify-between px-3 py-2 rounded-[8px] bg-[#F7F7F4] border border-[#E5E5E1] text-sm"
+                    className="flex items-center justify-between px-3 py-2 rounded-[8px] bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-sm"
                   >
                     <span className="font-mono text-xs">{ch}</span>
                     <button
                       type="button"
                       onClick={() => setChannels(channels.filter((c) => c !== ch))}
-                      className="text-[#777A76] hover:text-[#DC2626]"
+                      className="text-[var(--echo-muted)] hover:text-[var(--echo-danger)]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -302,7 +302,7 @@ export default function CreateCommunityPage() {
                   value={newChannel}
                   onChange={(e) => setNewChannel(e.target.value)}
                   placeholder="Add channel (e.g. #showcase)"
-                  className="flex-1 px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] text-sm"
+                  className="flex-1 px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] text-sm"
                 />
                 <Button type="button" variant="secondary" size="sm" onClick={addChannel}>
                   <Plus className="w-4 h-4" />
@@ -313,7 +313,7 @@ export default function CreateCommunityPage() {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="text-sm text-[#777A76] hover:text-[#191A18] flex items-center gap-1"
+                  className="text-sm text-[var(--echo-muted)] hover:text-[var(--echo-text)] flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
@@ -328,13 +328,13 @@ export default function CreateCommunityPage() {
             <div className="space-y-4">
               <div>
                 <h2 className="text-base font-semibold">Community rules & safety</h2>
-                <p className="text-xs text-[#777A76]">Set clear expectations for new members.</p>
+                <p className="text-xs text-[var(--echo-muted)]">Set clear expectations for new members.</p>
               </div>
               <div className="space-y-2">
                 {rules.map((r, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between gap-2 p-2.5 rounded-[10px] bg-[#F7F7F4] border border-[#E5E5E1] text-sm"
+                    className="flex items-center justify-between gap-2 p-2.5 rounded-[10px] bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-sm"
                   >
                     <span>
                       {i + 1}. {r}
@@ -342,7 +342,7 @@ export default function CreateCommunityPage() {
                     <button
                       type="button"
                       onClick={() => setRules(rules.filter((_, idx) => idx !== i))}
-                      className="text-[#777A76] hover:text-[#DC2626]"
+                      className="text-[var(--echo-muted)] hover:text-[var(--echo-danger)]"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -355,7 +355,7 @@ export default function CreateCommunityPage() {
                   value={newRule}
                   onChange={(e) => setNewRule(e.target.value)}
                   placeholder="Add a rule..."
-                  className="flex-1 px-3.5 py-2 rounded-[10px] border border-[#E5E5E1] text-sm"
+                  className="flex-1 px-3.5 py-2 rounded-[10px] border border-[var(--echo-border)] text-sm"
                 />
                 <Button type="button" variant="secondary" size="sm" onClick={addRule}>
                   <Plus className="w-4 h-4" />
@@ -366,7 +366,7 @@ export default function CreateCommunityPage() {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="text-sm text-[#777A76] hover:text-[#191A18] flex items-center gap-1"
+                  className="text-sm text-[var(--echo-muted)] hover:text-[var(--echo-text)] flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
@@ -379,11 +379,11 @@ export default function CreateCommunityPage() {
           {/* STEP 5: Review & Launch */}
           {step === 5 && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-[#3457D5]">
+              <div className="flex items-center gap-2 text-[var(--echo-accent)]">
                 <Check className="w-5 h-5" />
-                <h2 className="text-base font-semibold text-[#191A18]">Review & Launch</h2>
+                <h2 className="text-base font-semibold text-[var(--echo-text)]">Review & Launch</h2>
               </div>
-              <div className="p-4 rounded-[12px] bg-[#F7F7F4] border border-[#E5E5E1] space-y-2 text-sm">
+              <div className="p-4 rounded-[12px] bg-[var(--echo-elevated)] border border-[var(--echo-border)] space-y-2 text-sm">
                 <p>
                   <span className="font-semibold">Name:</span> {name}
                 </p>
@@ -407,7 +407,7 @@ export default function CreateCommunityPage() {
                 <button
                   type="button"
                   onClick={() => setStep(4)}
-                  className="text-sm text-[#777A76] hover:text-[#191A18] flex items-center gap-1"
+                  className="text-sm text-[var(--echo-muted)] hover:text-[var(--echo-text)] flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>

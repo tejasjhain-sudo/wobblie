@@ -63,10 +63,10 @@ export default function CommunityOverviewPage() {
         {/* Welcome & Quick Composer */}
         <Card className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#191A18]">Welcome to the Club</h2>
+            <h2 className="text-sm font-semibold text-[var(--echo-text)]">Welcome to the Club</h2>
             <Link
               href={`/communities/${params.slug}/discussions`}
-              className="text-xs text-[#3457D5] hover:underline"
+              className="text-xs text-[var(--echo-accent)] hover:underline"
             >
               All discussions →
             </Link>
@@ -77,7 +77,7 @@ export default function CommunityOverviewPage() {
               value={postBody}
               onChange={(e) => setPostBody(e.target.value)}
               placeholder="Share something with this club..."
-              className="flex-1 bg-[#F7F7F4] border border-[#E5E5E1] rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#3457D5]"
+              className="flex-1 bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[var(--echo-accent)]"
             />
             <Button type="submit" size="sm" disabled={!postBody.trim() || posting}>
               Post
@@ -89,7 +89,7 @@ export default function CommunityOverviewPage() {
         {members.length > 0 && (
           <Card className="p-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto">
-              <span className="text-xs font-semibold text-[#777A76] shrink-0 mr-1">
+              <span className="text-xs font-semibold text-[var(--echo-muted)] shrink-0 mr-1">
                 Active Members:
               </span>
               {members.slice(0, 8).map((m) => (
@@ -105,7 +105,7 @@ export default function CommunityOverviewPage() {
             </div>
             <Link
               href={`/communities/${params.slug}/members`}
-              className="text-xs text-[#3457D5] hover:underline shrink-0"
+              className="text-xs text-[var(--echo-accent)] hover:underline shrink-0"
             >
               Directory
             </Link>
@@ -114,9 +114,9 @@ export default function CommunityOverviewPage() {
 
         {/* Featured Discussions */}
         <div className="space-y-3">
-          <h2 className="text-sm font-semibold text-[#191A18]">Featured Discussions</h2>
+          <h2 className="text-sm font-semibold text-[var(--echo-text)]">Featured Discussions</h2>
           {posts.length === 0 ? (
-            <Card className="p-6 text-center text-sm text-[#777A76]">
+            <Card className="p-6 text-center text-sm text-[var(--echo-muted)]">
               No discussions yet. Start the first conversation above.
             </Card>
           ) : (

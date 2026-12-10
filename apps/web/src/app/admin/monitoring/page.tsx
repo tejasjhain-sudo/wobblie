@@ -58,15 +58,15 @@ export default function AdminMonitoringPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/admin"
-              className="p-2 rounded-xl border border-[#E5E5E1] bg-[#FFFFFF] text-[#777A76] hover:text-[#191A18]"
+              className="p-2 rounded-xl border border-[var(--echo-border)] bg-[var(--echo-surface)] text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-[#191A18]">
+              <h1 className="text-xl font-bold tracking-tight text-[var(--echo-text)]">
                 Infrastructure Monitoring
               </h1>
-              <p className="text-xs text-[#777A76]">
+              <p className="text-xs text-[var(--echo-muted)]">
                 Amazon CloudWatch &amp; EC2 health · Auto-refreshes every 30s
               </p>
             </div>
@@ -79,8 +79,8 @@ export default function AdminMonitoringPage() {
                 onClick={() => setRange(r)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
                   range === r
-                    ? 'bg-[#3457D5] text-white border-[#3457D5]'
-                    : 'bg-[#FFFFFF] text-[#191A18] border-[#E5E5E1] hover:bg-[#F7F7F4]'
+                    ? 'bg-[var(--echo-accent)] text-white border-[var(--echo-accent)]'
+                    : 'bg-[var(--echo-surface)] text-[var(--echo-text)] border-[var(--echo-border)] hover:bg-[var(--echo-elevated)]'
                 }`}
               >
                 {r}
@@ -112,43 +112,43 @@ export default function AdminMonitoringPage() {
         )}
 
         {loading && !overview ? (
-          <Card className="p-8 text-center text-sm text-[#777A76]">
+          <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">
             Loading infrastructure metrics...
           </Card>
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <Card className="p-4 space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-[#777A76]">
+                <div className="flex items-center justify-between text-xs text-[var(--echo-muted)]">
                   <span>EC2 Instance</span>
-                  <Server className="w-4 h-4 text-[#3457D5]" />
+                  <Server className="w-4 h-4 text-[var(--echo-accent)]" />
                 </div>
-                <p className="text-sm font-bold text-[#191A18] truncate">
+                <p className="text-sm font-bold text-[var(--echo-text)] truncate">
                   {overview?.instanceId || 'i-0831d2ca0519d9842'}
                 </p>
-                <p className="text-[11px] text-[#777A76]">
+                <p className="text-[11px] text-[var(--echo-muted)]">
                   {overview?.region} · Uptime {Math.floor((overview?.uptimeSeconds || 0) / 3600)}h
                 </p>
               </Card>
 
               <Card className="p-4 space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-[#777A76]">
+                <div className="flex items-center justify-between text-xs text-[var(--echo-muted)]">
                   <span>Memory Usage</span>
-                  <Cpu className="w-4 h-4 text-[#3457D5]" />
+                  <Cpu className="w-4 h-4 text-[var(--echo-accent)]" />
                 </div>
-                <p className="text-lg font-bold text-[#191A18]">
+                <p className="text-lg font-bold text-[var(--echo-text)]">
                   {overview?.memory?.usedPercent ?? 0}%
                 </p>
-                <p className="text-[11px] text-[#777A76]">
+                <p className="text-[11px] text-[var(--echo-muted)]">
                   Load: {overview?.loadAverage?.m1} / {overview?.loadAverage?.m5} /{' '}
                   {overview?.loadAverage?.m15}
                 </p>
               </Card>
 
               <Card className="p-4 space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-[#777A76]">
+                <div className="flex items-center justify-between text-xs text-[var(--echo-muted)]">
                   <span>PostgreSQL</span>
-                  <Database className="w-4 h-4 text-[#3457D5]" />
+                  <Database className="w-4 h-4 text-[var(--echo-accent)]" />
                 </div>
                 <div className="flex items-center gap-1.5">
                   {health?.postgres?.ok ? (
@@ -156,22 +156,22 @@ export default function AdminMonitoringPage() {
                   ) : (
                     <AlertTriangle className="w-4 h-4 text-red-600" />
                   )}
-                  <span className="text-sm font-bold text-[#191A18]">
+                  <span className="text-sm font-bold text-[var(--echo-text)]">
                     {health?.postgres?.ok ? 'Healthy' : 'Unhealthy'}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#777A76]">
+                <p className="text-[11px] text-[var(--echo-muted)]">
                   Latency: {health?.postgres?.latencyMs ?? 0} ms
                 </p>
               </Card>
 
               <Card className="p-4 space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-[#777A76]">
+                <div className="flex items-center justify-between text-xs text-[var(--echo-muted)]">
                   <span>API Service</span>
-                  <Activity className="w-4 h-4 text-[#3457D5]" />
+                  <Activity className="w-4 h-4 text-[var(--echo-accent)]" />
                 </div>
                 <Badge variant="accent">Online</Badge>
-                <p className="text-[11px] text-[#777A76]">
+                <p className="text-[11px] text-[var(--echo-muted)]">
                   Uptime: {Math.floor((health?.api?.uptimeSeconds || 0) / 60)}m
                 </p>
               </Card>
@@ -179,8 +179,8 @@ export default function AdminMonitoringPage() {
 
             <Card className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-[#191A18] flex items-center gap-2">
-                  <HardDrive className="w-4 h-4 text-[#3457D5]" />
+                <h2 className="text-sm font-bold text-[var(--echo-text)] flex items-center gap-2">
+                  <HardDrive className="w-4 h-4 text-[var(--echo-accent)]" />
                   CloudWatch Metrics ({range})
                 </h2>
                 {metrics?.cloudwatchError && (
@@ -198,11 +198,11 @@ export default function AdminMonitoringPage() {
                     return (
                       <div
                         key={s.id}
-                        className="p-4 rounded-xl border border-[#E5E5E1] bg-[#FAFAF8] space-y-2"
+                        className="p-4 rounded-xl border border-[var(--echo-border)] bg-[var(--echo-surface-elevated)] space-y-2"
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-[#191A18]">{s.label || s.id}</span>
-                          <span className="font-bold text-[#3457D5]">
+                          <span className="font-semibold text-[var(--echo-text)]">{s.label || s.id}</span>
+                          <span className="font-bold text-[var(--echo-accent)]">
                             {latest !== undefined ? Number(latest).toFixed(2) : '—'}
                           </span>
                         </div>
@@ -213,7 +213,7 @@ export default function AdminMonitoringPage() {
                             .map((v: number, idx: number) => (
                               <div
                                 key={idx}
-                                className="flex-1 bg-[#3457D5]/80 rounded-t"
+                                className="flex-1 bg-[var(--echo-accent)]/80 rounded-t"
                                 style={{ height: `${Math.max(8, (v / max) * 100)}%` }}
                               />
                             ))}
@@ -223,7 +223,7 @@ export default function AdminMonitoringPage() {
                   })}
                 </div>
               ) : (
-                <p className="text-xs text-[#777A76]">
+                <p className="text-xs text-[var(--echo-muted)]">
                   No CloudWatch datapoints available yet for this range.
                 </p>
               )}

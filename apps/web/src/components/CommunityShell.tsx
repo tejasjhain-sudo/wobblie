@@ -57,19 +57,19 @@ export function CommunityShell({
     <AppShell>
       <div className="space-y-5">
         {/* Community Header */}
-        <div className="bg-[#FFFFFF] border border-[#E5E5E1] rounded-2xl overflow-hidden">
-          <div className="h-32 sm:h-40 bg-[#F7F7F4] border-b border-[#E5E5E1] relative">
-            <div className="absolute -bottom-6 left-5 w-14 h-14 rounded-2xl bg-[#191A18] text-white flex items-center justify-center text-xl font-bold border-4 border-[#FFFFFF]">
+        <div className="bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-2xl overflow-hidden">
+          <div className="h-32 sm:h-40 bg-[var(--echo-elevated)] border-b border-[var(--echo-border)] relative">
+            <div className="absolute -bottom-6 left-5 w-14 h-14 rounded-2xl bg-[var(--echo-text)] text-white flex items-center justify-center text-xl font-bold border-4 border-[var(--echo-surface)]">
               {community?.name?.[0]?.toUpperCase() || 'C'}
             </div>
           </div>
           <div className="pt-9 px-5 pb-4 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h1 className="text-xl font-bold text-[#191A18]">
+                <h1 className="text-xl font-bold text-[var(--echo-text)]">
                   {community?.name || slug}
                 </h1>
-                <p className="text-sm text-[#777A76] mt-0.5">
+                <p className="text-sm text-[var(--echo-muted)] mt-0.5">
                   {community?.description || 'Interest-based online club on ECHO.'}
                 </p>
               </div>
@@ -102,15 +102,15 @@ export function CommunityShell({
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-xs text-[#777A76]">
+            <div className="flex items-center gap-4 text-xs text-[var(--echo-muted)]">
               <span>
-                <strong className="text-[#191A18]">{community?.memberCount ?? 0}</strong> members
+                <strong className="text-[var(--echo-text)]">{community?.memberCount ?? 0}</strong> members
               </span>
               <span>Public Club</span>
             </div>
 
             {/* Horizontal Navigation */}
-            <nav className="flex items-center gap-1 overflow-x-auto pt-2 border-t border-[#E5E5E1] -mx-1 px-1">
+            <nav className="flex items-center gap-1 overflow-x-auto pt-2 border-t border-[var(--echo-border)] -mx-1 px-1">
               {nav.map((item) => {
                 const Icon = item.icon;
                 const active = pathname === item.href;
@@ -120,8 +120,8 @@ export function CommunityShell({
                     href={item.href}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-[#191A18] text-white'
-                        : 'text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4]'
+                        ? 'bg-[var(--echo-text)] text-white'
+                        : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />

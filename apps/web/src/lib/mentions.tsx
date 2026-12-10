@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 
 /**
- * Render text with @username mentions highlighted in ECHO cobalt blue (#3457D5)
+ * Render text with @username mentions highlighted in ECHO cobalt blue (var(--echo-accent))
  * as clickable profile links.
  */
 export function renderTextWithMentions(text: string): React.ReactNode {
@@ -16,7 +16,7 @@ export function renderTextWithMentions(text: string): React.ReactNode {
           key={idx}
           href={`/profile/${username}`}
           onClick={(e) => e.stopPropagation()}
-          className="text-[#3457D5] font-medium hover:underline focus:outline-none focus:underline"
+          className="text-[var(--echo-accent)] font-medium hover:underline focus:outline-none focus:underline"
         >
           {part}
         </Link>

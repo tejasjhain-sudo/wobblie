@@ -158,17 +158,17 @@ export default function RoomDetailPage() {
   return (
     <AppShell fullWidth>
       {!room ? (
-        <div className="p-8 text-center text-sm text-[#777A76]">Loading room...</div>
+        <div className="p-8 text-center text-sm text-[var(--echo-muted)]">Loading room...</div>
       ) : (
-        <div className="h-full flex bg-[#F7F7F4]">
+        <div className="h-full flex bg-[var(--echo-elevated)]">
           {/* Left Channel Sidebar */}
           {showChannels && (
-          <aside className="hidden lg:flex flex-col w-60 shrink-0 bg-[#FFFFFF] border-r border-[#E5E5E1] overflow-y-auto">
+          <aside className="hidden lg:flex flex-col w-60 shrink-0 bg-[var(--echo-surface)] border-r border-[var(--echo-border)] overflow-y-auto">
             <div
-              className="h-24 w-full bg-[#191A18]/10 relative overflow-hidden shrink-0"
+              className="h-24 w-full bg-[var(--echo-text)]/10 relative overflow-hidden shrink-0"
               style={
                 !room.bannerUrl
-                  ? { backgroundColor: room.accentColor || '#3457D5', opacity: 0.2 }
+                  ? { backgroundColor: room.accentColor || 'var(--echo-accent)', opacity: 0.2 }
                   : undefined
               }
             >
@@ -177,7 +177,7 @@ export default function RoomDetailPage() {
               )}
             </div>
             <div className="px-4 pb-4 space-y-3">
-              <div className="-mt-7 relative z-10 w-14 h-14 rounded-2xl bg-[#191A18] text-white border-4 border-[#FFFFFF] flex items-center justify-center overflow-hidden shadow-sm">
+              <div className="-mt-7 relative z-10 w-14 h-14 rounded-2xl bg-[var(--echo-text)] text-white border-4 border-[var(--echo-surface)] flex items-center justify-center overflow-hidden shadow-sm">
                 {room.iconUrl ? (
                   <img src={room.iconUrl} alt={room.name} className="w-full h-full object-cover" />
                 ) : (
@@ -185,31 +185,31 @@ export default function RoomDetailPage() {
                 )}
               </div>
               <div>
-                <h2 className="text-sm font-bold text-[#191A18] truncate">{room.name}</h2>
-                <p className="text-[11px] text-[#777A76]">{room.membersCount} Members</p>
+                <h2 className="text-sm font-bold text-[var(--echo-text)] truncate">{room.name}</h2>
+                <p className="text-[11px] text-[var(--echo-muted)]">{room.membersCount} Members</p>
                 {!!room.description && (
-                  <p className="text-xs text-[#777A76] mt-1 line-clamp-2">{room.description}</p>
+                  <p className="text-xs text-[var(--echo-muted)] mt-1 line-clamp-2">{room.description}</p>
                 )}
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={toggleJoin}
-                  className="flex-1 flex items-center justify-center gap-1.5 h-8 px-3 rounded-xl border border-[#E5E5E1] bg-[#FFFFFF] text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4]"
+                  className="flex-1 flex items-center justify-center gap-1.5 h-8 px-3 rounded-xl border border-[var(--echo-border)] bg-[var(--echo-surface)] text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                 >
-                  <Bell className="w-3.5 h-3.5 text-[#777A76]" />
+                  <Bell className="w-3.5 h-3.5 text-[var(--echo-muted)]" />
                   <span>{room.isMember ? 'Joined' : 'Join'}</span>
                 </button>
                 <Link
                   href={`/rooms/${params.id}/settings`}
                   title="Server Settings"
-                  className="h-8 w-8 flex items-center justify-center rounded-xl border border-[#E5E5E1] text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4]"
+                  className="h-8 w-8 flex items-center justify-center rounded-xl border border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                 >
                   <Settings className="w-3.5 h-3.5" />
                 </Link>
               </div>
-              <div className="pt-2 border-t border-[#E5E5E1] space-y-1">
-                <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#777A76]">
+              <div className="pt-2 border-t border-[var(--echo-border)] space-y-1">
+                <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--echo-muted)]">
                   Channels
                 </p>
                 {['general', 'announcements', 'introductions', 'media', 'questions'].map((ch) => {
@@ -221,8 +221,8 @@ export default function RoomDetailPage() {
                       onClick={() => setActiveChannel(ch)}
                       className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${
                         active
-                          ? 'bg-[#3457D5]/10 text-[#3457D5]'
-                          : 'text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4]'
+                          ? 'bg-[var(--echo-accent)]/10 text-[var(--echo-accent)]'
+                          : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]'
                       }`}
                     >
                       <Hash className="w-3.5 h-3.5 shrink-0" />
@@ -236,26 +236,26 @@ export default function RoomDetailPage() {
           )}
 
           {/* Center Main Conversation */}
-          <div className="flex-1 min-w-0 flex flex-col bg-[#FFFFFF]">
+          <div className="flex-1 min-w-0 flex flex-col bg-[var(--echo-surface)]">
             {/* Room Header */}
-            <div className="px-4 sm:px-6 py-3 border-b border-[#E5E5E1] flex items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-3 border-b border-[var(--echo-border)] flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <Link
                   href="/rooms"
                   title="Back to Your Rooms"
-                  className="p-1.5 rounded-lg border border-[#E5E5E1] text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4] shrink-0"
+                  className="p-1.5 rounded-lg border border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] shrink-0"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setShowChannels((v) => !v)}
-                  className="hidden lg:flex p-1.5 rounded-lg border border-[#E5E5E1] text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4] shrink-0"
+                  className="hidden lg:flex p-1.5 rounded-lg border border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] shrink-0"
                   title="Toggle Channels Sidebar"
                 >
                   {showChannels ? <PanelLeftClose className="w-4 h-4" /> : <PanelLeftOpen className="w-4 h-4" />}
                 </button>
-                <div className="w-9 h-9 rounded-xl bg-[#191A18] text-white flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="w-9 h-9 rounded-xl bg-[var(--echo-text)] text-white flex items-center justify-center shrink-0 overflow-hidden">
                   {room.iconUrl ? (
                     <img src={room.iconUrl} alt={room.name} className="w-full h-full object-cover" />
                   ) : (
@@ -263,8 +263,8 @@ export default function RoomDetailPage() {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h1 className="text-sm sm:text-base font-bold text-[#191A18] truncate">{room.name}</h1>
-                  <p className="text-xs text-[#777A76] truncate">
+                  <h1 className="text-sm sm:text-base font-bold text-[var(--echo-text)] truncate">{room.name}</h1>
+                  <p className="text-xs text-[var(--echo-muted)] truncate">
                     {room.membersCount} members · {room.category}
                   </p>
                 </div>
@@ -278,8 +278,8 @@ export default function RoomDetailPage() {
                     title={room.isFollowing ? 'Mute Room Notifications' : 'Enable Room Notifications'}
                     className={`p-2 rounded-lg border transition ${
                       room.isFollowing
-                        ? 'border-[#3457D5]/30 bg-[#3457D5]/10 text-[#3457D5]'
-                        : 'border-[#E5E5E1] text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4]'
+                        ? 'border-[var(--echo-accent)]/30 bg-[var(--echo-accent)]/10 text-[var(--echo-accent)]'
+                        : 'border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]'
                     }`}
                   >
                     <Bell className="w-4 h-4" />
@@ -291,7 +291,7 @@ export default function RoomDetailPage() {
                 <button
                   type="button"
                   onClick={() => setShowInfo(!showInfo)}
-                  className="hidden md:flex p-2 rounded-lg text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4]"
+                  className="hidden md:flex p-2 rounded-lg text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                   title="Toggle Room Info"
                 >
                   {showInfo ? <PanelRightClose className="w-4 h-4" /> : <PanelRightOpen className="w-4 h-4" />}
@@ -301,11 +301,11 @@ export default function RoomDetailPage() {
 
             {/* Room Updates / Rules Banner */}
             {room.rules && (
-              <div className="mx-4 sm:mx-6 mt-3 p-3 rounded-xl bg-[#EEF2FF]/70 border border-[#3457D5]/20 flex items-start gap-2.5">
-                <Megaphone className="w-4 h-4 text-[#3457D5] shrink-0 mt-0.5" />
-                <div className="text-xs text-[#191A18]">
+              <div className="mx-4 sm:mx-6 mt-3 p-3 rounded-xl bg-[var(--echo-accent-soft)]/70 border border-[var(--echo-accent)]/20 flex items-start gap-2.5">
+                <Megaphone className="w-4 h-4 text-[var(--echo-accent)] shrink-0 mt-0.5" />
+                <div className="text-xs text-[var(--echo-text)]">
                   <span className="font-semibold">Room Rules: </span>
-                  <span className="text-[#777A76]">{room.rules}</span>
+                  <span className="text-[var(--echo-muted)]">{room.rules}</span>
                 </div>
               </div>
             )}
@@ -314,8 +314,8 @@ export default function RoomDetailPage() {
             <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-4">
               {messages.length === 0 ? (
                 <div className="text-center py-16 space-y-1">
-                  <p className="text-sm font-medium text-[#191A18]">Welcome to #{room.name}</p>
-                  <p className="text-xs text-[#777A76]">Start the conversation below.</p>
+                  <p className="text-sm font-medium text-[var(--echo-text)]">Welcome to #{room.name}</p>
+                  <p className="text-xs text-[var(--echo-muted)]">Start the conversation below.</p>
                 </div>
               ) : (
                 messages.map((m) => (
@@ -355,15 +355,15 @@ export default function RoomDetailPage() {
                               role: room.members?.find((rm: any) => rm.username === m.authorUsername)?.role || 'MEMBER',
                             })
                           }
-                          className={`text-xs font-semibold text-[#191A18] ${!m.isAnonymous ? 'hover:underline cursor-pointer' : ''}`}
+                          className={`text-xs font-semibold text-[var(--echo-text)] ${!m.isAnonymous ? 'hover:underline cursor-pointer' : ''}`}
                         >
                           {m.isAnonymous ? m.authorUsername : `@${m.authorUsername}`}
                         </button>
-                        <span className="text-[11px] text-[#777A76]">
+                        <span className="text-[11px] text-[var(--echo-muted)]">
                           {new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
-                      <p className="text-sm text-[#191A18] whitespace-pre-wrap mt-0.5 leading-relaxed">
+                      <p className="text-sm text-[var(--echo-text)] whitespace-pre-wrap mt-0.5 leading-relaxed">
                         {renderTextWithMentions(m.body)}
                       </p>
                     </div>
@@ -374,50 +374,50 @@ export default function RoomDetailPage() {
 
             {/* Message Composer */}
             {!canSendChannel ? (
-              <div className="p-3 sm:p-4 border-t border-[#E5E5E1] bg-[#FAFAF8] text-center text-xs text-[#777A76]">
+              <div className="p-3 sm:p-4 border-t border-[var(--echo-border)] bg-[var(--echo-surface-elevated)] text-center text-xs text-[var(--echo-muted)]">
                 Only room owners can send messages here.
               </div>
             ) : (
-            <div className="p-3 sm:p-4 border-t border-[#E5E5E1] bg-[#FFFFFF] relative">
+            <div className="p-3 sm:p-4 border-t border-[var(--echo-border)] bg-[var(--echo-surface)] relative">
               {plusMenuOpen && (
-                <div className="absolute bottom-16 left-4 w-48 bg-[#FFFFFF] border border-[#E5E5E1] rounded-2xl shadow-xl py-1.5 z-40">
+                <div className="absolute bottom-16 left-4 w-48 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-2xl shadow-xl py-1.5 z-40">
                   <button
                     type="button"
                     onClick={() => {
                       setPlusMenuOpen(false);
                       setEmojiOpen(true);
                     }}
-                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4] flex items-center gap-2.5"
+                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] flex items-center gap-2.5"
                   >
-                    <Smile className="w-4 h-4 text-[#777A76]" />
+                    <Smile className="w-4 h-4 text-[var(--echo-muted)]" />
                     <span>Use Emoji</span>
                   </button>
                   <Link
                     href="/create"
-                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4] flex items-center gap-2.5"
+                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] flex items-center gap-2.5"
                   >
-                    <ImageIcon className="w-4 h-4 text-[#777A76]" />
+                    <ImageIcon className="w-4 h-4 text-[var(--echo-muted)]" />
                     <span>Upload Image</span>
                   </Link>
                   <Link
                     href="/create"
-                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4] flex items-center gap-2.5"
+                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] flex items-center gap-2.5"
                   >
-                    <Video className="w-4 h-4 text-[#777A76]" />
+                    <Video className="w-4 h-4 text-[var(--echo-muted)]" />
                     <span>Upload Video</span>
                   </Link>
                   <Link
                     href="/create"
-                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4] flex items-center gap-2.5"
+                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] flex items-center gap-2.5"
                   >
-                    <BarChart2 className="w-4 h-4 text-[#777A76]" />
+                    <BarChart2 className="w-4 h-4 text-[var(--echo-muted)]" />
                     <span>Create Poll</span>
                   </Link>
                 </div>
               )}
 
               {emojiOpen && (
-                <div className="absolute bottom-16 left-16 bg-[#FFFFFF] border border-[#E5E5E1] rounded-2xl shadow-xl p-2 flex items-center gap-1.5 z-40">
+                <div className="absolute bottom-16 left-16 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-2xl shadow-xl p-2 flex items-center gap-1.5 z-40">
                   {['🔥', '❤️', '😂', '👏', '🙌', '👀', '✨', '💯'].map((em) => (
                     <button
                       key={em}
@@ -426,7 +426,7 @@ export default function RoomDetailPage() {
                         setBody((prev) => `${prev}${em}`);
                         setEmojiOpen(false);
                       }}
-                      className="w-8 h-8 rounded-lg hover:bg-[#F7F7F4] text-base flex items-center justify-center"
+                      className="w-8 h-8 rounded-lg hover:bg-[var(--echo-elevated)] text-base flex items-center justify-center"
                     >
                       {em}
                     </button>
@@ -442,7 +442,7 @@ export default function RoomDetailPage() {
                       setPlusMenuOpen(!plusMenuOpen);
                       setEmojiOpen(false);
                     }}
-                    className="w-8 h-8 rounded-full bg-[#191A18] text-white flex items-center justify-center shrink-0 hover:bg-[#333] transition-colors"
+                    className="w-8 h-8 rounded-full bg-[var(--echo-text)] text-white flex items-center justify-center shrink-0 hover:bg-[#333] transition-colors"
                     title="Attachments"
                   >
                     <Plus className="w-4 h-4" />
@@ -453,7 +453,7 @@ export default function RoomDetailPage() {
                       setEmojiOpen(!emojiOpen);
                       setPlusMenuOpen(false);
                     }}
-                    className="p-1.5 rounded-lg text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4]"
+                    className="p-1.5 rounded-lg text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                     title="Emoji"
                   >
                     <Smile className="w-4 h-4" />
@@ -462,18 +462,18 @@ export default function RoomDetailPage() {
                     value={body}
                     onChange={setBody}
                     placeholder={`Message in #${room.name}...`}
-                    className="w-full rounded-full border border-[#E5E5E1] bg-[#F7F7F4] px-4 py-2 text-sm focus:outline-none focus:border-[#3457D5]"
+                    className="w-full rounded-full border border-[var(--echo-border)] bg-[var(--echo-elevated)] px-4 py-2 text-sm focus:outline-none focus:border-[var(--echo-accent)]"
                   />
                   <button
                     type="submit"
                     disabled={sending || !body.trim()}
-                    className="w-9 h-9 rounded-full bg-[#3457D5] text-white flex items-center justify-center shrink-0 hover:bg-[#2B48B3] disabled:opacity-50 transition-colors"
+                    className="w-9 h-9 rounded-full bg-[var(--echo-accent)] text-white flex items-center justify-center shrink-0 hover:bg-[var(--echo-accent-hover)] disabled:opacity-50 transition-colors"
                   >
                     <Send className="w-4 h-4" />
                   </button>
                 </div>
                 {room.allowAnonymous && (
-                  <label className="inline-flex items-center gap-1.5 text-xs text-[#777A76] cursor-pointer pl-2">
+                  <label className="inline-flex items-center gap-1.5 text-xs text-[var(--echo-muted)] cursor-pointer pl-2">
                     <input
                       type="checkbox"
                       checked={isAnonymous}
@@ -490,93 +490,93 @@ export default function RoomDetailPage() {
 
           {/* Right Room Info Panel */}
           {showInfo && (
-            <aside className="hidden md:flex flex-col w-72 shrink-0 bg-[#FFFFFF] border-l border-[#E5E5E1] p-4 space-y-5 overflow-y-auto">
+            <aside className="hidden md:flex flex-col w-72 shrink-0 bg-[var(--echo-surface)] border-l border-[var(--echo-border)] p-4 space-y-5 overflow-y-auto">
               {room.bannerUrl && (
-                <div className="w-full h-24 rounded-xl overflow-hidden border border-[#E5E5E1]">
+                <div className="w-full h-24 rounded-xl overflow-hidden border border-[var(--echo-border)]">
                   <img src={room.bannerUrl} alt={`${room.name} banner`} className="w-full h-full object-cover" />
                 </div>
               )}
               <div className="text-center space-y-2 pt-2">
-                <div className="w-14 h-14 rounded-2xl bg-[#191A18] text-white flex items-center justify-center mx-auto overflow-hidden">
+                <div className="w-14 h-14 rounded-2xl bg-[var(--echo-text)] text-white flex items-center justify-center mx-auto overflow-hidden">
                   {room.iconUrl ? (
                     <img src={room.iconUrl} alt={room.name} className="w-full h-full object-cover" />
                   ) : (
                     <Hash className="w-7 h-7" />
                   )}
                 </div>
-                <h2 className="text-base font-bold text-[#191A18]">{room.name}</h2>
+                <h2 className="text-base font-bold text-[var(--echo-text)]">{room.name}</h2>
                 <Badge variant="accent">{room.category}</Badge>
-                <p className="text-xs text-[#777A76] leading-relaxed">{room.description}</p>
+                <p className="text-xs text-[var(--echo-muted)] leading-relaxed">{room.description}</p>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#E5E5E1] text-center">
+              <div className="grid grid-cols-3 gap-2 py-3 border-y border-[var(--echo-border)] text-center">
                 <div>
-                  <p className="text-sm font-bold text-[#191A18]">{room.membersCount}</p>
-                  <p className="text-[11px] text-[#777A76]">Members</p>
+                  <p className="text-sm font-bold text-[var(--echo-text)]">{room.membersCount}</p>
+                  <p className="text-[11px] text-[var(--echo-muted)]">Members</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#191A18]">{room.messagesCount}</p>
-                  <p className="text-[11px] text-[#777A76]">Messages</p>
+                  <p className="text-sm font-bold text-[var(--echo-text)]">{room.messagesCount}</p>
+                  <p className="text-[11px] text-[var(--echo-muted)]">Messages</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#191A18] inline-flex items-center justify-center">
+                  <p className="text-sm font-bold text-[var(--echo-text)] inline-flex items-center justify-center">
                     {room.visibility === 'PUBLIC' ? <Globe className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
                   </p>
-                  <p className="text-[11px] text-[#777A76]">{room.visibility}</p>
+                  <p className="text-[11px] text-[var(--echo-muted)]">{room.visibility}</p>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-[#191A18]">Quick Actions</p>
+                <p className="text-xs font-semibold text-[var(--echo-text)]">Quick Actions</p>
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[#E5E5E1] text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4]"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[var(--echo-border)] text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                 >
-                  <UserPlus className="w-3.5 h-3.5 text-[#777A76]" />
+                  <UserPlus className="w-3.5 h-3.5 text-[var(--echo-muted)]" />
                   <span>{copied ? 'Invite Link Copied!' : 'Invite Members'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={toggleFollow}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[#E5E5E1] text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4]"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[var(--echo-border)] text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                 >
-                  <Bell className="w-3.5 h-3.5 text-[#777A76]" />
+                  <Bell className="w-3.5 h-3.5 text-[var(--echo-muted)]" />
                   <span>{room.isFollowing ? 'Unfollow Room' : 'Follow Room'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[#E5E5E1] text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4]"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[var(--echo-border)] text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-[#777A76]" />
+                  <Share2 className="w-3.5 h-3.5 text-[var(--echo-muted)]" />
                   <span>Share Room</span>
                 </button>
                 <Link
                   href={`/rooms/${params.id}/settings`}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[#E5E5E1] text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4]"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[var(--echo-border)] text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                 >
-                  <Settings className="w-3.5 h-3.5 text-[#777A76]" />
+                  <Settings className="w-3.5 h-3.5 text-[var(--echo-muted)]" />
                   <span>Server Settings</span>
                 </Link>
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-[#191A18]">Members ({room.members?.length ?? 0})</p>
+                <p className="text-xs font-semibold text-[var(--echo-text)]">Members ({room.members?.length ?? 0})</p>
                 <div className="space-y-2">
                   {(room.members || []).slice(0, 12).map((m: any) => (
                     <button
                       key={m.username}
                       type="button"
                       onClick={() => setSelectedMember(m)}
-                      className="w-full flex items-center justify-between text-xs hover:bg-[#F7F7F4] p-1.5 rounded-lg text-left"
+                      className="w-full flex items-center justify-between text-xs hover:bg-[var(--echo-elevated)] p-1.5 rounded-lg text-left"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <Avatar src={m.avatarUrl} alt={m.username} fallback={m.username} size="sm" />
-                        <span className="font-medium text-[#191A18] truncate">@{m.username}</span>
+                        <span className="font-medium text-[var(--echo-text)] truncate">@{m.username}</span>
                       </div>
                       {m.role !== 'MEMBER' && (
-                        <span className="text-[10px] font-semibold text-[#3457D5]">{m.role}</span>
+                        <span className="text-[10px] font-semibold text-[var(--echo-accent)]">{m.role}</span>
                       )}
                     </button>
                   ))}
@@ -593,7 +593,7 @@ export default function RoomDetailPage() {
           onClick={() => setSelectedMember(null)}
         >
           <div
-            className="w-full max-w-xs rounded-2xl border border-[#E5E5E1] bg-[#FFFFFF] p-5 space-y-4 shadow-xl"
+            className="w-full max-w-xs rounded-2xl border border-[var(--echo-border)] bg-[var(--echo-surface)] p-5 space-y-4 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
@@ -604,7 +604,7 @@ export default function RoomDetailPage() {
                 size="md"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-[#191A18] truncate">@{selectedMember.username}</p>
+                <p className="text-sm font-bold text-[var(--echo-text)] truncate">@{selectedMember.username}</p>
                 <Badge variant="accent">{selectedMember.role || 'MEMBER'}</Badge>
               </div>
             </div>
@@ -612,7 +612,7 @@ export default function RoomDetailPage() {
             <div className="space-y-2">
               <Link
                 href={`/profile/${selectedMember.username}`}
-                className="w-full flex items-center justify-center h-9 rounded-xl border border-[#E5E5E1] text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4]"
+                className="w-full flex items-center justify-center h-9 rounded-xl border border-[var(--echo-border)] text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
               >
                 View Profile
               </Link>
@@ -624,8 +624,8 @@ export default function RoomDetailPage() {
                 ) &&
                 selectedMember.role !== 'OWNER' &&
                 selectedMember.username !== me.username && (
-                  <div className="pt-2 border-t border-[#E5E5E1] space-y-1.5">
-                    <p className="text-[11px] font-semibold text-[#777A76]">Moderation</p>
+                  <div className="pt-2 border-t border-[var(--echo-border)] space-y-1.5">
+                    <p className="text-[11px] font-semibold text-[var(--echo-muted)]">Moderation</p>
                     <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
@@ -636,7 +636,7 @@ export default function RoomDetailPage() {
                           });
                           setSelectedMember(null);
                         }}
-                        className="h-8 rounded-lg border border-[#E5E5E1] text-xs font-medium text-[#191A18] hover:bg-[#F7F7F4]"
+                        className="h-8 rounded-lg border border-[var(--echo-border)] text-xs font-medium text-[var(--echo-text)] hover:bg-[var(--echo-elevated)]"
                       >
                         Timeout 5m
                       </button>

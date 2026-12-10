@@ -26,14 +26,14 @@ export default function AdminModerationPage() {
         <Card className="p-5 space-y-3">
           <h2 className="text-sm font-semibold">Recent Moderation Actions</h2>
           {actions.length === 0 ? (
-            <p className="text-sm text-[#777A76]">No moderation actions recorded.</p>
+            <p className="text-sm text-[var(--echo-muted)]">No moderation actions recorded.</p>
           ) : (
             actions.map((a) => (
-              <div key={a.id} className="text-xs border-b border-[#E5E5E1] pb-2">
-                <p className="font-medium text-[#191A18]">
+              <div key={a.id} className="text-xs border-b border-[var(--echo-border)] pb-2">
+                <p className="font-medium text-[var(--echo-text)]">
                   {a.actionType} on {a.targetType}
                 </p>
-                <p className="text-[#777A76]">{a.reason}</p>
+                <p className="text-[var(--echo-muted)]">{a.reason}</p>
               </div>
             ))
           )}
@@ -42,12 +42,12 @@ export default function AdminModerationPage() {
         <Card className="p-5 space-y-3">
           <h2 className="text-sm font-semibold">Appeals</h2>
           {appeals.length === 0 ? (
-            <p className="text-sm text-[#777A76]">No appeals submitted.</p>
+            <p className="text-sm text-[var(--echo-muted)]">No appeals submitted.</p>
           ) : (
             appeals.map((ap) => (
-              <div key={ap.id} className="text-xs border-b border-[#E5E5E1] pb-2">
-                <p className="font-medium text-[#191A18]">Status: {ap.status}</p>
-                <p className="text-[#777A76]">{ap.reason}</p>
+              <div key={ap.id} className="text-xs border-b border-[var(--echo-border)] pb-2">
+                <p className="font-medium text-[var(--echo-text)]">Status: {ap.status}</p>
+                <p className="text-[var(--echo-muted)]">{ap.reason}</p>
               </div>
             ))
           )}

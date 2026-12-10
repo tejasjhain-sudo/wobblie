@@ -38,7 +38,7 @@ export default function AdminUsersPage() {
             <Card key={u.id} className="p-4 flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium">@{u.username || 'unassigned'}</p>
-                <p className="text-xs text-[#777A76]">
+                <p className="text-xs text-[var(--echo-muted)]">
                   Role: {u.role} · Status: {u.status}
                 </p>
               </div>

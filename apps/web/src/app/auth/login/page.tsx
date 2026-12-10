@@ -124,7 +124,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-3xl overflow-hidden grid md:grid-cols-2 border-[var(--echo-border)] bg-[var(--echo-surface)]">
         <div
           className="text-white p-8 flex flex-col justify-between min-h-[260px]"
-          style={{ background: 'linear-gradient(145deg, #191A18 0%, #312E81 60%, #4F46E5 100%)' }}
+          style={{ background: 'linear-gradient(145deg, var(--echo-text) 0%, #312E81 60%, #4F46E5 100%)' }}
         >
           <Link href="/" className="text-xl font-bold tracking-tight">
             ECHO

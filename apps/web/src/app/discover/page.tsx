@@ -85,17 +85,17 @@ export default function DiscoverPage() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-[#191A18] flex items-center gap-2">
-              <Compass className="w-5 h-5 text-[#3457D5]" />
+            <h1 className="text-xl font-bold text-[var(--echo-text)] flex items-center gap-2">
+              <Compass className="w-5 h-5 text-[var(--echo-accent)]" />
               Discover
             </h1>
-            <p className="text-sm text-[#777A76] mt-0.5">
+            <p className="text-sm text-[var(--echo-muted)] mt-0.5">
               Find people, discussions, topics, and communities that match your interests.
             </p>
           </div>
           <Link href="/match">
             <Button size="sm" variant="secondary">
-              <Sparkles className="w-3.5 h-3.5 mr-1.5 text-[#3457D5]" />
+              <Sparkles className="w-3.5 h-3.5 mr-1.5 text-[var(--echo-accent)]" />
               Echo Match
             </Button>
           </Link>
@@ -105,13 +105,13 @@ export default function DiscoverPage() {
         <div className="space-y-2">
           <form onSubmit={(e) => handleSearch(e)} className="relative flex gap-2">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#777A76] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[var(--echo-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search people, posts, communities, or topics..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[#E5E5E1] bg-[#FFFFFF] text-sm text-[#191A18] placeholder-[#777A76] focus:outline-none focus:border-[#3457D5]"
+                className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[var(--echo-border)] bg-[var(--echo-surface)] text-sm text-[var(--echo-text)] placeholder-[var(--echo-muted)] focus:outline-none focus:border-[var(--echo-accent)]"
               />
               {query && (
                 <button
@@ -120,7 +120,7 @@ export default function DiscoverPage() {
                     setQuery('');
                     loadDiscover('');
                   }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#777A76] hover:text-[#191A18]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -133,7 +133,7 @@ export default function DiscoverPage() {
 
           {recentSearches.length > 0 && (
             <div className="flex items-center flex-wrap gap-1.5 text-xs">
-              <span className="text-[#777A76]">Recent:</span>
+              <span className="text-[var(--echo-muted)]">Recent:</span>
               {recentSearches.map((term) => (
                 <button
                   key={term}
@@ -141,12 +141,12 @@ export default function DiscoverPage() {
                     setQuery(term);
                     handleSearch(undefined, term);
                   }}
-                  className="px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#E5E5E1] text-[#191A18] hover:border-[#3457D5]"
+                  className="px-2.5 py-1 rounded-full bg-[var(--echo-surface)] border border-[var(--echo-border)] text-[var(--echo-text)] hover:border-[var(--echo-accent)]"
                 >
                   {term}
                 </button>
               ))}
-              <button onClick={clearHistory} className="text-[#777A76] hover:text-[#191A18] ml-1">
+              <button onClick={clearHistory} className="text-[var(--echo-muted)] hover:text-[var(--echo-text)] ml-1">
                 Clear
               </button>
             </div>
@@ -154,15 +154,15 @@ export default function DiscoverPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-1.5 border-b border-[#E5E5E1] pb-3">
+        <div className="flex flex-wrap gap-1.5 border-b border-[var(--echo-border)] pb-3">
           {TABS.map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 activeTab === tab
-                  ? 'bg-[#191A18] text-[#FFFFFF]'
-                  : 'text-[#777A76] hover:text-[#191A18] hover:bg-[#FFFFFF]'
+                  ? 'bg-[var(--echo-text)] text-[var(--echo-surface)]'
+                  : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-surface)]'
               }`}
             >
               {tab}
@@ -173,7 +173,7 @@ export default function DiscoverPage() {
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3].map((i) => (
-              <Card key={i} className="p-5 animate-pulse h-24 bg-[#FFFFFF]" />
+              <Card key={i} className="p-5 animate-pulse h-24 bg-[var(--echo-surface)]" />
             ))}
           </div>
         ) : (
@@ -182,13 +182,13 @@ export default function DiscoverPage() {
             {(activeTab === 'For You' || activeTab === 'People') && (
               <section className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-[#191A18] flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#3457D5]" />
+                  <h2 className="text-sm font-semibold text-[var(--echo-text)] flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-[var(--echo-accent)]" />
                     People You May Connect With
                   </h2>
                 </div>
                 {people.length === 0 ? (
-                  <Card className="p-6 text-center text-sm text-[#777A76]">
+                  <Card className="p-6 text-center text-sm text-[var(--echo-muted)]">
                     No people matched your search.
                   </Card>
                 ) : (
@@ -206,11 +206,11 @@ export default function DiscoverPage() {
                             size="md"
                           />
                           <div className="min-w-0">
-                            <div className="text-sm font-semibold text-[#191A18] truncate">
+                            <div className="text-sm font-semibold text-[var(--echo-text)] truncate">
                               @{person.username}
                             </div>
                             {person.bio && (
-                              <p className="text-xs text-[#777A76] line-clamp-2 mt-0.5">
+                              <p className="text-xs text-[var(--echo-muted)] line-clamp-2 mt-0.5">
                                 {person.bio}
                               </p>
                             )}
@@ -234,26 +234,26 @@ export default function DiscoverPage() {
             {/* Posts Discovery */}
             {(activeTab === 'For You' || activeTab === 'Posts') && (
               <section className="space-y-3">
-                <h2 className="text-sm font-semibold text-[#191A18] flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4 text-[#3457D5]" />
+                <h2 className="text-sm font-semibold text-[var(--echo-text)] flex items-center gap-1.5">
+                  <TrendingUp className="w-4 h-4 text-[var(--echo-accent)]" />
                   Trending Discussions
                 </h2>
                 {posts.length === 0 ? (
-                  <Card className="p-6 text-center text-sm text-[#777A76]">
+                  <Card className="p-6 text-center text-sm text-[var(--echo-muted)]">
                     No discussions found.
                   </Card>
                 ) : (
                   <div className="grid sm:grid-cols-2 gap-3">
                     {posts.map((p: any) => (
                       <Link key={p.id} href={`/posts/${p.id}`} className="block">
-                        <Card className="p-4 h-full flex flex-col justify-between hover:border-[#3457D5]/50 transition-colors space-y-2">
+                        <Card className="p-4 h-full flex flex-col justify-between hover:border-[var(--echo-accent)]/50 transition-colors space-y-2">
                           <div>
-                            <h3 className="text-sm font-semibold text-[#191A18] line-clamp-2">
+                            <h3 className="text-sm font-semibold text-[var(--echo-text)] line-clamp-2">
                               {p.title || p.body?.slice(0, 80) || 'Photo post'}
                             </h3>
-                            <p className="text-xs text-[#777A76] line-clamp-2 mt-1">{p.body}</p>
+                            <p className="text-xs text-[var(--echo-muted)] line-clamp-2 mt-1">{p.body}</p>
                           </div>
-                          <div className="text-[11px] text-[#777A76] flex items-center justify-between pt-2 border-t border-[#E5E5E1]">
+                          <div className="text-[11px] text-[var(--echo-muted)] flex items-center justify-between pt-2 border-t border-[var(--echo-border)]">
                             <span>@{p.author?.username || 'member'}</span>
                             <span>{p._count?.comments ?? 0} replies</span>
                           </div>
@@ -268,25 +268,25 @@ export default function DiscoverPage() {
             {/* Communities Discovery */}
             {(activeTab === 'For You' || activeTab === 'Communities') && (
               <section className="space-y-3">
-                <h2 className="text-sm font-semibold text-[#191A18] flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-[#3457D5]" />
+                <h2 className="text-sm font-semibold text-[var(--echo-text)] flex items-center gap-1.5">
+                  <Users className="w-4 h-4 text-[var(--echo-accent)]" />
                   Communities
                 </h2>
                 {communities.length === 0 ? (
-                  <Card className="p-6 text-center text-sm text-[#777A76]">
+                  <Card className="p-6 text-center text-sm text-[var(--echo-muted)]">
                     No communities found.
                   </Card>
                 ) : (
                   <div className="grid sm:grid-cols-2 gap-3">
                     {communities.map((c: any) => (
                       <Link key={c.id} href={`/communities/${c.slug}`} className="block">
-                        <Card className="p-4 hover:border-[#3457D5]/50 transition-colors space-y-1.5">
+                        <Card className="p-4 hover:border-[var(--echo-accent)]/50 transition-colors space-y-1.5">
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-semibold text-[#191A18]">{c.name}</span>
+                            <span className="text-sm font-semibold text-[var(--echo-text)]">{c.name}</span>
                             <Badge>{c._count?.members ?? 0} members</Badge>
                           </div>
                           {c.description && (
-                            <p className="text-xs text-[#777A76] line-clamp-2">{c.description}</p>
+                            <p className="text-xs text-[var(--echo-muted)] line-clamp-2">{c.description}</p>
                           )}
                         </Card>
                       </Link>
@@ -299,12 +299,12 @@ export default function DiscoverPage() {
             {/* Topics Discovery */}
             {(activeTab === 'For You' || activeTab === 'Topics') && (
               <section className="space-y-3">
-                <h2 className="text-sm font-semibold text-[#191A18] flex items-center gap-1.5">
-                  <Hash className="w-4 h-4 text-[#3457D5]" />
+                <h2 className="text-sm font-semibold text-[var(--echo-text)] flex items-center gap-1.5">
+                  <Hash className="w-4 h-4 text-[var(--echo-accent)]" />
                   Topics Worth Exploring
                 </h2>
                 {topics.length === 0 ? (
-                  <Card className="p-6 text-center text-sm text-[#777A76]">
+                  <Card className="p-6 text-center text-sm text-[var(--echo-muted)]">
                     No topics found.
                   </Card>
                 ) : (
@@ -316,7 +316,7 @@ export default function DiscoverPage() {
                           setQuery(t.name);
                           handleSearch(undefined, t.name);
                         }}
-                        className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E5E5E1] text-xs font-medium text-[#191A18] hover:border-[#3457D5]"
+                        className="px-3.5 py-1.5 rounded-full bg-[var(--echo-surface)] border border-[var(--echo-border)] text-xs font-medium text-[var(--echo-text)] hover:border-[var(--echo-accent)]"
                       >
                         #{t.name}
                       </button>

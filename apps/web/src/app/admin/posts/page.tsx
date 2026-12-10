@@ -22,7 +22,7 @@ export default function AdminPostsPage() {
           {posts.map((p) => (
             <Card key={p.id} className="p-4 space-y-1">
               <p className="text-sm font-medium">{p.title || p.body.slice(0, 80)}</p>
-              <p className="text-xs text-[#777A76]">
+              <p className="text-xs text-[var(--echo-muted)]">
                 Type: {p.type} · Anonymous: {p.isAnonymous ? 'Yes' : 'No'}
               </p>
             </Card>

@@ -12,11 +12,11 @@ export default function CommunityManagePage() {
   return (
     <CommunityShell slug={params.slug}>
       <Card className="p-6 space-y-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#191A18]">
-          <Shield className="w-4 h-4 text-[#3457D5]" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-[var(--echo-text)]">
+          <Shield className="w-4 h-4 text-[var(--echo-accent)]" />
           <span>Club Management</span>
         </div>
-        <p className="text-xs text-[#777A76]">
+        <p className="text-xs text-[var(--echo-muted)]">
           Owners and moderators can manage club roles, channels, and moderation queues here.
         </p>
       </Card>

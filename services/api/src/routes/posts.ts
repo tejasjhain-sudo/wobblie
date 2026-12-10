@@ -101,6 +101,12 @@ postsRouter.get('/', optionalAuth, async (req, res) => {
   const posts = await prisma.post.findMany({
     where: {
       isRemoved: false,
+      ...(process.env.NODE_ENV === 'production'
+        ? {
+            NOT: { title: { startsWith: 'QA E2E', mode: 'insensitive' } },
+            author: { profile: { username: { not: { startsWith: 'qa_' } } } },
+          }
+        : {}),
       ...(excludedAuthors.length > 0 ? { authorId: { notIn: excludedAuthors } } : {}),
       ...(followingIds !== null ? { authorId: { in: followingIds }, isAnonymous: false } : {}),
       ...(communitySlug ? { community: { slug: communitySlug } } : { communityId: null }),

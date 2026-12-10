@@ -157,11 +157,11 @@ export default function AnonymousStoriesPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-[#191A18] flex items-center gap-2">
-              <Feather className="w-5 h-5 text-[#3457D5]" />
+            <h1 className="text-xl font-bold text-[var(--echo-text)] flex items-center gap-2">
+              <Feather className="w-5 h-5 text-[var(--echo-accent)]" />
               Anonymous Stories
             </h1>
-            <p className="text-sm text-[#777A76] mt-0.5">
+            <p className="text-sm text-[var(--echo-muted)] mt-0.5">
               Share honestly without your public identity. Moderated for safety.
             </p>
           </div>
@@ -178,7 +178,7 @@ export default function AnonymousStoriesPage() {
                 <select
                   value={newTopic}
                   onChange={(e) => setNewTopic(e.target.value)}
-                  className="px-3 py-1.5 rounded-lg border border-[#E5E5E1] bg-[#F7F7F4] text-xs font-medium text-[#191A18]"
+                  className="px-3 py-1.5 rounded-lg border border-[var(--echo-border)] bg-[var(--echo-elevated)] text-xs font-medium text-[var(--echo-text)]"
                 >
                   {TOPICS.filter((t) => t !== 'All').map((t) => (
                     <option key={t} value={t}>
@@ -189,7 +189,7 @@ export default function AnonymousStoriesPage() {
                 <button
                   type="button"
                   onClick={() => setPreview((p) => !p)}
-                  className="inline-flex items-center gap-1 text-xs text-[#3457D5] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--echo-accent)] hover:underline"
                 >
                   {preview ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   {preview ? 'Edit' : 'Preview'}
@@ -197,9 +197,9 @@ export default function AnonymousStoriesPage() {
               </div>
 
               {preview ? (
-                <div className="p-4 rounded-xl bg-[#F7F7F4] border border-[#E5E5E1] space-y-2">
-                  <div className="flex items-center justify-between text-xs text-[#777A76]">
-                    <span className="font-semibold text-[#191A18]">Anonymous</span>
+                <div className="p-4 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)] space-y-2">
+                  <div className="flex items-center justify-between text-xs text-[var(--echo-muted)]">
+                    <span className="font-semibold text-[var(--echo-text)]">Anonymous</span>
                     <Badge>{newTopic}</Badge>
                   </div>
                   {contentWarning && (
@@ -207,7 +207,7 @@ export default function AnonymousStoriesPage() {
                       Content warning: {contentWarning}
                     </div>
                   )}
-                  <p className="text-sm text-[#191A18] whitespace-pre-wrap">{body}</p>
+                  <p className="text-sm text-[var(--echo-text)] whitespace-pre-wrap">{body}</p>
                 </div>
               ) : (
                 <>
@@ -217,7 +217,7 @@ export default function AnonymousStoriesPage() {
                     value={body}
                     onChange={(e) => setBody(e.target.value)}
                     placeholder="What's on your mind? Your username and profile will not be shown..."
-                    className="w-full bg-[#F7F7F4] border border-[#E5E5E1] rounded-xl p-3 text-sm text-[#191A18] focus:outline-none focus:border-[#3457D5]"
+                    className="w-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-xl p-3 text-sm text-[var(--echo-text)] focus:outline-none focus:border-[var(--echo-accent)]"
                   />
                   <input
                     type="text"
@@ -225,13 +225,13 @@ export default function AnonymousStoriesPage() {
                     value={contentWarning}
                     onChange={(e) => setContentWarning(e.target.value)}
                     placeholder="Optional content warning (e.g. grief, burnout)..."
-                    className="w-full bg-[#F7F7F4] border border-[#E5E5E1] rounded-lg px-3 py-1.5 text-xs text-[#191A18] focus:outline-none focus:border-[#3457D5]"
+                    className="w-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-lg px-3 py-1.5 text-xs text-[var(--echo-text)] focus:outline-none focus:border-[var(--echo-accent)]"
                   />
                 </>
               )}
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-[11px] text-[#777A76]">
+                <span className="text-[11px] text-[var(--echo-muted)]">
                   {body.length} / 2000 · Anonymous to other users
                 </span>
                 <Button type="submit" size="sm" disabled={!body.trim() || publishing}>
@@ -243,7 +243,7 @@ export default function AnonymousStoriesPage() {
         )}
 
         {/* Feed Tabs */}
-        <div className="flex items-center gap-2 border-b border-[#E5E5E1] pb-2.5">
+        <div className="flex items-center gap-2 border-b border-[var(--echo-border)] pb-2.5">
           {(
             [
               { id: 'for_you', label: 'For You' },
@@ -256,8 +256,8 @@ export default function AnonymousStoriesPage() {
               onClick={() => setTab(t.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
                 tab === t.id
-                  ? 'bg-[#191A18] text-white'
-                  : 'text-[#777A76] hover:text-[#191A18] hover:bg-[#FFFFFF]'
+                  ? 'bg-[var(--echo-text)] text-white'
+                  : 'text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-surface)]'
               }`}
             >
               {t.label}
@@ -273,8 +273,8 @@ export default function AnonymousStoriesPage() {
               onClick={() => setTopic(t)}
               className={`px-3 py-1 rounded-full text-xs whitespace-nowrap border ${
                 topic === t
-                  ? 'bg-[#3457D5] text-white border-[#3457D5]'
-                  : 'bg-[#FFFFFF] text-[#777A76] border-[#E5E5E1] hover:text-[#191A18]'
+                  ? 'bg-[var(--echo-accent)] text-white border-[var(--echo-accent)]'
+                  : 'bg-[var(--echo-surface)] text-[var(--echo-muted)] border-[var(--echo-border)] hover:text-[var(--echo-text)]'
               }`}
             >
               {t}
@@ -284,9 +284,9 @@ export default function AnonymousStoriesPage() {
 
         {/* Stories List */}
         {loading ? (
-          <Card className="p-6 text-sm text-[#777A76]">Loading stories...</Card>
+          <Card className="p-6 text-sm text-[var(--echo-muted)]">Loading stories...</Card>
         ) : stories.length === 0 ? (
-          <Card className="p-8 text-center text-sm text-[#777A76]">
+          <Card className="p-8 text-center text-sm text-[var(--echo-muted)]">
             No anonymous stories in this topic yet. Be the first to share.
           </Card>
         ) : (
@@ -297,12 +297,12 @@ export default function AnonymousStoriesPage() {
                 <Card key={s.id} className="p-5 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#F7F7F4] border border-[#E5E5E1] flex items-center justify-center text-xs font-semibold text-[#777A76]">
+                      <div className="w-8 h-8 rounded-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] flex items-center justify-center text-xs font-semibold text-[var(--echo-muted)]">
                         ?
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-[#191A18]">{s.alias}</div>
-                        <div className="text-[11px] text-[#777A76]">
+                        <div className="text-xs font-semibold text-[var(--echo-text)]">{s.alias}</div>
+                        <div className="text-[11px] text-[var(--echo-muted)]">
                           {new Date(s.createdAt).toLocaleDateString()}
                         </div>
                       </div>
@@ -311,8 +311,8 @@ export default function AnonymousStoriesPage() {
                   </div>
 
                   {cwBlocked ? (
-                    <div className="p-4 rounded-xl bg-[#F7F7F4] border border-[#E5E5E1] flex items-center justify-between gap-3">
-                      <span className="text-xs text-[#777A76]">
+                    <div className="p-4 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)] flex items-center justify-between gap-3">
+                      <span className="text-xs text-[var(--echo-muted)]">
                         Content warning: {s.contentWarning}
                       </span>
                       <Button
@@ -324,12 +324,12 @@ export default function AnonymousStoriesPage() {
                       </Button>
                     </div>
                   ) : (
-                    <p className="text-sm text-[#191A18] leading-relaxed whitespace-pre-wrap">
+                    <p className="text-sm text-[var(--echo-text)] leading-relaxed whitespace-pre-wrap">
                       {s.body}
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5E5E1]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--echo-border)]">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {REACTIONS.map((r) => {
                         const count = s.reactions?.counts?.[r.kind] || 0;
@@ -341,8 +341,8 @@ export default function AnonymousStoriesPage() {
                             onClick={() => handleReact(s.id, r.kind)}
                             className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
                               active
-                                ? 'bg-[#3457D5]/10 border-[#3457D5] text-[#3457D5]'
-                                : 'bg-[#F7F7F4] border-[#E5E5E1] text-[#777A76] hover:text-[#191A18]'
+                                ? 'bg-[var(--echo-accent)]/10 border-[var(--echo-accent)] text-[var(--echo-accent)]'
+                                : 'bg-[var(--echo-elevated)] border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[var(--echo-text)]'
                             }`}
                           >
                             {r.label} {count > 0 ? `· ${count}` : ''}
@@ -351,11 +351,11 @@ export default function AnonymousStoriesPage() {
                       })}
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-[#777A76]">
+                    <div className="flex items-center gap-2 text-xs text-[var(--echo-muted)]">
                       <button
                         type="button"
                         onClick={() => toggleReplies(s.id)}
-                        className="inline-flex items-center gap-1 hover:text-[#191A18]"
+                        className="inline-flex items-center gap-1 hover:text-[var(--echo-text)]"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         <span>{s.repliesCount || 0}</span>
@@ -363,7 +363,7 @@ export default function AnonymousStoriesPage() {
                       <button
                         type="button"
                         onClick={() => navigator.clipboard?.writeText(window.location.href)}
-                        className="p-1 hover:text-[#191A18]"
+                        className="p-1 hover:text-[var(--echo-text)]"
                         title="Share"
                       >
                         <Share2 className="w-3.5 h-3.5" />
@@ -380,11 +380,11 @@ export default function AnonymousStoriesPage() {
                   </div>
 
                   {openReplies[s.id] && (
-                    <div className="pt-3 border-t border-[#E5E5E1] space-y-2.5">
+                    <div className="pt-3 border-t border-[var(--echo-border)] space-y-2.5">
                       {openReplies[s.id].map((rep) => (
-                        <div key={rep.id} className="p-3 rounded-xl bg-[#F7F7F4] text-xs space-y-1">
-                          <div className="font-semibold text-[#191A18]">{rep.alias}</div>
-                          <p className="text-[#191A18] whitespace-pre-wrap">{rep.body}</p>
+                        <div key={rep.id} className="p-3 rounded-xl bg-[var(--echo-elevated)] text-xs space-y-1">
+                          <div className="font-semibold text-[var(--echo-text)]">{rep.alias}</div>
+                          <p className="text-[var(--echo-text)] whitespace-pre-wrap">{rep.body}</p>
                         </div>
                       ))}
                       <div className="flex gap-2">
@@ -395,7 +395,7 @@ export default function AnonymousStoriesPage() {
                             setReplyDrafts((prev) => ({ ...prev, [s.id]: e.target.value }))
                           }
                           placeholder="Reply anonymously..."
-                          className="flex-1 bg-[#F7F7F4] border border-[#E5E5E1] rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[#3457D5]"
+                          className="flex-1 bg-[var(--echo-elevated)] border border-[var(--echo-border)] rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[var(--echo-accent)]"
                         />
                         <Button size="sm" onClick={() => handleReply(s.id)}>
                           <Send className="w-3.5 h-3.5" />
