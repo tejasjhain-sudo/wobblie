@@ -72,11 +72,17 @@ export default function ProfilePage() {
       .then((me) => setCurrentUsername(me.username))
       .catch(() => setCurrentUsername(null));
 
-    apiFetch<{ profile: any }>(`/api/users/${params.username}`)
+    apiFetch<{ profile?: any; redirectToUsername?: string }>(`/api/users/${params.username}`)
       .then((d) => {
-        setProfile(d.profile);
-        setBioDraft(d.profile.bio || '');
-        setAvatarDraft(d.profile.avatarUrl || null);
+        if (d.redirectToUsername) {
+          router.replace(`/profile/${d.redirectToUsername}`);
+          return;
+        }
+        if (d.profile) {
+          setProfile(d.profile);
+          setBioDraft(d.profile.bio || '');
+          setAvatarDraft(d.profile.avatarUrl || null);
+        }
       })
       .catch(() => {});
 

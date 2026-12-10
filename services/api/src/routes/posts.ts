@@ -279,6 +279,7 @@ postsRouter.get('/:id', optionalAuth, async (req, res) => {
     parentId: c.parentId,
     body: c.body,
     isAnonymous: c.isAnonymous,
+    isOwn: Boolean(req.user && c.authorId === req.user.id),
     author: toPublicAuthorDTO({
       isAnonymous: c.isAnonymous,
       anonymousAlias: c.anonymousAlias,
@@ -307,6 +308,26 @@ postsRouter.delete('/:id', requireAuth, async (req, res) => {
     return;
   }
   await prisma.post.delete({ where: { id: postId } });
+  res.json({ ok: true });
+});
+
+postsRouter.delete('/:id/comments/:commentId', requireAuth, async (req, res) => {
+  const postId = String(req.params.id);
+  const commentId = String(req.params.commentId);
+  const comment = await prisma.comment.findUnique({ where: { id: commentId } });
+  if (!comment || comment.postId !== postId || comment.isRemoved) {
+    res.status(404).json({ error: 'Comment not found' });
+    return;
+  }
+  const isStaff = req.user!.role === 'ADMIN' || req.user!.role === 'MODERATOR';
+  if (comment.authorId !== req.user!.id && !isStaff) {
+    res.status(403).json({ error: 'You do not have permission to delete this comment' });
+    return;
+  }
+  await prisma.comment.update({
+    where: { id: commentId },
+    data: { isRemoved: true },
+  });
   res.json({ ok: true });
 });
 

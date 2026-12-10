@@ -4,8 +4,9 @@ import path from 'node:path';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
-import rateLimit from 'express-rate-limit';
+import { globalApiLimiter, authLoginLimiter, authSignupLimiter, authResetLimiter, authOtpLimiter } from './middleware/rateLimit.js';
 import { authRouter } from './routes/auth.js';
+import { accountRouter } from './routes/account.js';
 import { postsRouter } from './routes/posts.js';
 import { communitiesRouter } from './routes/communities.js';
 import { discoverRouter } from './routes/discover.js';
@@ -42,20 +43,21 @@ export function createApp() {
   app.use(cookieParser());
   app.use('/uploads', express.static(path.resolve(process.env.UPLOAD_DIR || './uploads')));
 
-  const apiLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    max: 300,
-    standardHeaders: true,
-    legacyHeaders: false,
-  });
-
-  app.use('/api', apiLimiter);
+  app.use('/api', globalApiLimiter);
+  app.post('/api/auth/login', authLoginLimiter);
+  app.post('/api/auth/signup', authSignupLimiter);
+  app.post('/api/auth/password-reset/request', authResetLimiter);
+  app.post('/api/auth/password-reset/confirm', authResetLimiter);
+  app.post('/api/auth/verify-email', authOtpLimiter);
+  app.post('/api/auth/resend-verification', authOtpLimiter);
+  app.post('/api/account/verification/request', authOtpLimiter);
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok', service: 'echo-api' });
   });
 
   app.use('/api/auth', authRouter);
+  app.use('/api/account', accountRouter);
   app.use('/api/posts', postsRouter);
   app.use('/api/communities', communitiesRouter);
   app.use('/api/discover', discoverRouter);

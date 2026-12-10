@@ -8,7 +8,7 @@ export interface AuthenticatedUser {
   id: string;
   email: string;
   role: 'USER' | 'MODERATOR' | 'ADMIN';
-  status: 'ACTIVE' | 'SUSPENDED' | 'DELETED';
+  status: 'ACTIVE' | 'DEACTIVATED' | 'SUSPENDED' | 'DELETED';
   emailVerified: boolean;
   onboardingCompleted: boolean;
   username: string | null;

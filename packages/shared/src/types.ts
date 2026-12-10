@@ -50,6 +50,7 @@ export interface CommentDTO {
   body: string;
   isAnonymous: boolean;
   author: PostAuthorDTO;
+  isOwn?: boolean;
   createdAt: string;
   replies?: CommentDTO[];
 }

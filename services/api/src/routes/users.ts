@@ -71,7 +71,25 @@ usersRouter.get('/:username', optionalAuth, async (req, res) => {
     },
   });
 
-  if (!profile || profile.user.status === 'DELETED') {
+  if (!profile) {
+    const held = await prisma.usernameHistory.findFirst({
+      where: { oldUsername: username, heldUntil: { gt: new Date() } },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (held) {
+      const currentProfile = await prisma.profile.findUnique({
+        where: { userId: held.userId },
+        select: { username: true },
+      });
+      if (currentProfile && currentProfile.username !== username) {
+        res.status(200).json({ redirectToUsername: currentProfile.username });
+        return;
+      }
+    }
+    res.status(404).json({ error: 'Profile not found' });
+    return;
+  }
+  if (profile.user.status === 'DELETED') {
     res.status(404).json({ error: 'Profile not found' });
     return;
   }

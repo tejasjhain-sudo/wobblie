@@ -1,17 +1,22 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { RefreshCw, Sparkles, X } from 'lucide-react';
+import { RefreshCw, Sparkles, X, Heart, Check, ArrowRight } from 'lucide-react';
 import { Avatar, Badge, Button, Card } from '@echo/ui';
 import { AppShell } from '@/components/AppShell';
+import { } from '@/components/Feedback';
 import { apiFetch } from '@/lib/api';
+import { isAuthError, openAuthModal } from '@/lib/authPrompt';
 
 export default function EchoMatchPage() {
   const [matches, setMatches] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [dismissed, setDismissed] = useState<Record<string, boolean>>({});
   const [sent, setSent] = useState<Record<string, boolean>>({});
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const startXRef = useRef<number | null>(null);
 
   useEffect(() => {
     try {
@@ -43,7 +48,11 @@ export default function EchoMatchPage() {
       await apiFetch(`/api/connections/request/${username}`, { method: 'POST' });
       setSent((prev) => ({ ...prev, [username]: true }));
     } catch (err: any) {
-      alert(err.message || 'Could not send request');
+      if (isAuthError(err)) {
+        openAuthModal({ reason: `Sign in to connect with @${username}.` });
+      } else {
+        alert(err?.message || 'Could not send request');
+      }
     }
   }
 
@@ -57,104 +66,186 @@ export default function EchoMatchPage() {
     }
   }
 
-  const visibleMatches = matches.filter((m) => !dismissed[m.username]);
+  function resetDismissed() {
+    setDismissed({});
+    try {
+      localStorage.removeItem('echo_match_dismissed');
+    } catch {
+      // ignore
+    }
+  }
+
+  const visibleMatches = matches.filter((m) => !dismissed[m.username] && !sent[m.username]);
+  const current = visibleMatches[0];
+  const nextCard = visibleMatches[1];
+
+  function onPointerDown(e: React.PointerEvent) {
+    startXRef.current = e.clientX;
+    setDragging(true);
+  }
+
+  function onPointerMove(e: React.PointerEvent) {
+    if (!dragging || startXRef.current === null) return;
+    setDragX(e.clientX - startXRef.current);
+  }
+
+  function onPointerUp() {
+    if (!dragging || !current) return;
+    if (dragX > 95) {
+      handleConnect(current.username);
+    } else if (dragX < -95) {
+      handleDismiss(current.username);
+    }
+    setDragX(0);
+    setDragging(false);
+    startXRef.current = null;
+  }
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
+      <div className="space-y-5 animate-echo-fade-up">
+        <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-[#191A18] flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#3457D5]" />
-              ECHO Match
+            <h1 className="text-xl font-bold tracking-tight text-[var(--echo-text)] flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg echo-gradient-bg text-white flex items-center justify-center">
+                <Sparkles className="w-4 h-4" />
+              </span>
+              <span>Echo Match</span>
             </h1>
-            <p className="text-sm text-[#777A76] mt-0.5">
-              People recommended based on your shared interests, communities, and public discussions.
+            <p className="text-xs text-[var(--echo-muted)] mt-0.5">
+              Swipe right to connect, left to pass — matched on shared interests.
             </p>
           </div>
-          <Button size="sm" variant="secondary" onClick={loadMatches} disabled={loading}>
-            <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${loading ? 'animate-spin' : ''}`} />
-            Refresh
+          <Button variant="secondary" size="sm" onClick={loadMatches} disabled={loading}>
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Refresh</span>
           </Button>
         </div>
 
         {loading ? (
-          <div className="space-y-3">
-            {[1, 2, 3].map((i) => (
-              <Card key={i} className="p-5 animate-pulse h-28 bg-[#FFFFFF]" />
-            ))}
-          </div>
-        ) : visibleMatches.length === 0 ? (
-          <Card className="p-8 text-center space-y-2">
-            <p className="text-sm font-medium text-[#191A18]">No matches available right now.</p>
-            <p className="text-xs text-[#777A76]">
-              Add more interests in Settings or join communities to improve your recommendations.
-            </p>
+          <div className="h-[420px] rounded-3xl border border-[var(--echo-border)] bg-[var(--echo-surface)] animate-pulse" />
+        ) : !current ? (
+          <Card className="p-10 text-center space-y-4">
+            <div className="w-12 h-12 rounded-2xl echo-gradient-bg text-white flex items-center justify-center mx-auto shadow-md">
+              <Sparkles className="w-6 h-6" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-base font-bold text-[var(--echo-text)]">No more matches right now</p>
+              <p className="text-xs text-[var(--echo-muted)] max-w-xs mx-auto">
+                Add more interests in onboarding or reset passed profiles to discover more people.
+              </p>
+            </div>
+            <div className="flex items-center justify-center gap-2">
+              <Button variant="primary" size="sm" onClick={resetDismissed}>
+                Reset skipped
+              </Button>
+              <Link href="/discover">
+                <Button variant="secondary" size="sm">
+                  Explore Discover <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
+              </Link>
+            </div>
           </Card>
         ) : (
-          <div className="space-y-3">
-            {visibleMatches.map((m) => {
-              const isSent = sent[m.username] || m.connectionStatus === 'PENDING';
-              const isConnected = m.connectionStatus === 'ACCEPTED';
-              return (
-                <Card key={m.username} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <Link href={`/profile/${m.username}`}>
-                      <Avatar src={m.avatarUrl} alt={m.username} fallback={m.username} size="lg" />
-                    </Link>
-                    <div className="min-w-0 space-y-1.5">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <Link
-                          href={`/profile/${m.username}`}
-                          className="text-sm font-semibold text-[#191A18] hover:underline"
-                        >
-                          @{m.username}
-                        </Link>
-                        <Badge>{m.matchPercent}% match</Badge>
-                      </div>
-                      <p className="text-xs text-[#3457D5] font-medium">{m.reason}</p>
-                      {m.bio && <p className="text-xs text-[#777A76] line-clamp-2">{m.bio}</p>}
-                      {m.sharedInterests?.length > 0 && (
-                        <div className="flex flex-wrap gap-1 pt-0.5">
-                          {m.sharedInterests.slice(0, 4).map((int: string) => (
-                            <span
-                              key={int}
-                              className="px-2 py-0.5 rounded-full bg-[#F7F7F4] border border-[#E5E5E1] text-[11px] text-[#191A18]"
-                            >
-                              {int}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+          <div className="relative pt-2 pb-4">
+            {/* Background Next Card Preview */}
+            {nextCard && (
+              <div className="absolute inset-x-4 top-5 bottom-1 rounded-2xl bg-[var(--echo-surface)] border border-[var(--echo-border)] opacity-55 scale-[0.96] pointer-events-none" />
+            )}
+
+            {/* Active Swipeable Card */}
+            <div
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
+              style={{
+                transform: `translateX(${dragX}px) rotate(${dragX * 0.045}deg)`,
+                transition: dragging ? 'none' : 'transform 240ms cubic-bezier(0.16, 1, 0.3, 1)',
+                touchAction: 'pan-y',
+              }}
+              className="relative z-10 cursor-grab active:cursor-grabbing select-none"
+            >
+              <Card className="p-6 sm:p-8 space-y-5 shadow-[var(--echo-shadow-lift)]">
+                {/* Swipe Indicators */}
+                {dragX > 35 && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 text-xs font-bold">
+                    <Check className="w-3.5 h-3.5" /> CONNECT
+                  </div>
+                )}
+                {dragX < -35 && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DC2626]/15 text-[#DC2626] text-xs font-bold">
+                    <X className="w-3.5 h-3.5" /> PASS
+                  </div>
+                )}
+
+                <div className="flex items-center gap-4">
+                  <div className="p-1 rounded-full echo-gradient-bg shrink-0">
+                    <div className="rounded-full ring-2 ring-[var(--echo-surface)]">
+                      <Avatar
+                        src={current.avatarUrl}
+                        alt={current.username}
+                        fallback={current.username}
+                        size="lg"
+                      />
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <Button
-                      size="sm"
-                      variant={isConnected || isSent ? 'secondary' : 'primary'}
-                      disabled={isConnected || isSent}
-                      onClick={() => handleConnect(m.username)}
+                  <div className="min-w-0">
+                    <Link
+                      href={`/profile/${current.username}`}
+                      className="text-lg font-bold text-[var(--echo-text)] hover:text-[var(--echo-accent)] transition-colors"
                     >
-                      {isConnected ? 'Connected' : isSent ? 'Request Sent' : 'Connect'}
-                    </Button>
-                    <Link href={`/profile/${m.username}`}>
-                      <Button size="sm" variant="secondary">
-                        View Profile
-                      </Button>
+                      @{current.username}
                     </Link>
-                    <button
-                      type="button"
-                      onClick={() => handleDismiss(m.username)}
-                      className="p-2 text-[#777A76] hover:text-[#191A18] rounded-lg hover:bg-[#F7F7F4]"
-                      title="Not interested"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
+                    {current.matchScore !== undefined && (
+                      <p className="text-xs font-semibold echo-gradient-text">
+                        {Math.min(99, Math.max(55, Math.round(current.matchScore * 10 || 85)))}% Resonance Match
+                      </p>
+                    )}
                   </div>
-                </Card>
-              );
-            })}
+                </div>
+
+                {current.bio && (
+                  <p className="text-sm text-[var(--echo-text)]/90 leading-relaxed">{current.bio}</p>
+                )}
+
+                {/* Why you matched */}
+                <div className="space-y-2 p-3.5 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--echo-muted)]">
+                    Why you matched
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(current.sharedInterests || current.interests || ['Thoughtful discussions']).map(
+                      (tag: any, i: number) => (
+                        <Badge key={i} variant="accent">
+                          #{typeof tag === 'string' ? tag : tag.name || tag.slug}
+                        </Badge>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex items-center justify-center gap-4 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => handleDismiss(current.username)}
+                    aria-label="Pass"
+                    className="w-14 h-14 rounded-full bg-[var(--echo-elevated)] border border-[var(--echo-border)] text-[var(--echo-muted)] hover:text-[#DC2626] hover:border-[#DC2626]/40 flex items-center justify-center transition-all active:scale-90"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleConnect(current.username)}
+                    aria-label="Connect"
+                    className="w-16 h-16 rounded-full echo-gradient-bg text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-90 transition-all"
+                  >
+                    <Heart className="w-7 h-7 fill-current" />
+                  </button>
+                </div>
+              </Card>
+            </div>
           </div>
         )}
       </div>

@@ -3,10 +3,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { EyeOff, Flag, MessageCircle, Reply, X } from 'lucide-react';
+import { EyeOff, Flag, MessageCircle, Reply, Trash2, X } from 'lucide-react';
 import type { CommentDTO, PostDTO } from '@echo/shared';
 import { Avatar, Button, Card } from '@echo/ui';
 import { AppShell } from '@/components/AppShell';
+import { ConfirmModal } from '@/components/studio/StudioControls';
 import { PostCard } from '@/components/PostCard';
 import { MentionInput } from '@/components/MentionInput';
 import { renderTextWithMentions } from '@/lib/mentions';
@@ -33,6 +34,8 @@ export default function PostDetailPage() {
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [collapsedThreads, setCollapsedThreads] = useState<Record<string, boolean>>({});
+  const [deleteCommentTarget, setDeleteCommentId] = useState<string | null>(null);
+  const [deletingComment, setDeletingComment] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   const loadPost = useCallback(async () => {
@@ -80,13 +83,31 @@ export default function PostDetailPage() {
 
   async function handleReportComment(commentId: string) {
     try {
-      await apiFetch('/api/safety/report', {
+      await apiFetch('/api/safety/reports', {
         method: 'POST',
         body: JSON.stringify({ targetType: 'COMMENT', targetId: commentId, reason: 'HARASSMENT' }),
       });
       alert('Comment reported.');
     } catch {
       // ignore
+    }
+  }
+
+  async function confirmDeleteComment() {
+    if (!deleteCommentTarget) return;
+    setDeletingComment(true);
+    try {
+      await apiFetch(`/api/posts/${params.id}/comments/${deleteCommentTarget}`, {
+        method: 'DELETE',
+      });
+      setComments((prev) =>
+        prev.filter((item) => item.id !== deleteCommentTarget && item.parentId !== deleteCommentTarget)
+      );
+      setDeleteCommentId(null);
+    } catch {
+      // ignore
+    } finally {
+      setDeletingComment(false);
     }
   }
 
@@ -141,14 +162,28 @@ export default function PostDetailPage() {
                 )}
                 <span className="text-[#777A76]">{formatRelativeTime(c.createdAt)}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => handleReportComment(c.id)}
-                className="p-1 text-[#777A76] hover:text-red-600"
-                title="Report comment"
-              >
-                <Flag className="w-3 h-3" />
-              </button>
+              <div className="flex items-center gap-1">
+                {c.isOwn && (
+                  <button
+                    type="button"
+                    onClick={() => setDeleteCommentId(c.id)}
+                    className="p-1 text-[#777A76] hover:text-red-600 transition-colors"
+                    title="Delete comment"
+                    aria-label="Delete comment"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleReportComment(c.id)}
+                  className="p-1 text-[#777A76] hover:text-red-600 transition-colors"
+                  title="Report comment"
+                  aria-label="Report comment"
+                >
+                  <Flag className="w-3 h-3" />
+                </button>
+              </div>
             </div>
 
             <p className="text-sm text-[#191A18] mt-1 leading-relaxed whitespace-pre-wrap break-words">
@@ -265,6 +300,14 @@ export default function PostDetailPage() {
           </Card>
         </div>
       )}
+      <ConfirmModal
+        open={Boolean(deleteCommentTarget)}
+        title="Delete comment?"
+        message="This will remove your comment from the discussion thread."
+        confirmLabel={deletingComment ? 'Deleting...' : 'Delete comment'}
+        onCancel={() => setDeleteCommentId(null)}
+        onConfirm={confirmDeleteComment}
+      />
     </AppShell>
   );
 }

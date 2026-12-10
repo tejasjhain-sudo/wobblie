@@ -2,6 +2,16 @@
 @source "../../../../packages/ui/src";
 
 :root {
+  --echo-bg: #F7F7F4;
+  --echo-surface: #FFFFFF;
+  --echo-surface-elevated: #FAFAF8;
+  --echo-text: #191A18;
+  --echo-text-muted: #777A76;
+  --echo-border: #E5E5E1;
+  --echo-primary: #4F46E5;
+  --echo-accent-coral: #F97316;
+  --echo-gradient: linear-gradient(135deg, #6D28D9 0%, #4F46E5 52%, #F97316 100%);
+  --echo-glow: 0 10px 30px -10px rgba(79, 70, 229, 0.35);
   --bg: #F7F7F4;
   --surface: #FFFFFF;
   --text-primary: #191A18;
@@ -23,5 +33,43 @@ body {
 @layer utilities {
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+[data-theme='dark'] {
+  --bg: #0D0E12;
+  --surface: #15171E;
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --accent: #818CF8;
+  --border: #262936;
+  --echo-bg: #0D0E12;
+  --echo-surface: #15171E;
+  --echo-surface-elevated: #1B1E28;
+  --echo-text: #F3F4F6;
+  --echo-text-muted: #9CA3AF;
+  --echo-border: #262936;
+  --echo-primary: #818CF8;
+  --echo-accent-coral: #FB923C;
+  --echo-gradient: linear-gradient(135deg, #7C3AED 0%, #6366F1 52%, #FB923C 100%);
+  --echo-glow: 0 12px 32px -10px rgba(99, 102, 241, 0.45);
+}
+
+@keyframes echo-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: echo-shake 0.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

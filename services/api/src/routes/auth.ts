@@ -4,7 +4,20 @@ import { prisma } from '@echo/database';
 import { signupSchema, loginSchema, onboardingSchema, USERNAME_REGEX } from '@echo/shared';
 import { hashPassword, verifyPassword, generateSessionToken, hashSessionToken } from '../lib/crypto.js';
 import { resolveMediaUrl } from '../lib/s3.js';
-import { sendVerificationOtpEmail } from '../lib/email.js';
+import {
+  sendVerificationOtpEmail,
+  sendAccountRecoveryEmail,
+  sendNewLoginAlertEmail,
+  sendPasswordChangedEmail,
+} from '../lib/email.js';
+import {
+  createLockAccountToken,
+  issueVerificationCode,
+  parseDeviceLabel,
+  validateNewPassword,
+  verifyAndConsumeCode,
+  verifyLockAccountToken,
+} from '../lib/accountSecurity.js';
 import { requireAuth, requireSession, SESSION_COOKIE_NAME } from '../middleware/auth.js';
 
 export const authRouter = Router();
@@ -159,14 +172,50 @@ authRouter.post('/login', async (req, res) => {
     return;
   }
 
+  if (user.status === 'DEACTIVATED') {
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { status: 'ACTIVE', deactivatedAt: null, deletionScheduledFor: null },
+    });
+  }
+
+  const fwd = req.headers['x-forwarded-for'];
+  const clientIp = typeof fwd === 'string' && fwd.length > 0 ? fwd.split(',')[0].trim() : req.ip || 'unknown';
+  const userAgent = String(req.headers['user-agent'] || '').slice(0, 300);
+  const deviceLabel = parseDeviceLabel(userAgent);
+
+  const priorSessionFromDevice = await prisma.session.findFirst({
+    where: { userId: user.id, ipAddress: clientIp, deviceLabel },
+    select: { id: true },
+  });
+
   const token = generateSessionToken();
   await prisma.session.create({
     data: {
       userId: user.id,
       tokenHash: hashSessionToken(token),
+      userAgent: userAgent || null,
+      ipAddress: clientIp,
+      deviceLabel,
+      lastActiveAt: new Date(),
       expiresAt: new Date(Date.now() + SESSION_TTL_MS),
     },
   });
+
+  if (!priorSessionFromDevice) {
+    const settings = await prisma.userSettings.findUnique({
+      where: { userId: user.id },
+      select: { loginAlertsEnabled: true },
+    });
+    if (settings?.loginAlertsEnabled !== false) {
+      void sendNewLoginAlertEmail({
+        toEmail: user.email,
+        username: user.profile?.username,
+        ipAddress: clientIp,
+        deviceLabel,
+      });
+    }
+  }
 
   setSessionCookie(req, res, token);
   res.json({
@@ -453,10 +502,163 @@ authRouter.post('/change-pending-email', async (req, res) => {
 });
 
 authRouter.post('/password-reset/request', async (req, res) => {
-  // Always return 200 to prevent email enumeration
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const genericResponse = {
+    ok: true,
+    message: 'If an account exists for that email, a 6-digit recovery code has been sent.',
+  };
+
+  if (!email) {
+    res.json(genericResponse);
+    return;
+  }
+
+  const user = await prisma.user.findUnique({ where: { email } });
+  if (!user || user.status === 'DELETED' || user.status === 'SUSPENDED') {
+    res.json(genericResponse);
+    return;
+  }
+
+  const fwd = req.headers['x-forwarded-for'];
+  const clientIp = typeof fwd === 'string' && fwd.length > 0 ? fwd.split(',')[0].trim() : req.ip || 'unknown';
+  const deviceLabel = parseDeviceLabel(req.headers['user-agent']);
+
+  const issued = await issueVerificationCode({
+    prisma,
+    userId: user.id,
+    action: 'PASSWORD_RESET',
+    ipAddress: clientIp,
+  });
+
+  if (issued.ok) {
+    try {
+      await sendAccountRecoveryEmail({
+        toEmail: user.email,
+        otp: issued.otp,
+        ipAddress: clientIp,
+        deviceLabel,
+      });
+    } catch (err) {
+      console.error('[auth] password reset email failed:', (err as Error).message);
+    }
+  }
+
+  res.json(genericResponse);
+});
+
+authRouter.post('/password-reset/confirm', async (req, res) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const code = String(req.body?.code || '');
+  const newPassword = String(req.body?.newPassword || '');
+
+  const strength = validateNewPassword(newPassword);
+  if (!strength.valid) {
+    res.status(400).json({ error: strength.errors[0] || 'Password does not meet requirements' });
+    return;
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email },
+    include: { profile: { select: { username: true } } },
+  });
+  if (!user || user.status === 'DELETED') {
+    res.status(400).json({ error: 'Invalid email or verification code.' });
+    return;
+  }
+
+  if (verifyPassword(newPassword, user.passwordHash)) {
+    res.status(400).json({ error: 'Choose a password you have not used recently.' });
+    return;
+  }
+  const prev = await prisma.passwordHistory.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: 'desc' },
+    take: 3,
+  });
+  if (prev.some((item) => verifyPassword(newPassword, item.passwordHash))) {
+    res.status(400).json({ error: 'Choose a password you have not used recently.' });
+    return;
+  }
+
+  const verified = await verifyAndConsumeCode({
+    prisma,
+    userId: user.id,
+    action: 'PASSWORD_RESET',
+    code,
+  });
+  if (!verified.ok) {
+    res.status(verified.status).json({ error: verified.error, attemptsRemaining: verified.attemptsRemaining });
+    return;
+  }
+
+  const nextHash = hashPassword(newPassword);
+  await prisma.$transaction(async (tx) => {
+    await tx.passwordHistory.create({
+      data: { userId: user.id, passwordHash: user.passwordHash },
+    });
+    await tx.user.update({
+      where: { id: user.id },
+      data: { passwordHash: nextHash, status: 'ACTIVE', deactivatedAt: null },
+    });
+    await tx.session.deleteMany({ where: { userId: user.id } });
+  });
+
+  const fwd = req.headers['x-forwarded-for'];
+  const clientIp = typeof fwd === 'string' && fwd.length > 0 ? fwd.split(',')[0].trim() : req.ip || 'unknown';
+  const deviceLabel = parseDeviceLabel(req.headers['user-agent']);
+
+  await prisma.accountAuditLog.create({
+    data: {
+      userId: user.id,
+      action: 'PASSWORD_RESET_COMPLETED',
+      summary: 'Password reset via email verification code',
+      ipAddress: clientIp,
+      userAgent: String(req.headers['user-agent'] || '').slice(0, 300) || null,
+    },
+  });
+
+  const origin =
+    typeof req.headers.origin === 'string' && req.headers.origin.startsWith('http')
+      ? req.headers.origin
+      : process.env.CORS_ORIGIN?.split(',')[0]?.trim() || 'https://echo.flixstudios.in';
+  await sendPasswordChangedEmail({
+    toEmail: user.email,
+    username: user.profile?.username,
+    ipAddress: clientIp,
+    deviceLabel,
+    lockUrl: `${origin}/auth/login?lockToken=${encodeURIComponent(createLockAccountToken(user.id))}`,
+  });
+
+  res.json({ ok: true });
+});
+
+authRouter.post('/account-lock', async (req, res) => {
+  const lockToken = String(req.body?.lockToken || '');
+  const verified = verifyLockAccountToken(lockToken);
+  if (!verified.valid || !verified.userId) {
+    res.status(400).json({ error: 'This security lock link is invalid or has expired.' });
+    return;
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.user.update({
+      where: { id: verified.userId },
+      data: { status: 'DEACTIVATED', deactivatedAt: new Date() },
+    });
+    await tx.session.deleteMany({ where: { userId: verified.userId } });
+    await tx.accountAuditLog.create({
+      data: {
+        userId: verified.userId!,
+        action: 'ACCOUNT_LOCKED_BY_LINK',
+        summary: 'Account locked via "This wasn\'t me" security email link',
+      },
+    });
+  });
+
+  res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
   res.json({
     ok: true,
-    message: 'If an account exists for that email, a password reset link has been sent.',
+    message: 'Your account has been locked and all sessions signed out. Use Forgot Password to regain access.',
   });
 });
 

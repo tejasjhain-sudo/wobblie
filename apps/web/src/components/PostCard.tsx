@@ -2,14 +2,35 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Heart, MessageCircle, Bookmark, Share2, Flag, EyeOff, MoreHorizontal, BadgeCheck } from 'lucide-react';
+import {
+  Heart,
+  MessageCircle,
+  Bookmark,
+  Share2,
+  MoreHorizontal,
+  Flag,
+  EyeOff,
+  BadgeCheck,
+  Radio,
+  Copy,
+  Check,
+  X,
+} from 'lucide-react';
 import type { PostDTO } from '@echo/shared';
 import { Avatar, Badge, Card } from '@echo/ui';
-import { PostImageCarousel } from './PostImageCarousel';
 import { apiFetch } from '@/lib/api';
-import { renderTextWithMentions } from '@/lib/mentions';
+import { isAuthError, openAuthModal } from '@/lib/authPrompt';
+import { PostImageCarousel } from './PostImageCarousel';
 
-export function PostCard({
+const REACTION_CHOICES = [
+  { emoji: '❤️', label: 'Echo' },
+  { emoji: '🔥', label: 'Fire' },
+  { emoji: '💡', label: 'Insight' },
+  { emoji: '👏', label: 'Clap' },
+  { emoji: '😮', label: 'Wow' },
+];
+
+function PostCardInner({
   post,
   onUpdated,
   onToast,
@@ -19,44 +40,90 @@ export function PostCard({
   onToast?: (msg: string) => void;
 }) {
   const [reacted, setReacted] = useState(post.hasReacted);
+  const [selectedEmoji, setSelectedEmoji] = useState<string>('❤️');
   const [reactionsCount, setReactionsCount] = useState(post.reactionsCount);
   const [saved, setSaved] = useState(post.hasSaved);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [rippleKey, setRippleKey] = useState(0);
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
+  const [showDoubleTapHeart, setShowDoubleTapHeart] = useState(false);
+  const [reacting, setReacting] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [voting, setVoting] = useState(false);
 
-  async function handleReact() {
+  async function handleReact(emoji = '❤️') {
+    if (reacting) return;
+    setReacting(true);
+    const prevReacted = reacted;
+    const prevCount = reactionsCount;
+    setSelectedEmoji(emoji);
+    setReacted(!prevReacted);
+    setReactionsCount(!prevReacted ? prevCount + 1 : Math.max(0, prevCount - 1));
+    if (!prevReacted) setRippleKey((k) => k + 1);
+    setPickerOpen(false);
+
     try {
       const res = await apiFetch<{ reacted: boolean }>(`/api/posts/${post.id}/react`, {
         method: 'POST',
       });
       setReacted(res.reacted);
-      setReactionsCount((c) => (res.reacted ? c + 1 : Math.max(0, c - 1)));
-    } catch {
-      onToast?.('Sign in to react to posts');
+      setReactionsCount(res.reacted ? prevCount + 1 : Math.max(0, prevCount - (prevReacted ? 1 : 0)));
+    } catch (err: any) {
+      setReacted(prevReacted);
+      setReactionsCount(prevCount);
+      if (isAuthError(err)) {
+        openAuthModal({ reason: 'Sign in or create an account to react to posts.' });
+      } else {
+        onToast?.(err?.message || 'Could not update reaction');
+      }
+    } finally {
+      setReacting(false);
     }
   }
 
   async function handleSave() {
+    if (saving) return;
+    setSaving(true);
+    const prev = saved;
+    setSaved(!prev);
     try {
       const res = await apiFetch<{ saved: boolean }>(`/api/posts/${post.id}/save`, {
         method: 'POST',
       });
       setSaved(res.saved);
       onToast?.(res.saved ? 'Saved to your bookmarks' : 'Removed from bookmarks');
-    } catch {
-      onToast?.('Sign in to save posts');
+    } catch (err: any) {
+      setSaved(prev);
+      if (isAuthError(err)) {
+        openAuthModal({ reason: 'Sign in or create an account to save posts.' });
+      } else {
+        onToast?.(err?.message || 'Could not save post');
+      }
+    } finally {
+      setSaving(false);
     }
   }
 
   async function handleVote(optionId: string) {
+    if (voting) return;
+    setVoting(true);
     try {
       await apiFetch(`/api/posts/${post.id}/poll/vote`, {
         method: 'POST',
         body: JSON.stringify({ optionId }),
       });
       onUpdated?.();
-    } catch {
-      onToast?.('Sign in to vote in polls');
+    } catch (err: any) {
+      if (isAuthError(err)) {
+        openAuthModal({ reason: 'Sign in or create an account to vote in polls.' });
+      } else {
+        onToast?.(err?.message || 'Could not submit vote');
+      }
+    } finally {
+      setVoting(false);
     }
   }
 
@@ -78,25 +145,29 @@ export function PostCard({
       });
       onToast?.('Report submitted for moderation review');
     } catch (err: any) {
-      onToast?.(err.message || 'Could not submit report');
+      if (isAuthError(err)) {
+        openAuthModal({ reason: 'Sign in to report posts.' });
+      } else {
+        onToast?.(err?.message || 'Could not submit report');
+      }
     }
   }
 
-  function handleShare() {
-    setMenuOpen(false);
-    const url = `${window.location.origin}/posts/${post.id}`;
-    navigator.clipboard?.writeText(url);
+  function copyShareLink() {
+    setCopied(true);
+    navigator.clipboard?.writeText(`${window.location.origin}/posts/${post.id}`);
     onToast?.('Link copied to clipboard');
+    setTimeout(() => {
+      setCopied(false);
+      setShareOpen(false);
+    }, 900);
   }
 
   const isQuestion = post.type === 'QUESTION';
+  const echoReach = Math.max(1, reactionsCount * 3 + (post.commentsCount || 0) * 5);
 
   return (
-    <Card
-      className={`p-5 sm:p-6 space-y-3.5 transition-colors ${
-        post.isAnonymous ? 'bg-[#FFFFFF] border-[#E5E5E1]' : 'bg-[#FFFFFF] border-[#E5E5E1]'
-      }`}
-    >
+    <Card className="p-5 sm:p-6 space-y-3.5 animate-echo-fade-up hover:shadow-[var(--echo-shadow-lift)] hover:-translate-y-[1px]">
       {/* Author & Meta */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -109,30 +180,30 @@ export function PostCard({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               {post.isAnonymous ? (
-                <span className="text-sm font-semibold text-[#191A18] inline-flex items-center gap-1.5">
-                  <EyeOff className="w-3.5 h-3.5 text-[#777A76]" />
+                <span className="text-sm font-bold text-[var(--echo-text)] inline-flex items-center gap-1.5">
+                  <EyeOff className="w-3.5 h-3.5 text-[var(--echo-muted)]" />
                   <span>{post.author.username}</span>
                 </span>
               ) : (
                 <Link
                   href={`/profile/${post.author.username}`}
-                  className="text-sm font-semibold text-[#191A18] hover:text-[#3457D5] transition-colors inline-flex items-center gap-1"
+                  className="text-sm font-bold text-[var(--echo-text)] hover:text-[var(--echo-accent)] transition-colors inline-flex items-center gap-1"
                 >
                   <span>@{post.author.username}</span>
-                  <BadgeCheck className="w-3.5 h-3.5 text-[#3457D5]" aria-label="Verified" />
+                  <BadgeCheck className="w-3.5 h-3.5 text-[var(--echo-accent)]" aria-label="Verified" />
                 </Link>
               )}
 
               {post.community && (
                 <Link
                   href={`/communities/${post.community.slug}`}
-                  className="text-xs font-medium text-[#3457D5] hover:underline"
+                  className="text-xs font-semibold text-[var(--echo-accent)] hover:underline"
                 >
                   in {post.community.name}
                 </Link>
               )}
             </div>
-            <p className="text-xs text-[#777A76]">
+            <p className="text-xs text-[var(--echo-muted)]">
               {new Date(post.createdAt).toLocaleDateString(undefined, {
                 month: 'short',
                 day: 'numeric',
@@ -148,24 +219,29 @@ export function PostCard({
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="p-1.5 rounded-[8px] text-[#777A76] hover:text-[#191A18] hover:bg-[#F7F7F4] transition-colors"
+            className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[var(--echo-muted)] hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] transition-colors"
             aria-label="More options"
           >
             <MoreHorizontal className="w-4 h-4" />
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 top-8 w-40 bg-[#FFFFFF] border border-[#E5E5E1] rounded-[10px] py-1 z-20">
+            <div className="absolute right-0 top-9 w-44 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-xl py-1.5 z-20 shadow-xl animate-echo-scale-in">
               <button
-                onClick={handleShare}
-                className="w-full text-left px-3 py-1.5 text-xs text-[#191A18] hover:bg-[#F7F7F4] flex items-center gap-2"
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setShareOpen(true);
+                }}
+                className="w-full text-left px-3.5 py-2 text-xs text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] flex items-center gap-2"
               >
                 <Share2 className="w-3.5 h-3.5" />
-                <span>Copy link</span>
+                <span>Share post</span>
               </button>
               <button
+                type="button"
                 onClick={handleReport}
-                className="w-full text-left px-3 py-1.5 text-xs text-[#DC2626] hover:bg-[#F7F7F4] flex items-center gap-2"
+                className="w-full text-left px-3.5 py-2 text-xs text-[#DC2626] hover:bg-[var(--echo-elevated)] flex items-center gap-2"
               >
                 <Flag className="w-3.5 h-3.5" />
                 <span>Report post</span>
@@ -176,10 +252,10 @@ export function PostCard({
       </div>
 
       {/* Content */}
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         {post.title && (
           <Link href={`/posts/${post.id}`} className="block group">
-            <h2 className="text-[17px] font-semibold text-[#191A18] leading-snug group-hover:text-[#3457D5] transition-colors">
+            <h2 className="text-[18px] font-bold text-[var(--echo-text)] leading-snug group-hover:text-[var(--echo-accent)] transition-colors">
               {post.title}
             </h2>
           </Link>
@@ -187,53 +263,86 @@ export function PostCard({
 
         {post.body && post.body.trim() !== '' && (
           <Link href={`/posts/${post.id}`} className="block">
-            <p className="text-[15px] text-[#191A18]/90 leading-[1.6] whitespace-pre-wrap">
-              {renderTextWithMentions(post.body)}
+            <p className="text-[15px] text-[var(--echo-text)]/90 leading-[1.65] whitespace-pre-wrap">
+              {post.body}
             </p>
           </Link>
         )}
 
         {post.mediaUrls && post.mediaUrls.length > 0 && (
-          <PostImageCarousel
-            urls={post.mediaUrls}
-            postId={post.id}
-            onImageClick={(url) => setLightboxUrl(url)}
-          />
+          <div
+            className="relative select-none rounded-2xl overflow-hidden"
+            onDoubleClick={() => {
+              if (!reacted) handleReact('❤️');
+              setShowDoubleTapHeart(true);
+              setTimeout(() => setShowDoubleTapHeart(false), 750);
+            }}
+          >
+            <PostImageCarousel
+              urls={post.mediaUrls}
+              postId={post.id}
+              onImageClick={(url) => setLightboxUrl(url)}
+            />
+            {showDoubleTapHeart && (
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-20">
+                <Heart className="w-20 h-20 text-white fill-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] animate-echo-heart-pop" />
+              </div>
+            )}
+          </div>
         )}
       </div>
 
       {lightboxUrl && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[110] bg-black/90 flex items-center justify-center p-4"
           onClick={() => setLightboxUrl(null)}
         >
           <img
             src={lightboxUrl}
             alt="Full screen"
-            className="max-w-full max-h-[90vh] object-contain rounded-lg"
+            className="max-w-full max-h-[90vh] object-contain rounded-xl animate-echo-scale-in"
           />
         </div>
       )}
 
       {/* Poll Options */}
-      {post.pollOptions && post.pollOptions.length > 0 && (
-        <div className="space-y-2 pt-1">
-          {post.pollOptions.map((opt) => (
-            <button
-              key={opt.id}
-              onClick={() => handleVote(opt.id)}
-              className={`w-full text-left px-3.5 py-2.5 rounded-[10px] border text-sm flex items-center justify-between transition-colors ${
-                opt.hasVoted
-                  ? 'border-[#3457D5] bg-[#3457D5]/5 text-[#3457D5] font-medium'
-                  : 'border-[#E5E5E1] hover:bg-[#F7F7F4]'
-              }`}
-            >
-              <span>{opt.text}</span>
-              <span className="text-xs text-[#777A76] tabular-nums">{opt.votesCount} votes</span>
-            </button>
-          ))}
-        </div>
-      )}
+      {post.pollOptions && post.pollOptions.length > 0 && (() => {
+        const totalVotes = post.pollOptions.reduce((sum, o) => sum + (o.votesCount || 0), 0);
+        return (
+          <div className="space-y-2 pt-1">
+            {post.pollOptions.map((opt) => {
+              const pct = totalVotes > 0 ? Math.round(((opt.votesCount || 0) / totalVotes) * 100) : 0;
+              const votes = opt.votesCount || 0;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  disabled={voting}
+                  onClick={() => handleVote(opt.id)}
+                  className={`relative overflow-hidden w-full text-left px-3.5 py-2.5 rounded-xl border text-sm flex items-center justify-between transition-all duration-150 active:scale-[0.99] disabled:opacity-70 ${
+                    opt.hasVoted
+                      ? 'border-[var(--echo-accent)] text-[var(--echo-accent)] font-semibold'
+                      : 'border-[var(--echo-border)] hover:border-[var(--echo-accent)]/50'
+                  }`}
+                >
+                  <span
+                    className={`absolute inset-y-0 left-0 transition-all duration-500 ease-out ${
+                      opt.hasVoted ? 'bg-[#7C3AED]/15' : 'bg-[var(--echo-text)]/[0.04]'
+                    }`}
+                    style={{ width: `${pct}%` }}
+                    aria-hidden="true"
+                  />
+                  <span className="relative z-10">{opt.text}</span>
+                  <span className="relative z-10 text-xs text-[var(--echo-muted)] tabular-nums">
+                    {votes} {votes === 1 ? 'vote' : 'votes'}
+                    {totalVotes > 0 ? ` · ${pct}%` : ''}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        );
+      })()}
 
       {/* Tags */}
       {post.topicTags.length > 0 && (
@@ -246,47 +355,158 @@ export function PostCard({
         </div>
       )}
 
-      {/* Actions */}
-      <div className="flex items-center justify-between pt-3 border-t border-[#E5E5E1]/70 text-xs text-[#777A76]">
-        <div className="flex items-center gap-5">
-          <button
-            onClick={handleReact}
-            className={`flex items-center gap-1.5 hover:text-[#191A18] transition-colors ${
-              reacted ? 'text-[#3457D5] font-semibold' : ''
-            }`}
+      {/* Actions + Echo Reach */}
+      <div className="flex items-center justify-between pt-3 border-t border-[var(--echo-border)]/70 text-xs text-[var(--echo-muted)]">
+        <div className="flex items-center gap-3 sm:gap-4 relative">
+          {/* Expressive Reaction Picker on Hover / Focus */}
+          <div
+            className="relative"
+            onMouseEnter={() => setPickerOpen(true)}
+            onMouseLeave={() => setPickerOpen(false)}
           >
-            <Heart className={`w-4 h-4 ${reacted ? 'fill-current' : ''}`} />
-            <span className="tabular-nums">{reactionsCount}</span>
-          </button>
+            {pickerOpen && (
+              <div className="absolute bottom-9 left-0 bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-full px-2 py-1 shadow-xl flex items-center gap-1 z-30 animate-echo-scale-in">
+                {REACTION_CHOICES.map((r) => (
+                  <button
+                    key={r.emoji}
+                    type="button"
+                    onClick={() => handleReact(r.emoji)}
+                    title={r.label}
+                    className="w-8 h-8 rounded-full hover:bg-[var(--echo-elevated)] hover:scale-125 transition-transform flex items-center justify-center text-base"
+                  >
+                    {r.emoji}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={reacting}
+              onClick={() => handleReact(selectedEmoji)}
+              className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-full transition-all duration-150 active:scale-90 ${
+                reacted
+                  ? 'text-[#EC4899] bg-[#EC4899]/10 font-semibold'
+                  : 'hover:text-[#EC4899] hover:bg-[#EC4899]/10'
+              }`}
+              aria-label={`React to post (${reactionsCount})`}
+            >
+              {rippleKey > 0 && reacted && (
+                <span
+                  key={rippleKey}
+                  className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#EC4899] animate-echo-ripple"
+                  aria-hidden="true"
+                />
+              )}
+              {reacted && selectedEmoji !== '❤️' ? (
+                <span className="text-sm leading-none animate-echo-heart-pop">{selectedEmoji}</span>
+              ) : (
+                <Heart
+                  className={`w-4 h-4 transition-transform ${
+                    reacted ? 'fill-current animate-echo-heart-pop' : ''
+                  }`}
+                />
+              )}
+              <span className="tabular-nums">{reactionsCount}</span>
+            </button>
+          </div>
 
           <Link
             href={`/posts/${post.id}`}
-            className="flex items-center gap-1.5 hover:text-[#191A18] transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:text-[var(--echo-accent)] hover:bg-[var(--echo-accent-soft)] transition-colors"
+            aria-label={`View comments (${post.commentsCount})`}
           >
             <MessageCircle className="w-4 h-4" />
             <span className="tabular-nums">{post.commentsCount}</span>
           </Link>
 
           <button
-            onClick={handleShare}
-            className="flex items-center gap-1.5 hover:text-[#191A18] transition-colors"
+            type="button"
+            onClick={() => setShareOpen(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] transition-colors"
+            aria-label="Share post"
           >
             <Share2 className="w-4 h-4" />
-            <span>Share</span>
+            <span className="hidden sm:inline">Share</span>
           </button>
+
+          <span
+            className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[var(--echo-muted)]"
+            title="Estimated Echo Reach across feeds and replies"
+          >
+            <Radio className="w-3.5 h-3.5 text-[var(--echo-accent)]" />
+            <span className="tabular-nums">{echoReach} reach</span>
+          </span>
         </div>
 
         <button
+          type="button"
+          disabled={saving}
           onClick={handleSave}
-          className={`flex items-center gap-1.5 hover:text-[#191A18] transition-colors ${
-            saved ? 'text-[#3457D5] font-semibold' : ''
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full transition-all duration-150 active:scale-90 ${
+            saved
+              ? 'text-[var(--echo-accent)] bg-[var(--echo-accent-soft)] font-semibold'
+              : 'hover:text-[var(--echo-accent)] hover:bg-[var(--echo-accent-soft)]'
           }`}
           aria-label="Save post"
         >
-          <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
+          <Bookmark className={`w-4 h-4 transition-transform ${saved ? 'fill-current scale-110' : ''}`} />
           <span>{saved ? 'Saved' : 'Save'}</span>
         </button>
       </div>
+
+      {/* Inline Comment Preview CTA */}
+      {post.commentsCount > 0 && (
+        <Link
+          href={`/posts/${post.id}`}
+          className="block text-xs font-medium text-[var(--echo-muted)] hover:text-[var(--echo-accent)] transition-colors"
+        >
+          View all {post.commentsCount} {post.commentsCount === 1 ? 'reply' : 'replies'} →
+        </Link>
+      )}
+
+      {/* Share Sheet Modal */}
+      {shareOpen && (
+        <div
+          className="fixed inset-0 z-[110] bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+          onClick={() => setShareOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-2xl p-5 space-y-4 shadow-2xl animate-echo-scale-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-[var(--echo-text)]">Share this Echo</h3>
+              <button
+                type="button"
+                onClick={() => setShareOpen(false)}
+                className="p-1 rounded-full text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
+                aria-label="Close share dialog"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--echo-elevated)] border border-[var(--echo-border)]">
+              <input
+                type="text"
+                readOnly
+                value={`${typeof window !== 'undefined' ? window.location.origin : ''}/posts/${post.id}`}
+                className="flex-1 bg-transparent text-xs text-[var(--echo-muted)] focus:outline-none truncate"
+              />
+              <button
+                type="button"
+                onClick={copyShareLink}
+                className="px-3 py-1.5 rounded-lg echo-gradient-bg text-white text-xs font-semibold flex items-center gap-1.5 shrink-0"
+              >
+                {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </Card>
   );
 }
+
+export const PostCard = React.memo(PostCardInner);

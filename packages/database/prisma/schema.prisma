@@ -15,6 +15,7 @@ enum UserRole {
 
 enum AccountStatus {
   ACTIVE
+  DEACTIVATED
   SUSPENDED
   DELETED
 }
@@ -101,6 +102,12 @@ model User {
   emailVerified       Boolean       @default(false)
   onboardingCompleted Boolean       @default(false)
   cognitoSub          String?       @unique
+  lastUsernameChangedAt DateTime?   @db.Timestamptz(6)
+  totpEnabled         Boolean       @default(false)
+  totpSecretEncrypted String?
+  backupCodesHashes   String[]      @default([])
+  deactivatedAt       DateTime?     @db.Timestamptz(6)
+  deletionScheduledFor DateTime?    @db.Timestamptz(6)
   createdAt           DateTime      @default(now()) @db.Timestamptz(6)
   updatedAt           DateTime      @updatedAt @db.Timestamptz(6)
 
@@ -136,12 +143,17 @@ model User {
   roomFollows         RoomFollow[]
   roomMessages        RoomMessage[]
   roomMessageReactions RoomMessageReaction[]
+  accountVerificationCodes AccountVerificationCode[]
+  passwordHistory     PasswordHistory[]
+  usernameHistory     UsernameHistory[]
+  accountAuditLogs    AccountAuditLog[]
 }
 
 model Profile {
   id          String   @id @default(cuid())
   userId      String   @unique
   username    String   @unique
+  displayName String?
   bio         String   @default("")
   avatarUrl   String?
   createdAt   DateTime @default(now()) @db.Timestamptz(6)
@@ -162,6 +174,10 @@ model UserSettings {
   notifyReactions      Boolean             @default(true)
   notifyConnections    Boolean             @default(true)
   notifyMessages       Boolean             @default(true)
+  isPrivateAccount     Boolean             @default(false)
+  dropsVisibility      String              @default("EVERYONE")
+  loginAlertsEnabled   Boolean             @default(true)
+  themePreference      String              @default("system")
 
   user                 User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -170,8 +186,12 @@ model Session {
   id        String   @id @default(cuid())
   userId    String
   tokenHash String   @unique
-  expiresAt DateTime @db.Timestamptz(6)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  userAgent    String?
+  ipAddress    String?
+  deviceLabel  String?
+  lastActiveAt DateTime @default(now()) @db.Timestamptz(6)
+  expiresAt    DateTime @db.Timestamptz(6)
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
 
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -902,6 +922,64 @@ model SupportTicket {
   status    String   @default("OPEN")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model AccountVerificationCode {
+  id         String    @id @default(cuid())
+  userId     String
+  action     String
+  codeHash   String
+  expiresAt  DateTime  @db.Timestamptz(6)
+  attempts   Int       @default(0)
+  consumedAt DateTime? @db.Timestamptz(6)
+  ipAddress  String?
+  metadata   Json?
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, action, createdAt(sort: Desc)])
+  @@index([expiresAt])
+}
+
+model PasswordHistory {
+  id           String   @id @default(cuid())
+  userId       String
+  passwordHash String
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model UsernameHistory {
+  id          String   @id @default(cuid())
+  userId      String
+  oldUsername String
+  newUsername String
+  heldUntil   DateTime @db.Timestamptz(6)
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([oldUsername, heldUntil])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model AccountAuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  summary   String
+  ipAddress String?
+  userAgent String?
+  metadata  Json?
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt(sort: Desc)])
 }
