@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@source "../../../../packages/ui/src";
+
+:root {
+  --bg: #F7F7F4;
+  --surface: #FFFFFF;
+  --text-primary: #191A18;
+  --text-secondary: #777A76;
+  --accent: #3457D5;
+  --border: #E5E5E1;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,35 @@
+echo.flixstudios.in {
+  handle /api/* {
+    reverse_proxy api:4000
+  }
+
+  handle /socket.io* {
+    reverse_proxy api:4000
+  }
+
+  handle /health {
+    reverse_proxy api:4000
+  }
+
+  handle {
+    reverse_proxy web:3000
+  }
+}
+
+:80 {
+  handle /api/* {
+    reverse_proxy api:4000
+  }
+
+  handle /socket.io* {
+    reverse_proxy api:4000
+  }
+
+  handle /health {
+    reverse_proxy api:4000
+  }
+
+  handle {
+    reverse_proxy web:3000
+  }
+}
