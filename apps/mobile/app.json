@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "ECHO",
+    "slug": "echo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "echo",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F7F4"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.flixstudios.echo"
+    },
+    "android": {
+      "package": "in.flixstudios.echo",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#3457D5"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}
