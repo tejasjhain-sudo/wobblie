@@ -141,10 +141,7 @@ usersRouter.get('/:username', optionalAuth, async (req, res) => {
         : Promise.resolve(null),
     ]);
 
-  const [avatarUrl, bannerUrl] = await Promise.all([
-    resolveMediaUrl(profile.avatarUrl),
-    resolveMediaUrl(profile.bannerUrl),
-  ]);
+  const bannerUrl = await resolveMediaUrl(profile.bannerUrl);
 
   res.json({
     profile: {
