@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Film, Heart, Plus, Share2, Volume2, VolumeX } from 'lucide-react';
+import { Film, Heart, MessageCircle, Plus, Share2, Volume2, VolumeX, X } from 'lucide-react';
 import { Avatar, Button } from '@echo/ui';
 import { AppShell } from '@/components/AppShell';
 import { Toast } from '@/components/Feedback';
@@ -11,6 +11,51 @@ import { apiFetch } from '@/lib/api';
 export default function ReelsPage() {
   const [reels, setReels] = useState<any[]>([]);
   const [muted, setMuted] = useState(true);
+  const [commentReelId, setCommentReelId] = useState<string | null>(null);
+  const [comments, setComments] = useState<any[]>([]);
+  const [commentsLoading, setCommentsLoading] = useState(false);
+  const [commentsError, setCommentsError] = useState('');
+  const [commentDraft, setCommentDraft] = useState('');
+  const [commentSubmitting, setCommentSubmitting] = useState(false);
+
+  async function openComments(reelId: string) {
+    setCommentReelId(reelId);
+    setComments([]);
+    setCommentsError('');
+    setCommentsLoading(true);
+    try {
+      const res = await apiFetch<{ comments: any[] }>(`/api/reels/${reelId}/comments`);
+      setComments(res.comments || []);
+    } catch (err: any) {
+      setCommentsError(err?.message || 'Could not load comments');
+    } finally {
+      setCommentsLoading(false);
+    }
+  }
+
+  async function submitComment(e: React.FormEvent) {
+    e.preventDefault();
+    if (!commentReelId || !commentDraft.trim() || commentSubmitting) return;
+    setCommentSubmitting(true);
+    setCommentsError('');
+    try {
+      const res = await apiFetch<{ comment: any }>(`/api/reels/${commentReelId}/comments`, {
+        method: 'POST',
+        body: JSON.stringify({ body: commentDraft.trim() }),
+      });
+      setComments((prev) => [res.comment, ...prev]);
+      setReels((prev) =>
+        prev.map((r) =>
+          r.id === commentReelId ? { ...r, commentsCount: (r.commentsCount || 0) + 1 } : r
+        )
+      );
+      setCommentDraft('');
+    } catch (err: any) {
+      setCommentsError(err?.message || 'Could not post comment');
+    } finally {
+      setCommentSubmitting(false);
+    }
+  }
   const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
@@ -182,6 +227,18 @@ export default function ReelsPage() {
 
                   <button
                     type="button"
+                    onClick={() => openComments(r.id)}
+                    className="flex flex-col items-center gap-1"
+                    aria-label="Comments"
+                  >
+                    <span className="p-2.5 rounded-full bg-black/50">
+                      <MessageCircle className="w-5 h-5 text-white" />
+                    </span>
+                    <span className="text-xs font-medium">{r.commentsCount ?? 0}</span>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => handleShare(r.id)}
                     className="flex flex-col items-center gap-1"
                     aria-label="Share Reel"
@@ -224,6 +281,79 @@ export default function ReelsPage() {
       </div>
 
       <Toast message={toast} />
+
+      {commentReelId && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setCommentReelId(null)}
+        >
+          <div
+            className="w-full sm:max-w-md bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-t-2xl sm:rounded-2xl max-h-[80vh] flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 border-b border-[var(--echo-border)] flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-[var(--echo-text)]">Comments</h2>
+              <button
+                type="button"
+                onClick={() => setCommentReelId(null)}
+                className="p-1.5 rounded-lg text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
+                aria-label="Close comments"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4 space-y-3">
+              {commentsLoading ? (
+                <p className="text-xs text-[var(--echo-muted)]">Loading comments...</p>
+              ) : commentsError ? (
+                <p className="text-xs text-red-500">{commentsError}</p>
+              ) : comments.length === 0 ? (
+                <p className="text-xs text-[var(--echo-muted)]">No comments yet. Be the first to comment.</p>
+              ) : (
+                comments.map((c) => (
+                  <div key={c.id} className="flex items-start gap-2.5">
+                    <div className="w-7 h-7 rounded-full bg-[var(--echo-border)] overflow-hidden shrink-0 flex items-center justify-center text-[11px] font-semibold">
+                      {c.author?.avatarUrl ? (
+                        <img src={c.author.avatarUrl} alt={c.author.username} className="w-full h-full object-cover" />
+                      ) : (
+                        (c.author?.username?.[0] || 'U').toUpperCase()
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 text-xs">
+                        <span className="font-semibold text-[var(--echo-text)]">
+                          {c.author?.displayName || `@${c.author?.username}`}
+                        </span>
+                        <span className="text-[var(--echo-muted)]">
+                          {new Date(c.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                      <p className="text-sm text-[var(--echo-text)] break-words">{c.body}</p>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+            <form onSubmit={submitComment} className="p-3 border-t border-[var(--echo-border)] flex items-center gap-2">
+              <input
+                type="text"
+                value={commentDraft}
+                onChange={(e) => setCommentDraft(e.target.value)}
+                placeholder="Add a comment..."
+                maxLength={500}
+                className="flex-1 rounded-xl border border-[var(--echo-border)] bg-[var(--echo-bg)] px-3 py-2 text-sm text-[var(--echo-text)] focus:outline-none focus:ring-2 focus:ring-[var(--echo-accent)]/30"
+              />
+              <button
+                type="submit"
+                disabled={commentSubmitting || !commentDraft.trim()}
+                className="px-3.5 py-2 rounded-xl bg-[var(--echo-accent)] text-white text-xs font-semibold disabled:opacity-50"
+              >
+                {commentSubmitting ? 'Posting...' : 'Post'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </AppShell>
   );
 }

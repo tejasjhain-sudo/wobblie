@@ -109,9 +109,9 @@ export default function RoomDetailPage() {
     try {
       const res = await apiFetch<{ message: any }>(`/api/rooms/${params.id}/messages`, {
         method: 'POST',
-        body: JSON.stringify({ body: body.trim(), isAnonymous }),
+        body: JSON.stringify({ body: body.trim(), isAnonymous, channel: activeChannel }),
       });
-      setMessages((prev) => [...prev, res.message]);
+      setMessages((prev) => (prev.some((m) => m.id === res.message.id) ? prev : [...prev, res.message]));
       setBody('');
     } finally {
       setSending(false);

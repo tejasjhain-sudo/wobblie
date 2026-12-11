@@ -137,6 +137,7 @@ model User {
   settings            UserSettings?
   reels               Reel[]
   reelLikes           ReelLike[]
+  reelComments        ReelComment[]
   emailVerifications  EmailVerification[]
   ownedRooms          Room[]               @relation("RoomOwner")
   roomMemberships     RoomMember[]
@@ -771,8 +772,9 @@ model Reel {
   createdAt     DateTime   @default(now()) @db.Timestamptz(6)
   updatedAt     DateTime   @updatedAt @db.Timestamptz(6)
 
-  author        User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  author        User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
   likes         ReelLike[]
+  comments      ReelComment[]
 
   @@index([createdAt(sort: Desc)])
   @@index([authorId])
@@ -787,6 +789,19 @@ model ReelLike {
   reel      Reel     @relation(fields: [reelId], references: [id], onDelete: Cascade)
 
   @@id([userId, reelId])
+}
+
+model ReelComment {
+  id        String   @id @default(cuid())
+  reelId    String
+  authorId  String
+  body      String
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  reel      Reel     @relation(fields: [reelId], references: [id], onDelete: Cascade)
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([reelId, createdAt(sort: Desc)])
 }
 
 model EmailVerification {

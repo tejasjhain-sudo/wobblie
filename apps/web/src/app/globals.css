@@ -63,11 +63,11 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --echo-bg: #0D0E12;
-  --echo-surface: #15171E;
-  --echo-elevated: #1E212B;
-  --echo-surface-elevated: #1B1E28;
-  --echo-sunken: #0A0B0E;
+  --echo-bg: #0B0C0E;
+  --echo-surface: #121417;
+  --echo-elevated: #181B20;
+  --echo-surface-elevated: #181B20;
+  --echo-sunken: #08090B;
   --echo-overlay: rgba(0, 0, 0, 0.72);
 
   /* Typography (WCAG AA compliant on dark surfaces) */
@@ -75,20 +75,20 @@
   --echo-text-secondary: #D1D5DB;
   --echo-muted: #9CA3AF;
   --echo-text-muted: #9CA3AF;
-  --echo-inverse: #0D0E12;
+  --echo-inverse: #0B0C0E;
 
   /* Borders */
-  --echo-border: #262936;
-  --echo-border-strong: #373C4F;
+  --echo-border: #22262E;
+  --echo-border-strong: #2F3541;
 
-  /* Single Brand Accent System (Violet -> Coral) */
-  --echo-primary: #A78BFA;
-  --echo-accent: #A78BFA;
-  --echo-accent-hover: #C4B5FD;
-  --echo-accent-soft: rgba(167, 139, 250, 0.16);
-  --echo-accent-coral: #FB923C;
-  --echo-gradient: linear-gradient(135deg, #7C3AED 0%, #6366F1 52%, #FB923C 100%);
-  --echo-focus-ring: rgba(167, 139, 250, 0.40);
+  /* Restrained Brand Accent System */
+  --echo-primary: #4B6EF5;
+  --echo-accent: #4B6EF5;
+  --echo-accent-hover: #6282F7;
+  --echo-accent-soft: rgba(75, 110, 245, 0.16);
+  --echo-accent-coral: #F97316;
+  --echo-gradient: linear-gradient(135deg, #273B8C 0%, #3457D5 100%);
+  --echo-focus-ring: rgba(75, 110, 245, 0.40);
 
   /* State Colors */
   --echo-success: #34D399;

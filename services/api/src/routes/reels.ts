@@ -11,8 +11,8 @@ reelsRouter.get('/', optionalAuth, async (req, res) => {
     orderBy: { createdAt: 'desc' },
     take: 20,
     include: {
-      author: { include: { profile: { select: { username: true, avatarUrl: true } } } },
-      _count: { select: { likes: true } },
+      author: { include: { profile: { select: { username: true, displayName: true, avatarUrl: true } } } },
+      _count: { select: { likes: true, comments: true } },
       ...(req.user ? { likes: { where: { userId: req.user.id } } } : {}),
     },
   });
@@ -25,9 +25,12 @@ reelsRouter.get('/', optionalAuth, async (req, res) => {
       hashtags: r.hashtags,
       viewsCount: r.viewsCount,
       likesCount: r._count.likes,
+      commentsCount: r._count.comments,
+      allowComments: r.allowComments,
       hasLiked: req.user ? (r.likes || []).length > 0 : false,
       author: {
         username: r.author.profile?.username ?? 'member',
+        displayName: r.author.profile?.displayName ?? null,
         avatarUrl: await resolveMediaUrl(r.author.profile?.avatarUrl),
       },
       createdAt: r.createdAt.toISOString(),
@@ -100,4 +103,70 @@ reelsRouter.delete('/:id', requireAuth, async (req, res) => {
   }
   await prisma.reel.delete({ where: { id: reel.id } });
   res.json({ ok: true });
+});
+
+reelsRouter.get('/:id/comments', optionalAuth, async (req, res) => {
+  const reelId = String(req.params.id);
+  const comments = await prisma.reelComment.findMany({
+    where: { reelId },
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+    include: {
+      author: { include: { profile: { select: { username: true, displayName: true, avatarUrl: true } } } },
+    },
+  });
+
+  res.json({
+    comments: await Promise.all(
+      comments.map(async (c) => ({
+        id: c.id,
+        body: c.body,
+        createdAt: c.createdAt.toISOString(),
+        author: {
+          username: c.author.profile?.username ?? 'member',
+          displayName: c.author.profile?.displayName ?? null,
+          avatarUrl: await resolveMediaUrl(c.author.profile?.avatarUrl),
+        },
+      }))
+    ),
+  });
+});
+
+reelsRouter.post('/:id/comments', requireAuth, async (req, res) => {
+  const reelId = String(req.params.id);
+  const body = String(req.body?.body || '').trim().slice(0, 500);
+  if (!body) {
+    res.status(400).json({ error: 'Comment cannot be empty' });
+    return;
+  }
+
+  const reel = await prisma.reel.findUnique({ where: { id: reelId } });
+  if (!reel) {
+    res.status(404).json({ error: 'Reel not found' });
+    return;
+  }
+  if (!reel.allowComments) {
+    res.status(403).json({ error: 'Comments are disabled for this reel' });
+    return;
+  }
+
+  const comment = await prisma.reelComment.create({
+    data: { reelId, authorId: req.user!.id, body },
+    include: {
+      author: { include: { profile: { select: { username: true, displayName: true, avatarUrl: true } } } },
+    },
+  });
+
+  res.status(201).json({
+    comment: {
+      id: comment.id,
+      body: comment.body,
+      createdAt: comment.createdAt.toISOString(),
+      author: {
+        username: comment.author.profile?.username ?? 'member',
+        displayName: comment.author.profile?.displayName ?? null,
+        avatarUrl: await resolveMediaUrl(comment.author.profile?.avatarUrl),
+      },
+    },
+  });
 });
