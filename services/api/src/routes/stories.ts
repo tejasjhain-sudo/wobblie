@@ -67,6 +67,7 @@ storiesRouter.get('/', optionalAuth, async (req, res) => {
     body: s.body,
     reactions: formatReactions(s.reactions, req.user?.id),
     repliesCount: s._count.replies,
+    isOwner: req.user ? s.authorId === req.user.id : false,
     createdAt: s.createdAt.toISOString(),
   }));
 
@@ -230,6 +231,20 @@ storiesRouter.post('/:id/reply', requireAuth, async (req, res) => {
       createdAt: reply.createdAt.toISOString(),
     },
   });
+});
+
+storiesRouter.delete('/:id', requireAuth, async (req, res) => {
+  const story = await prisma.anonymousStory.findUnique({ where: { id: String(req.params.id) } });
+  if (!story) {
+    res.status(404).json({ error: 'Story not found' });
+    return;
+  }
+  if (story.authorId !== req.user!.id) {
+    res.status(403).json({ error: 'Not authorized' });
+    return;
+  }
+  await prisma.anonymousStory.delete({ where: { id: story.id } });
+  res.json({ ok: true });
 });
 
 storiesRouter.post('/:id/report', requireAuth, async (req, res) => {

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Film, Heart, MessageCircle, Plus, Share2, Volume2, VolumeX, X } from 'lucide-react';
+import { Film, Heart, MessageCircle, MoreVertical, Pencil, Plus, Share2, Trash2, Volume2, VolumeX, X } from 'lucide-react';
 import { Avatar, Button } from '@echo/ui';
 import { AppShell } from '@/components/AppShell';
 import { Toast } from '@/components/Feedback';
@@ -17,6 +17,38 @@ export default function ReelsPage() {
   const [commentsError, setCommentsError] = useState('');
   const [commentDraft, setCommentDraft] = useState('');
   const [commentSubmitting, setCommentSubmitting] = useState(false);
+  const [menuReelId, setMenuReelId] = useState<string | null>(null);
+  const [editingReel, setEditingReel] = useState<{ id: string; caption: string } | null>(null);
+
+  async function handleDeleteReel(reelId: string) {
+    if (!window.confirm('Delete this reel? This cannot be undone.')) return;
+    try {
+      await apiFetch(`/api/reels/${reelId}`, { method: 'DELETE' });
+      setReels((prev) => prev.filter((r) => r.id !== reelId));
+      setMenuReelId(null);
+      setToast('Reel deleted');
+    } catch (err: any) {
+      setToast(err?.message || 'Could not delete reel');
+    }
+  }
+
+  async function handleSaveCaption(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingReel) return;
+    try {
+      await apiFetch(`/api/reels/${editingReel.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ caption: editingReel.caption }),
+      });
+      setReels((prev) =>
+        prev.map((r) => (r.id === editingReel.id ? { ...r, caption: editingReel.caption } : r))
+      );
+      setEditingReel(null);
+      setToast('Caption updated');
+    } catch (err: any) {
+      setToast(err?.message || 'Could not update caption');
+    }
+  }
 
   async function openComments(reelId: string) {
     setCommentReelId(reelId);
@@ -257,6 +289,42 @@ export default function ReelsPage() {
                   >
                     {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
                   </button>
+
+                  {r.isOwner && (
+                    <div className="relative">
+                      <button
+                        type="button"
+                        onClick={() => setMenuReelId(menuReelId === r.id ? null : r.id)}
+                        className="p-2.5 rounded-full bg-black/50"
+                        aria-label="Reel options"
+                      >
+                        <MoreVertical className="w-5 h-5 text-white" />
+                      </button>
+                      {menuReelId === r.id && (
+                        <div className="absolute right-12 bottom-0 w-40 rounded-xl bg-[var(--echo-surface)] border border-[var(--echo-border)] shadow-xl py-1 text-left z-20">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingReel({ id: r.id, caption: r.caption || '' });
+                              setMenuReelId(null);
+                            }}
+                            className="w-full px-3 py-2 text-xs text-[var(--echo-text)] hover:bg-[var(--echo-elevated)] flex items-center gap-2"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                            Edit caption
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteReel(r.id)}
+                            className="w-full px-3 py-2 text-xs text-red-500 hover:bg-[var(--echo-elevated)] flex items-center gap-2"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Delete reel
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Bottom creator info */}
@@ -281,6 +349,43 @@ export default function ReelsPage() {
       </div>
 
       <Toast message={toast} />
+
+      {editingReel && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setEditingReel(null)}
+        >
+          <form
+            onSubmit={handleSaveCaption}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-2xl p-4 space-y-3"
+          >
+            <h2 className="text-sm font-semibold text-[var(--echo-text)]">Edit Reel Caption</h2>
+            <textarea
+              value={editingReel.caption}
+              onChange={(e) => setEditingReel({ ...editingReel, caption: e.target.value })}
+              rows={3}
+              maxLength={500}
+              className="w-full rounded-xl border border-[var(--echo-border)] bg-[var(--echo-bg)] px-3 py-2 text-sm text-[var(--echo-text)]"
+            />
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setEditingReel(null)}
+                className="px-3 py-1.5 rounded-lg text-xs text-[var(--echo-muted)] hover:text-[var(--echo-text)]"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-3.5 py-1.5 rounded-lg bg-[var(--echo-accent)] text-white text-xs font-semibold"
+              >
+                Save
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {commentReelId && (
         <div

@@ -28,6 +28,7 @@ reelsRouter.get('/', optionalAuth, async (req, res) => {
       commentsCount: r._count.comments,
       allowComments: r.allowComments,
       hasLiked: req.user ? (r.likes || []).length > 0 : false,
+      isOwner: req.user ? r.authorId === req.user.id : false,
       author: {
         username: r.author.profile?.username ?? 'member',
         displayName: r.author.profile?.displayName ?? null,
@@ -95,13 +96,54 @@ reelsRouter.post('/:id/view', async (req, res) => {
   res.json({ ok: true });
 });
 
+reelsRouter.patch('/:id', requireAuth, async (req, res) => {
+  const reel = await prisma.reel.findUnique({ where: { id: String(req.params.id) } });
+  if (!reel) {
+    res.status(404).json({ error: 'Reel not found' });
+    return;
+  }
+  if (reel.authorId !== req.user!.id) {
+    res.status(403).json({ error: 'Not authorized' });
+    return;
+  }
+  const caption = String(req.body?.caption ?? '').slice(0, 500);
+  const updated = await prisma.reel.update({
+    where: { id: reel.id },
+    data: { caption },
+  });
+  res.json({ reel: { id: updated.id, caption: updated.caption } });
+});
+
 reelsRouter.delete('/:id', requireAuth, async (req, res) => {
   const reel = await prisma.reel.findUnique({ where: { id: String(req.params.id) } });
-  if (!reel || reel.authorId !== req.user!.id) {
+  if (!reel) {
+    res.status(404).json({ error: 'Reel not found' });
+    return;
+  }
+  if (reel.authorId !== req.user!.id) {
     res.status(403).json({ error: 'Not authorized' });
     return;
   }
   await prisma.reel.delete({ where: { id: reel.id } });
+  res.json({ ok: true });
+});
+
+reelsRouter.delete('/:id/comments/:commentId', requireAuth, async (req, res) => {
+  const reelId = String(req.params.id);
+  const commentId = String(req.params.commentId);
+  const comment = await prisma.reelComment.findUnique({
+    where: { id: commentId },
+    include: { reel: { select: { authorId: true } } },
+  });
+  if (!comment || comment.reelId !== reelId) {
+    res.status(404).json({ error: 'Comment not found' });
+    return;
+  }
+  if (comment.authorId !== req.user!.id && comment.reel.authorId !== req.user!.id) {
+    res.status(403).json({ error: 'Not authorized' });
+    return;
+  }
+  await prisma.reelComment.delete({ where: { id: commentId } });
   res.json({ ok: true });
 });
 

@@ -372,6 +372,44 @@ roomsRouter.post('/:id/messages', requireAuth, async (req, res) => {
   res.status(201).json({ message: payload });
 });
 
+roomsRouter.delete('/:id/messages/:messageId', requireAuth, async (req, res) => {
+  const roomId = String(req.params.id);
+  const messageId = String(req.params.messageId);
+
+  const msg = await prisma.roomMessage.findUnique({
+    where: { id: messageId },
+    include: { room: { select: { ownerId: true } } },
+  });
+  if (!msg || msg.roomId !== roomId || msg.isRemoved) {
+    res.status(404).json({ error: 'Message not found' });
+    return;
+  }
+
+  const isAuthor = msg.authorId === req.user!.id;
+  const isRoomOwner = msg.room.ownerId === req.user!.id;
+  let isModerator = false;
+  if (!isAuthor && !isRoomOwner) {
+    const member = await prisma.roomMember.findUnique({
+      where: { roomId_userId: { roomId, userId: req.user!.id } },
+      select: { role: true },
+    });
+    isModerator = member?.role === 'OWNER' || member?.role === 'ADMIN' || member?.role === 'MODERATOR';
+  }
+
+  if (!isAuthor && !isRoomOwner && !isModerator) {
+    res.status(403).json({ error: 'Not authorized to delete this message' });
+    return;
+  }
+
+  await prisma.roomMessage.update({
+    where: { id: messageId },
+    data: { isRemoved: true },
+  });
+
+  getIO()?.to(`room:${roomId}`).emit('room:message_deleted', { id: messageId, channel: msg.channel });
+  res.json({ ok: true });
+});
+
 
 roomsRouter.get('/:id/channel-permissions', optionalAuth, async (req, res) => {
   const roomId = String(req.params.id);
