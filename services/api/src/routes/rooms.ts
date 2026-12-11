@@ -282,6 +282,7 @@ roomsRouter.get('/:id/messages', optionalAuth, async (req, res) => {
         id: m.id,
         channel: m.channel,
         body: m.body,
+        mediaUrl: m.mediaUrl ? await resolveMediaUrl(m.mediaUrl) : null,
         isAnonymous: m.isAnonymous,
         authorId: m.isAnonymous ? null : m.authorId,
         authorUsername: m.isAnonymous ? m.anonymousAlias || 'Anonymous' : m.author.profile?.username || 'member',
@@ -299,9 +300,10 @@ roomsRouter.post('/:id/messages', requireAuth, async (req, res) => {
   const roomId = String(req.params.id);
   const channel = String(req.body?.channel || 'general').trim().toLowerCase() || 'general';
   const body = String(req.body?.body || '').trim();
+  const mediaUrl = typeof req.body?.mediaUrl === 'string' && req.body.mediaUrl.trim() ? req.body.mediaUrl.trim() : null;
   const isAnonymous = Boolean(req.body?.isAnonymous);
-  if (!body) {
-    res.status(400).json({ error: 'Message body is required' });
+  if (!body && !mediaUrl) {
+    res.status(400).json({ error: 'Message body or media is required' });
     return;
   }
 
@@ -334,6 +336,7 @@ roomsRouter.post('/:id/messages', requireAuth, async (req, res) => {
       isAnonymous: useAnon,
       anonymousAlias: useAnon ? 'Anonymous Member' : null,
       body,
+      mediaUrl,
       replyToId: req.body?.replyToId ? String(req.body.replyToId) : null,
     },
     include: {
@@ -343,7 +346,9 @@ roomsRouter.post('/:id/messages', requireAuth, async (req, res) => {
 
   const payload = {
     id: msg.id,
+    channel: msg.channel,
     body: msg.body,
+    mediaUrl: msg.mediaUrl ? await resolveMediaUrl(msg.mediaUrl) : null,
     isAnonymous: msg.isAnonymous,
     authorUsername: msg.isAnonymous ? msg.anonymousAlias || 'Anonymous' : msg.author.profile?.username || 'member',
     authorAvatarUrl: msg.isAnonymous ? null : await resolveMediaUrl(msg.author.profile?.avatarUrl),

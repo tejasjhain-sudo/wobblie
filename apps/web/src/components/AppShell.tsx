@@ -540,7 +540,7 @@ export function AppShell({
                         <div className="flex items-center justify-between">
                           <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--echo-muted)] flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-[#EC4899] animate-pulse" />
-                            <span>Live Rooms</span>
+                            <span>Discover Public Rooms</span>
                           </h3>
                           <Link href="/rooms" className="text-xs font-semibold text-[var(--echo-accent)] hover:underline">
                             All Rooms

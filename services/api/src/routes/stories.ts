@@ -61,7 +61,7 @@ storiesRouter.get('/', optionalAuth, async (req, res) => {
 
   const formatted = stories.map((s) => ({
     id: s.id,
-    alias: s.alias,
+    alias: 'Anonymous',
     topic: s.topic,
     contentWarning: s.contentWarning,
     body: s.body,
@@ -102,7 +102,7 @@ storiesRouter.get('/:id', optionalAuth, async (req, res) => {
   res.json({
     story: {
       id: story.id,
-      alias: story.alias,
+      alias: 'Anonymous',
       topic: story.topic,
       contentWarning: story.contentWarning,
       body: story.body,
@@ -112,7 +112,7 @@ storiesRouter.get('/:id', optionalAuth, async (req, res) => {
     },
     replies: story.replies.map((r) => ({
       id: r.id,
-      alias: r.alias,
+      alias: 'Anonymous',
       body: r.body,
       createdAt: r.createdAt.toISOString(),
     })),
@@ -147,7 +147,7 @@ storiesRouter.post('/', requireAuth, async (req, res) => {
   res.status(201).json({
     story: {
       id: story.id,
-      alias: story.alias,
+      alias: 'Anonymous',
       topic: story.topic,
       contentWarning: story.contentWarning,
       body: story.body,
@@ -225,7 +225,7 @@ storiesRouter.post('/:id/reply', requireAuth, async (req, res) => {
   res.status(201).json({
     reply: {
       id: reply.id,
-      alias: reply.alias,
+      alias: 'Anonymous',
       body: reply.body,
       createdAt: reply.createdAt.toISOString(),
     },

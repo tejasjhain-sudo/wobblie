@@ -141,12 +141,18 @@ usersRouter.get('/:username', optionalAuth, async (req, res) => {
         : Promise.resolve(null),
     ]);
 
+  const [avatarUrl, bannerUrl] = await Promise.all([
+    resolveMediaUrl(profile.avatarUrl),
+    resolveMediaUrl(profile.bannerUrl),
+  ]);
+
   res.json({
     profile: {
       username: profile.username,
       displayName: profile.displayName ?? null,
       bio: profile.bio,
       avatarUrl,
+      bannerUrl,
       connectionStatus,
       connectionId,
       isFollowing: Boolean(followRecord),
@@ -237,6 +243,12 @@ usersRouter.patch('/me/profile', requireAuth, async (req, res) => {
       : typeof req.body?.avatarUrl === 'string'
       ? req.body.avatarUrl
       : undefined;
+  const bannerUrl =
+    req.body?.bannerUrl === null
+      ? null
+      : typeof req.body?.bannerUrl === 'string'
+      ? req.body.bannerUrl
+      : undefined;
 
   const updated = await prisma.profile.update({
     where: { userId: req.user!.id },
@@ -244,16 +256,21 @@ usersRouter.patch('/me/profile', requireAuth, async (req, res) => {
       ...(displayName !== undefined ? { displayName } : {}),
       ...(bio !== undefined ? { bio } : {}),
       ...(avatarUrl !== undefined ? { avatarUrl } : {}),
+      ...(bannerUrl !== undefined ? { bannerUrl } : {}),
     },
   });
 
-  const resolvedAvatar = await resolveMediaUrl(updated.avatarUrl);
+  const [resolvedAvatar, resolvedBanner] = await Promise.all([
+    resolveMediaUrl(updated.avatarUrl),
+    resolveMediaUrl(updated.bannerUrl),
+  ]);
   res.json({
     profile: {
       username: updated.username,
       displayName: updated.displayName ?? null,
       bio: updated.bio,
       avatarUrl: resolvedAvatar,
+      bannerUrl: resolvedBanner,
     },
   });
 });

@@ -34,6 +34,8 @@ export default function ProfilePage() {
   const [bioDraft, setBioDraft] = useState('');
   const [avatarDraft, setAvatarDraft] = useState<string | null>(null);
   const [avatarKey, setAvatarKey] = useState<string | undefined>(undefined);
+  const [bannerDraft, setBannerDraft] = useState<string | null>(null);
+  const [bannerKey, setBannerKey] = useState<string | undefined>(undefined);
   const [uploading, setUploading] = useState(false);
 
   // Paginated tab states
@@ -317,7 +319,74 @@ export default function ProfilePage() {
           <Card className="overflow-hidden">
             {/* Compact Cover Banner */}
             <div className="relative h-28 sm:h-36 w-full echo-gradient-bg border-b border-[var(--echo-border)] overflow-hidden">
+              {(bannerDraft || profile.bannerUrl) && (
+                <img
+                  src={bannerDraft || profile.bannerUrl}
+                  alt={`${profile.displayName || profile.username} banner`}
+                  className="w-full h-full object-cover"
+                />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+              {isOwner && (
+                <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10">
+                  {bannerKey ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const res = await apiFetch<{ profile: any }>('/api/users/me/profile', {
+                            method: 'PATCH',
+                            body: JSON.stringify({ bannerUrl: bannerKey }),
+                          });
+                          setProfile((prev: any) => ({ ...prev, bannerUrl: res.profile.bannerUrl }));
+                          setBannerDraft(null);
+                          setBannerKey(undefined);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-[var(--echo-accent)] text-white text-xs font-medium shadow-sm hover:opacity-95"
+                      >
+                        Save
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBannerDraft(null);
+                          setBannerKey(undefined);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-black/60 text-white text-xs font-medium hover:bg-black/75"
+                      >
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <label className="px-2.5 py-1 rounded-lg bg-black/55 hover:bg-black/70 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer backdrop-blur-sm transition-colors">
+                      <Camera className="w-3.5 h-3.5" />
+                      <span>Change Cover</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          setUploading(true);
+                          try {
+                            const form = new FormData();
+                            form.append('file', file);
+                            const up = await apiFetch<{ key: string; url: string }>('/api/uploads', {
+                              method: 'POST',
+                              body: form,
+                            });
+                            setBannerDraft(up.url);
+                            setBannerKey(up.key);
+                          } finally {
+                            setUploading(false);
+                          }
+                        }}
+                      />
+                    </label>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="px-4 sm:px-6 pb-5">
