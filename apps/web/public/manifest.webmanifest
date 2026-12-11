@@ -1,6 +1,6 @@
 {
-  "name": "ECHO — Be heard. Find your people.",
-  "short_name": "ECHO",
+  "name": "WOBELI — Be heard. Find your people.",
+  "short_name": "WOBELI",
   "description": "A modern conversation-first social networking platform.",
   "start_url": "/",
   "scope": "/",
@@ -30,7 +30,7 @@
       "icons": [{ "src": "/icon.svg", "sizes": "192x192", "type": "image/svg+xml" }]
     },
     {
-      "name": "ECHO Rooms",
+      "name": "WOBELI Rooms",
       "short_name": "Rooms",
       "url": "/rooms",
       "icons": [{ "src": "/icon.svg", "sizes": "192x192", "type": "image/svg+xml" }]

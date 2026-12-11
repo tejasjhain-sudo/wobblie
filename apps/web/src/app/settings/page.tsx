@@ -1320,7 +1320,7 @@ export default function SettingsPage() {
                   </div>
 
                   <div className="space-y-2 pt-2">
-                    <div className="text-sm font-medium text-[var(--echo-text)]">Default ECHO Drops Audience</div>
+                    <div className="text-sm font-medium text-[var(--echo-text)]">Default WOBELI Drops Audience</div>
                     <div className="grid grid-cols-3 gap-2">
                       {(['EVERYONE', 'FOLLOWERS', 'CLOSE_FRIENDS'] as const).map((opt) => (
                         <button

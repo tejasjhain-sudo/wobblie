@@ -40,7 +40,7 @@ export function StartupSplash() {
             <rect x="20" y="10" width="2.2" height="4" rx="1.1" fill="var(--echo-accent)" className="animate-pulse" />
           </svg>
         </div>
-        <span className="text-sm font-bold tracking-[0.22em] text-[var(--echo-text)]">ECHO</span>
+        <span className="text-sm font-bold tracking-[0.22em] text-[var(--echo-text)]">WOBELI</span>
       </div>
     </div>
   );

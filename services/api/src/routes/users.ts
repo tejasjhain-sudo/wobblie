@@ -144,6 +144,7 @@ usersRouter.get('/:username', optionalAuth, async (req, res) => {
   res.json({
     profile: {
       username: profile.username,
+      displayName: profile.displayName ?? null,
       bio: profile.bio,
       avatarUrl,
       connectionStatus,
@@ -223,6 +224,12 @@ usersRouter.patch('/me/settings', requireAuth, async (req, res) => {
 });
 
 usersRouter.patch('/me/profile', requireAuth, async (req, res) => {
+  const displayName =
+    req.body?.displayName === null
+      ? null
+      : typeof req.body?.displayName === 'string'
+      ? req.body.displayName.trim().slice(0, 60) || null
+      : undefined;
   const bio = typeof req.body?.bio === 'string' ? req.body.bio.slice(0, 300) : undefined;
   const avatarUrl =
     req.body?.avatarUrl === null
@@ -234,6 +241,7 @@ usersRouter.patch('/me/profile', requireAuth, async (req, res) => {
   const updated = await prisma.profile.update({
     where: { userId: req.user!.id },
     data: {
+      ...(displayName !== undefined ? { displayName } : {}),
       ...(bio !== undefined ? { bio } : {}),
       ...(avatarUrl !== undefined ? { avatarUrl } : {}),
     },
@@ -243,6 +251,7 @@ usersRouter.patch('/me/profile', requireAuth, async (req, res) => {
   res.json({
     profile: {
       username: updated.username,
+      displayName: updated.displayName ?? null,
       bio: updated.bio,
       avatarUrl: resolvedAvatar,
     },

@@ -152,7 +152,7 @@ export function DropsRow() {
             <span className="w-6 h-6 rounded-lg echo-gradient-bg text-white flex items-center justify-center">
               <Zap className="w-3.5 h-3.5" />
             </span>
-            <h2 className="text-sm font-bold text-[var(--echo-text)]">ECHO Drops</h2>
+            <h2 className="text-sm font-bold text-[var(--echo-text)]">WOBELI Drops</h2>
             <span className="text-[11px] text-[var(--echo-muted)]">24h moments</span>
           </div>
           <Link href="/drops/create" className="text-xs font-semibold text-[var(--echo-accent)] hover:underline">

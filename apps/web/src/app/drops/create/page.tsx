@@ -508,7 +508,7 @@ export default function CreateDropPage() {
       <StudioSuccessModal
         open={published}
         title="Your Drop is live!"
-        subtitle="It's now pulsing in the ECHO Drops bar for the next 24 hours."
+        subtitle="It's now pulsing in the WOBELI Drops bar for the next 24 hours."
         primaryLabel="Go to Home Feed"
         primaryHref="/"
         secondaryLabel="Create another Drop"

@@ -44,21 +44,17 @@ interface MeUser {
 function EchoLogo({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/" className="group flex items-center gap-2.5 shrink-0 focus:outline-none">
-      <div className="w-9 h-9 rounded-xl echo-gradient-bg flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2" y="9" width="2.4" height="6" rx="1.2" fill="var(--echo-surface)" className="echo-wave-idle-1" />
-          <rect x="6.5" y="5" width="2.4" height="14" rx="1.2" fill="var(--echo-surface)" className="echo-wave-idle-2" />
-          <rect x="11" y="3" width="2.4" height="18" rx="1.2" fill="var(--echo-surface)" />
-          <rect x="15.5" y="7" width="2.4" height="10" rx="1.2" fill="var(--echo-surface)" className="echo-wave-idle-3" />
-          <rect x="20" y="10" width="2.4" height="4" rx="1.2" fill="var(--echo-surface)" className="echo-wave-idle-1" />
-        </svg>
-      </div>
+      <img
+        src="/wobeli-logo.jpg"
+        alt="WOBELI"
+        className="w-9 h-9 rounded-xl object-cover shadow-sm group-hover:scale-105 transition-transform"
+      />
       <span
-        className={`text-[20px] font-extrabold tracking-tight echo-gradient-text ${
+        className={`text-[20px] font-extrabold tracking-tight text-[var(--echo-text)] ${
           compact ? 'hidden lg:inline' : ''
         }`}
       >
-        ECHO
+        WOBELI
       </span>
     </Link>
   );
@@ -493,7 +489,7 @@ export function AppShell({
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder="Search voices, topics..."
-                          aria-label="Search ECHO"
+                          aria-label="Search WOBELI"
                           className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[var(--echo-surface)] border border-[var(--echo-border)] text-sm text-[var(--echo-text)] placeholder:text-[var(--echo-muted)] focus:outline-none focus:border-[var(--echo-accent)] transition-colors"
                         />
                       </form>
@@ -530,7 +526,7 @@ export function AppShell({
                       ) : (
                         <div className="bg-[var(--echo-surface)] border border-[var(--echo-border)] rounded-2xl p-4 flex items-center justify-between gap-3">
                           <div>
-                            <p className="text-sm font-bold text-[var(--echo-text)]">Join ECHO</p>
+                            <p className="text-sm font-bold text-[var(--echo-text)]">Join WOBELI</p>
                             <p className="text-xs text-[var(--echo-muted)]">Let your voice carry</p>
                           </div>
                           <Button variant="primary" size="sm" onClick={() => openAuthModal({ mode: 'login' })}>

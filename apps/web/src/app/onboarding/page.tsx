@@ -146,7 +146,7 @@ export default function OnboardingPage() {
               <rect x="15.5" y="7" width="2.2" height="10" rx="1.1" fill="var(--echo-accent)" />
               <rect x="20" y="10" width="2.2" height="4" rx="1.1" fill="var(--echo-accent)" />
             </svg>
-            <span className="text-sm font-bold tracking-tight text-[var(--echo-text)]">ECHO</span>
+            <span className="text-sm font-bold tracking-tight text-[var(--echo-text)]">WOBELI</span>
           </div>
           <div className="flex items-center gap-1.5">
             {[1, 2, 3, 4, 5].map((s) => (

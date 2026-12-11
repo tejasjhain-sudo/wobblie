@@ -11,17 +11,17 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'ECHO — Be heard. Find your people.',
+  title: 'WOBELI — Be heard. Find your people.',
   description: 'A modern conversation-first social networking platform.',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'ECHO',
+    title: 'WOBELI',
   },
   icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
+    icon: '/wobeli-logo.jpg',
+    apple: '/wobeli-logo.jpg',
   },
 };
 

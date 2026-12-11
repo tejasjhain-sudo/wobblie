@@ -39,7 +39,7 @@ function renderBrandedEmail(opts: {
                   <tr>
                     <td style="vertical-align:middle;">
                       <span style="display:inline-block;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,0.2);text-align:center;line-height:30px;font-weight:800;font-size:15px;color:#FFFFFF;vertical-align:middle;margin-right:10px;">E</span>
-                      <span style="font-size:18px;font-weight:800;letter-spacing:-0.02em;vertical-align:middle;">ECHO</span>
+                      <span style="font-size:18px;font-weight:800;letter-spacing:-0.02em;vertical-align:middle;">WOBELI</span>
                     </td>
                     <td align="right" style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">
                       Account Security

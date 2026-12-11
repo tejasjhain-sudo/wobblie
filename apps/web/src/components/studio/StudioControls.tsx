@@ -130,7 +130,7 @@ export interface AudienceOption {
 }
 
 export const DROP_AUDIENCES: AudienceOption[] = [
-  { id: 'EVERYONE', label: 'Everyone', desc: 'Visible across ECHO Drops', icon: Globe },
+  { id: 'EVERYONE', label: 'Everyone', desc: 'Visible across WOBELI Drops', icon: Globe },
   { id: 'FOLLOWERS', label: 'Followers', desc: 'People who follow you', icon: Users },
   { id: 'CONNECTIONS', label: 'Connections', desc: 'Your mutual circle', icon: UserCheck },
   { id: 'CLOSE_FRIENDS', label: 'Close Friends', desc: 'Inner circle only', icon: Sparkles },

@@ -41,7 +41,7 @@ const HELP_CATEGORIES = [
     title: 'Messages & Rooms',
     icon: MessageSquare,
     articles: [
-      { q: 'How do ECHO Rooms channels work?', a: 'Each room has isolated channels (#general, #announcements, #media, #questions) with role-based permissions.' },
+      { q: 'How do WOBELI Rooms channels work?', a: 'Each room has isolated channels (#general, #announcements, #media, #questions) with role-based permissions.' },
       { q: 'How do Direct Messages work?', a: 'Connect with a user or send a message request if their privacy settings allow it.' },
     ],
   },

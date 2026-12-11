@@ -99,12 +99,12 @@ export default function LaunchDemoPage() {
 
         {view === 'feed' && (
           <div className="space-y-4">
-            {/* ECHO Drops Demo */}
+            {/* WOBELI Drops Demo */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <Zap className="w-4 h-4 text-[var(--echo-accent)]" />
-                  <h2 className="text-sm font-semibold text-[var(--echo-text)]">ECHO Drops</h2>
+                  <h2 className="text-sm font-semibold text-[var(--echo-text)]">WOBELI Drops</h2>
                 </div>
                 <span className="text-xs font-medium text-[var(--echo-accent)]">24h Moments</span>
               </div>

@@ -31,7 +31,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-[var(--echo-elevated)] text-[var(--echo-text)]">
       <header className="sticky top-0 z-30 h-14 bg-[var(--echo-surface)] border-b border-[var(--echo-border)] px-4 sm:px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="text-base font-bold tracking-tight text-[var(--echo-accent)]">ECHO</span>
+          <span className="text-base font-bold tracking-tight text-[var(--echo-accent)]">WOBELI</span>
           <span className="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--echo-accent-soft)] text-[var(--echo-accent)]">
             Admin
           </span>

@@ -400,9 +400,12 @@ export default function ProfilePage() {
               {/* Identity */}
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
-                  <h1 className="text-xl font-bold tracking-tight text-[var(--echo-text)]">@{profile.username}</h1>
+                  <h1 className="text-xl font-bold tracking-tight text-[var(--echo-text)]">
+                    {profile.displayName || profile.username}
+                  </h1>
                   <BadgeCheck className="w-4 h-4 text-[var(--echo-accent)]" aria-label="Verified profile" />
                 </div>
+                <p className="text-sm text-[var(--echo-muted)]">@{profile.username}</p>
 
                 {editing ? (
                   <form onSubmit={saveProfile} className="space-y-2 pt-1 max-w-lg">
